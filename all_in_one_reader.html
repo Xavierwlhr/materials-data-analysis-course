@@ -96,7 +96,7 @@
       <div class="sidebar-head">
         <div class="sidebar-title">材料研发数据处理与分析</div>
         <div class="sidebar-sub">开源课程 · 9 份网页直接切换</div>
-        <div class="sidebar-warn">声明：全套实战案例数据均为虚构仿真教学数据，非真实实验结果。</div>
+        <div class="sidebar-warn">声明：全套实战案例数据均为虚构教学数据，非真实实验结果。</div>
         <a class="sidebar-home" href="index.html">← 返回课程首页</a>
       </div>
       <div class="sidebar-list">
@@ -334,7 +334,7 @@
     &lt;h1 class=&quot;doc-title&quot;&gt;《材料研发中的数据处理与分析》速查手册与 AI 自检清单&lt;/h1&gt;
     &lt;p class=&quot;kw-subtitle&quot;&gt;&lt;strong&gt;核心内容：&lt;/strong&gt;全书方法选型总表 ｜ 8 项 AI 分析强制自检清单 ｜ 核心概念 #01–#31 ｜ 六大实战常见分析误区速查&lt;/p&gt;
     &lt;p class=&quot;subtitle&quot;&gt;按日常研发与分析查阅频率编排，可直接将第 2 节 8 项自检清单附在发给 AI 的指令末尾使用。&lt;/p&gt;
-    &lt;div class=&quot;synthetic-notice&quot;&gt;&lt;strong&gt;数据声明：&lt;/strong&gt;本课程全部实战案例及配套 CSV/JSON 中的配方、工艺与测试数值均为&lt;strong&gt;虚构编造的仿真教学数据&lt;/strong&gt;，并非真实实验室或工厂实测结果，仅用于数据分析与审核方法训练，不可用于指导实际配方或生产工艺。&lt;/div&gt;
+    &lt;div class=&quot;synthetic-notice&quot;&gt;&lt;strong&gt;数据声明：&lt;/strong&gt;本课程全部实战案例及配套 CSV/JSON 中的配方、工艺与测试数值均为&lt;strong&gt;虚构编造的教学数据&lt;/strong&gt;，并非真实实验室或工厂实测结果，仅用于数据分析与审核方法训练，不可用于指导实际配方或生产工艺。&lt;/div&gt;
 
 
     &lt;h2 id=&quot;method-map&quot; class=&quot;sub-heading&quot;&gt;一、全课程方法选型总表（按数据规模与研发目标选用）&lt;/h2&gt;
@@ -7642,7 +7642,7 @@
     &lt;h1&gt;实战一｜研发配方初筛对比（新配方 vs 旧配方）&lt;/h1&gt;
     &lt;p class=&quot;kw-subtitle&quot;&gt;&lt;strong&gt;核心知识点：&lt;/strong&gt;炉内与炉间两级波动 ｜ 5 项波动指标（极差/SD/CV/IQR/SE） ｜ 同炉配对比较与 95% 置信区间 ｜ 自由度 df ｜ 炉位剥离 ｜ 逐炉剔除稳健性 ｜ 单件四项规格核查&lt;/p&gt;
     &lt;p class=&quot;subtitle&quot;&gt;案例解析：配套原始数据为 &lt;code&gt;data/student_data/03_rd_sintering_specimens.csv&lt;/code&gt;（筛选 &lt;code&gt;2A_Block_Paired&lt;/code&gt;）；建议先尝试向 AI 提出分析思路，再对照下方分步推导与核验结果。&lt;/p&gt;
-    &lt;div class=&quot;synthetic-notice&quot;&gt;&lt;strong&gt;数据声明：&lt;/strong&gt;本实战中的全部配方配比、供应商数据、工艺参数、烧结曲线与测试数值均为&lt;strong&gt;虚构编造的仿真教学数据&lt;/strong&gt;（由脚本按教学模型生成），并非真实实验室或工厂实测结果，仅用于数据分析方法训练，不可用于指导实际材料配方或生产工艺。&lt;/div&gt;
+    &lt;div class=&quot;synthetic-notice&quot;&gt;&lt;strong&gt;数据声明：&lt;/strong&gt;本实战中的全部配方配比、供应商数据、工艺参数、烧结曲线与测试数值均为&lt;strong&gt;虚构编造的教学数据&lt;/strong&gt;（由脚本按教学模型生成），并非真实实验室或工厂实测结果，仅用于数据分析方法训练，不可用于指导实际材料配方或生产工艺。&lt;/div&gt;
 
 
     &lt;h2 id=&quot;scenario&quot; class=&quot;sub-heading&quot;&gt;一、试验背景与待解决的问题&lt;/h2&gt;
@@ -8260,7 +8260,7 @@
     &lt;h1&gt;实战二｜三家氧化铝粉体供应商造粒评估&lt;/h1&gt;
     &lt;p class=&quot;kw-subtitle&quot;&gt;&lt;strong&gt;核心知识点：&lt;/strong&gt;测次—袋—批三级汇总 ｜ 伪重复（Pseudoreplication） ｜ 缺失与左删失处理 ｜ 异常值敏感性分析 ｜ 测点/袋/批等权口径 ｜ SD 与 SE 分离 ｜ 小样本 t 临界值与区间宽度&lt;/p&gt;
     &lt;p class=&quot;subtitle&quot;&gt;案例解析：配套原始数据为 &lt;code&gt;data/student_data/01_granulation_batches.csv&lt;/code&gt;（筛选 &lt;code&gt;1B_Supplier_Lot_QC&lt;/code&gt;）；建议先尝试写出分析指令交给 AI 运行，再对照下方三级汇总与伪重复对比。&lt;/p&gt;
-    &lt;div class=&quot;synthetic-notice&quot;&gt;&lt;strong&gt;数据声明：&lt;/strong&gt;本实战中的全部配方配比、供应商数据、工艺参数、烧结曲线与测试数值均为&lt;strong&gt;虚构编造的仿真教学数据&lt;/strong&gt;（由脚本按教学模型生成），并非真实实验室或工厂实测结果，仅用于数据分析方法训练，不可用于指导实际材料配方或生产工艺。&lt;/div&gt;
+    &lt;div class=&quot;synthetic-notice&quot;&gt;&lt;strong&gt;数据声明：&lt;/strong&gt;本实战中的全部配方配比、供应商数据、工艺参数、烧结曲线与测试数值均为&lt;strong&gt;虚构编造的教学数据&lt;/strong&gt;（由脚本按教学模型生成），并非真实实验室或工厂实测结果，仅用于数据分析方法训练，不可用于指导实际材料配方或生产工艺。&lt;/div&gt;
 
 
     &lt;h2 id=&quot;scenario&quot; class=&quot;sub-heading&quot;&gt;一、试验情景与待解决的问题&lt;/h2&gt;
@@ -8769,7 +8769,7 @@
     &lt;h1&gt;实战三（上）｜喷雾造粒 4 因素正交初筛与 2×2 交互拆分&lt;/h1&gt;
     &lt;p class=&quot;kw-subtitle&quot;&gt;&lt;strong&gt;核心知识点：&lt;/strong&gt;L₉(3⁴) 正交设计 ｜ 正交配平与极差排序 ｜ 饱和设计（误差自由度 = 0） ｜ 混叠（Aliasing） ｜ 理论最优独立复验 ｜ 2×2 全析因补充试验与交互效应量化&lt;/p&gt;
     &lt;p class=&quot;subtitle&quot;&gt;案例解析：配套原始数据为 &lt;code&gt;data/student_data/01_granulation_batches.csv&lt;/code&gt;（前 9 行 &lt;code&gt;1A_L9_Screen&lt;/code&gt;）及解锁补充试验表 &lt;code&gt;data/reference_answers/01b_granulation_2x2_followup.csv&lt;/code&gt;。&lt;/p&gt;
-    &lt;div class=&quot;synthetic-notice&quot;&gt;&lt;strong&gt;数据声明：&lt;/strong&gt;本实战中的全部配方配比、供应商数据、工艺参数、烧结曲线与测试数值均为&lt;strong&gt;虚构编造的仿真教学数据&lt;/strong&gt;（由脚本按教学模型生成），并非真实实验室或工厂实测结果，仅用于数据分析方法训练，不可用于指导实际材料配方或生产工艺。&lt;/div&gt;
+    &lt;div class=&quot;synthetic-notice&quot;&gt;&lt;strong&gt;数据声明：&lt;/strong&gt;本实战中的全部配方配比、供应商数据、工艺参数、烧结曲线与测试数值均为&lt;strong&gt;虚构编造的教学数据&lt;/strong&gt;（由脚本按教学模型生成），并非真实实验室或工厂实测结果，仅用于数据分析方法训练，不可用于指导实际材料配方或生产工艺。&lt;/div&gt;
 
 
     &lt;h2 id=&quot;scenario&quot; class=&quot;sub-heading&quot;&gt;一、试验背景与待解决的问题&lt;/h2&gt;
@@ -9241,7 +9241,7 @@
     &lt;h1&gt;实战三（下）｜烧结「温度 × 配方」裂区试验与两级误差项&lt;/h1&gt;
     &lt;p class=&quot;kw-subtitle&quot;&gt;&lt;strong&gt;核心知识点：&lt;/strong&gt;裂区设计（Split-Plot） ｜ 整区炉间误差与裂区炉内残差 ｜ 方差分析均方 MS 与 F 值判据 ｜ 强交互下各配方分别分析&lt;/p&gt;
     &lt;p class=&quot;subtitle&quot;&gt;案例解析：配套原始数据为 &lt;code&gt;data/student_data/03_rd_sintering_specimens.csv&lt;/code&gt;（筛选 &lt;code&gt;2B_SplitPlot&lt;/code&gt;）及配方主表 &lt;code&gt;02_formulations_master.csv&lt;/code&gt;。&lt;/p&gt;
-    &lt;div class=&quot;synthetic-notice&quot;&gt;&lt;strong&gt;数据声明：&lt;/strong&gt;本实战中的全部配方配比、供应商数据、工艺参数、烧结曲线与测试数值均为&lt;strong&gt;虚构编造的仿真教学数据&lt;/strong&gt;（由脚本按教学模型生成），并非真实实验室或工厂实测结果，仅用于数据分析方法训练，不可用于指导实际材料配方或生产工艺。&lt;/div&gt;
+    &lt;div class=&quot;synthetic-notice&quot;&gt;&lt;strong&gt;数据声明：&lt;/strong&gt;本实战中的全部配方配比、供应商数据、工艺参数、烧结曲线与测试数值均为&lt;strong&gt;虚构编造的教学数据&lt;/strong&gt;（由脚本按教学模型生成），并非真实实验室或工厂实测结果，仅用于数据分析方法训练，不可用于指导实际材料配方或生产工艺。&lt;/div&gt;
 
 
     &lt;h2 id=&quot;scenario&quot; class=&quot;sub-heading&quot;&gt;一、试验背景与待解决的问题&lt;/h2&gt;
@@ -9679,7 +9679,7 @@
     &lt;h1&gt;实战四｜锁定主力配方后，确定烧结工艺窗口&lt;/h1&gt;
     &lt;p class=&quot;kw-subtitle&quot;&gt;&lt;strong&gt;核心知识点：&lt;/strong&gt;面心二次响应面（CCF） ｜ 决定系数 R² 与调整 R² ｜ 新炉 95% 预测区间 ｜ 双纵轴多指标叠加图（Overlay Plot） ｜ 重叠等高线图 ｜ 稳健设计 ｜ 中介变量混淆规避 ｜ 异常值保留与排除两组口径 ｜ 中心点与工艺边界的跨原料批次确认&lt;/p&gt;
     &lt;p class=&quot;subtitle&quot;&gt;案例解析：配套原始数据为 &lt;code&gt;data/student_data/03_rd_sintering_specimens.csv&lt;/code&gt;（&lt;code&gt;2C_RSM_CCF&lt;/code&gt; 与 &lt;code&gt;RD-F22&lt;/code&gt; 历史超温记录，以及 &lt;code&gt;RD-F23 ~ RD-F26&lt;/code&gt; 确认试验）。&lt;/p&gt;
-    &lt;div class=&quot;synthetic-notice&quot;&gt;&lt;strong&gt;数据声明：&lt;/strong&gt;本实战中的全部配方配比、供应商数据、工艺参数、烧结曲线与测试数值均为&lt;strong&gt;虚构编造的仿真教学数据&lt;/strong&gt;（由脚本按教学模型生成），并非真实实验室或工厂实测结果，仅用于数据分析方法训练，不可用于指导实际材料配方或生产工艺。&lt;/div&gt;
+    &lt;div class=&quot;synthetic-notice&quot;&gt;&lt;strong&gt;数据声明：&lt;/strong&gt;本实战中的全部配方配比、供应商数据、工艺参数、烧结曲线与测试数值均为&lt;strong&gt;虚构编造的教学数据&lt;/strong&gt;（由脚本按教学模型生成），并非真实实验室或工厂实测结果，仅用于数据分析方法训练，不可用于指导实际材料配方或生产工艺。&lt;/div&gt;
 
 
     &lt;h2 id=&quot;scenario&quot; class=&quot;sub-heading&quot;&gt;一、情景说明（终点数据分析问题）&lt;/h2&gt;
@@ -10330,7 +10330,7 @@
     &lt;h1&gt;实战五｜用 120 炉试产表建预警模型与排查抗弯强度异常下降&lt;/h1&gt;
     &lt;p class=&quot;kw-subtitle&quot;&gt;&lt;strong&gt;核心知识点：&lt;/strong&gt;均值/线性/树模型基线对比 ｜ 均方根误差 RMSE ｜ 整炉隔离防数据泄漏 ｜ 前向时间切分与按原料粉体批次留出 ｜ 输入超出训练范围的外推警报 ｜ 决策树路径分解与 SHAP 边界 ｜ 2×2 裂区对照与差中差（DiD）&lt;/p&gt;
     &lt;p class=&quot;subtitle&quot;&gt;案例解析：配套原始数据为 &lt;code&gt;data/student_data/05_trial_production_120runs.csv&lt;/code&gt;（字段说明见 &lt;code&gt;05_trial_production_fields.md&lt;/code&gt;），后续验证对照表为 &lt;code&gt;data/reference_answers/05b_rootcause_2x2_control.csv&lt;/code&gt;。&lt;/p&gt;
-    &lt;div class=&quot;synthetic-notice&quot;&gt;&lt;strong&gt;数据声明：&lt;/strong&gt;本实战中的全部配方配比、供应商数据、工艺参数、烧结曲线与测试数值均为&lt;strong&gt;虚构编造的仿真教学数据&lt;/strong&gt;（由脚本按教学模型生成），并非真实实验室或工厂实测结果，仅用于数据分析方法训练，不可用于指导实际材料配方或生产工艺。&lt;/div&gt;
+    &lt;div class=&quot;synthetic-notice&quot;&gt;&lt;strong&gt;数据声明：&lt;/strong&gt;本实战中的全部配方配比、供应商数据、工艺参数、烧结曲线与测试数值均为&lt;strong&gt;虚构编造的教学数据&lt;/strong&gt;（由脚本按教学模型生成），并非真实实验室或工厂实测结果，仅用于数据分析方法训练，不可用于指导实际材料配方或生产工艺。&lt;/div&gt;
 
 
     &lt;h2 id=&quot;scenario&quot; class=&quot;sub-heading&quot;&gt;一、试验背景、字段边界与两个待解决的问题&lt;/h2&gt;
@@ -11368,7 +11368,7 @@
     &lt;h1&gt;实战六｜小样本约束优化与降温验证&lt;/h1&gt;
     &lt;p class=&quot;kw-subtitle&quot;&gt;&lt;strong&gt;核心知识点：&lt;/strong&gt;贝叶斯定理（先验→后验） ｜ 高斯过程回归（GPR） ｜ 高斯核相似度与先验/后验标准差 ｜ 带约束期望改进（cEI） ｜ 批量虚拟填充（Kriging Believer）与本轮结束后清除 ｜ 工程机理约束 ｜ 主动学习（50% 模糊边界） ｜ 独立重复烧结确认边界&lt;/p&gt;
     &lt;p class=&quot;subtitle&quot;&gt;案例解析：首轮可见数据为 &lt;code&gt;data/student_data/04_bo_round1_visible.csv&lt;/code&gt; 与 &lt;code&gt;04_bo_round1_config.json&lt;/code&gt;；后续各轮与确认表位于 &lt;code&gt;data/reference_answers/04*.csv&lt;/code&gt;。&lt;/p&gt;
-    &lt;div class=&quot;synthetic-notice&quot;&gt;&lt;strong&gt;数据声明：&lt;/strong&gt;本实战中的全部配方配比、供应商数据、工艺参数、烧结曲线与测试数值均为&lt;strong&gt;虚构编造的仿真教学数据&lt;/strong&gt;（由脚本按教学模型生成），并非真实实验室或工厂实测结果，仅用于数据分析方法训练，不可用于指导实际材料配方或生产工艺。&lt;/div&gt;
+    &lt;div class=&quot;synthetic-notice&quot;&gt;&lt;strong&gt;数据声明：&lt;/strong&gt;本实战中的全部配方配比、供应商数据、工艺参数、烧结曲线与测试数值均为&lt;strong&gt;虚构编造的教学数据&lt;/strong&gt;（由脚本按教学模型生成），并非真实实验室或工厂实测结果，仅用于数据分析方法训练，不可用于指导实际材料配方或生产工艺。&lt;/div&gt;
 
 
     &lt;h2 id=&quot;scenario&quot; class=&quot;sub-heading&quot;&gt;一、试验条件与目标&lt;/h2&gt;

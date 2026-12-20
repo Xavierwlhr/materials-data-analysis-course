@@ -273,7 +273,7 @@
     <h1>实战五｜用 120 炉试产表建预警模型与排查抗弯强度异常下降</h1>
     <p class="kw-subtitle"><strong>核心知识点：</strong>均值/线性/树模型基线对比 ｜ 均方根误差 RMSE ｜ 整炉隔离防数据泄漏 ｜ 前向时间切分与按原料粉体批次留出 ｜ 输入超出训练范围的外推警报 ｜ 决策树路径分解与 SHAP 边界 ｜ 2×2 裂区对照与差中差（DiD）</p>
     <p class="subtitle">案例解析：配套原始数据为 <code>data/student_data/05_trial_production_120runs.csv</code>（字段说明见 <code>05_trial_production_fields.md</code>），后续验证对照表为 <code>data/reference_answers/05b_rootcause_2x2_control.csv</code>。</p>
-    <div class="synthetic-notice"><strong>数据声明：</strong>本实战中的全部配方配比、供应商数据、工艺参数、烧结曲线与测试数值均为<strong>虚构编造的仿真教学数据</strong>（由脚本按教学模型生成），并非真实实验室或工厂实测结果，仅用于数据分析方法训练，不可用于指导实际材料配方或生产工艺。</div>
+    <div class="synthetic-notice"><strong>数据声明：</strong>本实战中的全部配方配比、供应商数据、工艺参数、烧结曲线与测试数值均为<strong>虚构编造的教学数据</strong>（由脚本按教学模型生成），并非真实实验室或工厂实测结果，仅用于数据分析方法训练，不可用于指导实际材料配方或生产工艺。</div>
 
 
     <h2 id="scenario" class="sub-heading">一、试验背景、字段边界与两个待解决的问题</h2>
