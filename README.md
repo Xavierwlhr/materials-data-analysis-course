@@ -13,8 +13,8 @@
 
 ### 方式 1：只看网页自学（零门槛，不装任何软件）
 
-1. 点击本页右上角 **Code → Download ZIP** 下载并解压（或直接访问本项目开启后的 GitHub Pages 在线网址）。
-2. 用任意浏览器双击打开根目录下的 [`index.html`](./index.html)（各网页顶部已全部互链，随时一键跳转），或直接双击 [`all_in_one_reader.html`](./all_in_one_reader.html) 在单窗口左侧目录栏中一键切换全部 9 份网页。
+1. 直接访问在线课程主页：https://xavierwlhr.github.io/materials-data-analysis-course/ （或点击本页右上角 **Code → Download ZIP** 下载解压离线浏览）。
+2. 离线使用时，用任意浏览器双击打开根目录下的 [`index.html`](./index.html)（各网页顶部已全部互链，随时一键跳转），或直接双击 [`all_in_one_reader.html`](./all_in_one_reader.html) 在单窗口左侧目录栏中一键切换全部 9 份网页。
 3. 自由选择切入顺序：
    - **先学知识点**：打开 `docs/textbook.html`（全书 4 阶段 9 章 37 节完整精讲与图解）与 `docs/handbook.html`（方法选型总表 ＋ AI 8 项自检清单 ＋ 31 张核心概念卡）。
    - **先做实战案例**：直接打开 `docs/cases/` 下的 6 套实战精解网页，遇到不懂的概念再回查对应章节。
@@ -37,17 +37,62 @@
 
 ## 课程内容与原始数据对照表
 
-学习者可以**按顺序学完 9 章再去打通 6 场实战**，也可以**直接从最贴近自己工作的实战切入、遇到卡点再查对应章节**。
+学习者可以**按顺序学完 9 章再去打通 6 场实战**，也可以**直接从最贴近自己工作的实战切入、遇到卡点再查对应章节**。下表中，**开局**数据均位于 `data/student_data/`，**解锁**验证表均位于 `data/reference_answers/`，点击「在线阅读」可直接打开对应精解网页（本地路径为 `docs/cases/`）。
 
-| 实战 | 核心研发问题 | 对应章节 | 开局传给 AI 的原始数据（`data/student_data/`） | 后续解锁验证表（`data/reference_answers/`） | 精解网页 |
-| --- | --- | --- | --- | --- | --- |
-| **实战一** | 新配方强度是否高于旧配方，能否进入下一轮 | 第 2–4 章 | `03a_case01_formulation_pairing.csv`（4 炉 24 根，1568 ℃） | 无 | `docs/cases/case01_formulation_pairing.html` |
-| **实战二** | 三家氧化铝粉体供应商如何定主供与备选 | 第 2–4 章 | `01_granulation_batches.csv`（筛选 `1B_Supplier_Lot_QC`） | 无 | `docs/cases/case02_supplier_qc.html` |
-| **实战三（上）** | 4 因素 3 水平喷雾造粒如何用 9 锅排主次并拆交互 | 第 5–6 章 | `01_granulation_batches.csv`（前 9 行 `1A_L9_Screen`） | `01b_granulation_2x2_followup.csv` | `docs/cases/case03a_orthogonal_doe.html` |
-| **实战三（下）** | 整炉改温度、炉内并排 4 配方如何做方差分析 | 第 5–6 章 | `03_rd_sintering_specimens.csv`（`2B_SplitPlot`）+ `02_formulations_master.csv` | `03b_additive_temp_control.csv`（选读） | `docs/cases/case03b_splitplot_anova.html` |
-| **实战四** | 锁定主力配方后如何定多指标稳健烧结窗口并确认 | 第 5、7 章 | `03_rd_sintering_specimens.csv`（`2C_RSM_CCF` + `RD-F22` + `RD-F23~26`） | 无 | `docs/cases/case04_process_window.html` |
-| **实战五** | 如何验收 120 炉预警模型并查实连续 4 炉降强真因 | 第 8 章 | `05_trial_production_120runs.csv` + `05_trial_production_fields.md` | `05b_rootcause_2x2_control.csv` | `docs/cases/case05_trial_ml_audit.html` |
-| **实战六** | 仅 4 点起步，如何在排炉受限下优化并探降温下界 | 第 8–9 章 | `04_bo_round1_visible.csv` + `04_bo_round1_config.json` | `04b_bo_round2_kb_trace.csv`、`04_bo_all_rounds_full.csv`、`04c_bo_independent_confirmation.csv` | `docs/cases/case06_bayesian_opt.html` |
+<table>
+  <thead>
+    <tr>
+      <th width="14%" align="left">实战与章节</th>
+      <th width="31%" align="left">核心研发问题</th>
+      <th width="43%" align="left">配套数据（开局上传 / 后续解锁）</th>
+      <th width="12%" align="center">精解网页</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>实战一</strong><br>第 2–4 章</td>
+      <td>新配方强度是否高于旧配方，能否进入下一轮</td>
+      <td><strong>开局</strong>：<a href="./data/student_data/03a_case01_formulation_pairing.csv"><code>03a_case01_formulation_pairing.csv</code></a><br>（4 炉 24 根，1568 ℃；无后续解锁表）</td>
+      <td align="center"><a href="https://xavierwlhr.github.io/materials-data-analysis-course/docs/cases/case01_formulation_pairing.html">在线阅读</a></td>
+    </tr>
+    <tr>
+      <td><strong>实战二</strong><br>第 2–4 章</td>
+      <td>三家氧化铝粉体供应商如何定主供与备选</td>
+      <td><strong>开局</strong>：<a href="./data/student_data/01_granulation_batches.csv"><code>01_granulation_batches.csv</code></a><br>（筛选 <code>1B_Supplier_Lot_QC</code>；无后续解锁表）</td>
+      <td align="center"><a href="https://xavierwlhr.github.io/materials-data-analysis-course/docs/cases/case02_supplier_qc.html">在线阅读</a></td>
+    </tr>
+    <tr>
+      <td><strong>实战三（上）</strong><br>第 5–6 章</td>
+      <td>4 因素 3 水平喷雾造粒如何用 9 锅排主次并拆交互</td>
+      <td><strong>开局</strong>：<a href="./data/student_data/01_granulation_batches.csv"><code>01_granulation_batches.csv</code></a>（前 9 行 <code>1A_L9_Screen</code>）<br><strong>解锁</strong>：<a href="./data/reference_answers/01b_granulation_2x2_followup.csv"><code>01b_granulation_2x2_followup.csv</code></a></td>
+      <td align="center"><a href="https://xavierwlhr.github.io/materials-data-analysis-course/docs/cases/case03a_orthogonal_doe.html">在线阅读</a></td>
+    </tr>
+    <tr>
+      <td><strong>实战三（下）</strong><br>第 5–6 章</td>
+      <td>整炉改温度、炉内并排 4 配方如何做方差分析</td>
+      <td><strong>开局</strong>：<a href="./data/student_data/03_rd_sintering_specimens.csv"><code>03_rd_sintering_specimens.csv</code></a>（<code>2B_SplitPlot</code>）<br>　　　<a href="./data/student_data/02_formulations_master.csv"><code>02_formulations_master.csv</code></a><br><strong>解锁</strong>：<a href="./data/reference_answers/03b_additive_temp_control.csv"><code>03b_additive_temp_control.csv</code></a>（选读）</td>
+      <td align="center"><a href="https://xavierwlhr.github.io/materials-data-analysis-course/docs/cases/case03b_splitplot_anova.html">在线阅读</a></td>
+    </tr>
+    <tr>
+      <td><strong>实战四</strong><br>第 5、7 章</td>
+      <td>锁定主力配方后如何定多指标稳健烧结窗口并确认</td>
+      <td><strong>开局</strong>：<a href="./data/student_data/03_rd_sintering_specimens.csv"><code>03_rd_sintering_specimens.csv</code></a><br>（<code>2C_RSM_CCF</code> + <code>RD-F22</code> + <code>RD-F23~26</code>；无解锁表）</td>
+      <td align="center"><a href="https://xavierwlhr.github.io/materials-data-analysis-course/docs/cases/case04_process_window.html">在线阅读</a></td>
+    </tr>
+    <tr>
+      <td><strong>实战五</strong><br>第 8 章</td>
+      <td>如何验收 120 炉预警模型并查实连续 4 炉降强真因</td>
+      <td><strong>开局</strong>：<a href="./data/student_data/05_trial_production_120runs.csv"><code>05_trial_production_120runs.csv</code></a><br>　　　<a href="./data/student_data/05_trial_production_fields.md"><code>05_trial_production_fields.md</code></a><br><strong>解锁</strong>：<a href="./data/reference_answers/05b_rootcause_2x2_control.csv"><code>05b_rootcause_2x2_control.csv</code></a></td>
+      <td align="center"><a href="https://xavierwlhr.github.io/materials-data-analysis-course/docs/cases/case05_trial_ml_audit.html">在线阅读</a></td>
+    </tr>
+    <tr>
+      <td><strong>实战六</strong><br>第 8–9 章</td>
+      <td>仅 4 点起步，如何在排炉受限下优化并探降温下界</td>
+      <td><strong>开局</strong>：<a href="./data/student_data/04_bo_round1_visible.csv"><code>04_bo_round1_visible.csv</code></a><br>　　　<a href="./data/student_data/04_bo_round1_config.json"><code>04_bo_round1_config.json</code></a><br><strong>解锁</strong>：<a href="./data/reference_answers/04b_bo_round2_kb_trace.csv"><code>04b_bo_round2_kb_trace.csv</code></a><br>　　　<a href="./data/reference_answers/04_bo_all_rounds_full.csv"><code>04_bo_all_rounds_full.csv</code></a><br>　　　<a href="./data/reference_answers/04c_bo_independent_confirmation.csv"><code>04c_bo_independent_confirmation.csv</code></a></td>
+      <td align="center"><a href="https://xavierwlhr.github.io/materials-data-analysis-course/docs/cases/case06_bayesian_opt.html">在线阅读</a></td>
+    </tr>
+  </tbody>
+</table>
 
 ---
 
