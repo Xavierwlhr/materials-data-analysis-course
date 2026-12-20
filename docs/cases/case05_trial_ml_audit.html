@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>实战五｜试产 120 炉预警模型验收与异常降强排查</title>
+  <style>
+    :root {
+      --background: #ffffff;
+      --foreground: #1f2328;
+      --muted-foreground: #59636e;
+      --primary: #1d5b96;
+      --border: #d0d7de;
+      --tint-peach: #FDF3EC;
+      --tint-green: #F1F8EC;
+      --tint-yellow: #FFFAEB;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0d1117;
+        --foreground: #e6edf3;
+        --muted-foreground: #8b949e;
+        --primary: #58a6ff;
+        --border: #30363d;
+        --tint-peach: rgba(251, 229, 214, 0.08);
+        --tint-green: rgba(226, 240, 217, 0.08);
+        --tint-yellow: rgba(255, 242, 204, 0.08);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0 0 56px;
+      background: var(--background);
+      color: color-mix(in srgb, var(--foreground) 90%, transparent);
+      font-family: "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16.5px;
+      line-height: 1.8;
+      letter-spacing: 0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--background);
+      border-bottom: 1px solid var(--border);
+      padding: 9px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .nav-title { font-weight: 700; color: var(--foreground); font-size: 15.5px; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 14.5px; }
+    .nav-links a { color: var(--primary); text-decoration: none; }
+    .nav-links a:hover { text-decoration: underline; }
+    .container { max-width: 920px; margin: 0 auto; padding: 20px 20px 0; }
+    h1 { margin: 0 0 6px; font-size: 23px; color: var(--foreground); }
+    .kw-subtitle {
+      margin: 4px 0 8px;
+      padding: 6px 12px;
+      border-left: 3px solid var(--primary);
+      background: color-mix(in srgb, var(--primary) 7%, transparent);
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--foreground);
+    }
+    .subtitle { margin: 0 0 14px; font-size: 14.8px; color: var(--muted-foreground); }
+    h2.sub-heading {
+      margin: 24px 0 8px;
+      padding-left: 10px;
+      border-left: 3px solid var(--primary);
+      font-size: 18px;
+      color: var(--foreground);
+    }
+    p { margin: 0 0 8px; }
+    .meta-box {
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--primary);
+      padding: 11px 15px;
+      margin: 10px 0 14px;
+      font-size: 15.5px;
+    }
+    .task-box {
+      border: 1px solid var(--border);
+      border-left: 4px solid #b54708;
+      background: var(--tint-peach);
+      padding: 12px 16px;
+      margin: 12px 0 14px;
+      font-size: 15.5px;
+    }
+    .supp-block {
+      margin: 14px 0;
+      padding: 13px 16px;
+      border: 1px dashed var(--border);
+      border-left: 4px solid #b57c00;
+      background: var(--tint-yellow);
+      font-size: 15.5px;
+    }
+    .supp-title {
+      margin: 0 0 7px;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--foreground);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .supp-badge {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border: 1px solid #b57c00;
+      color: #8a5e00;
+      border-radius: 3px;
+    }
+    .chart-box {
+      margin: 8px 0 12px;
+      border: 1px solid var(--border);
+      padding: 8px;
+      background: var(--background);
+    }
+    .tbl-title {
+      text-align: center;
+      font-weight: 700;
+      color: var(--foreground);
+      font-size: 15px;
+      margin: 12px 0 6px;
+    }
+    .table-wrap { margin-bottom: 12px; }
+    table.pure-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 14px;
+      line-height: 1.5;
+      background: var(--background);
+    }
+    table.pure-table th,
+    table.pure-table td {
+      border: 1px solid var(--border);
+      padding: 6px 4px;
+      text-align: center;
+      vertical-align: middle;
+      background: transparent;
+      font-weight: 400;
+      word-break: break-word;
+    }
+    table.pure-table thead th {
+      font-weight: 700;
+      color: var(--foreground);
+      border-bottom: 1.5px solid var(--foreground);
+    }
+    table.pure-table td.left-cell,
+    table.pure-table th.left-cell { text-align: left; padding-left: 8px; }
+    table.pure-table tr.tint-peach td { background: var(--tint-peach); }
+    table.pure-table tr.tint-green td { background: var(--tint-green); }
+    table.pure-table tr.group-sep td { border-top: 2px solid var(--foreground); }
+    .note-foot {
+      font-size: 14px;
+      color: var(--muted-foreground);
+      margin-top: -4px;
+      margin-bottom: 10px;
+    }
+    math {
+      font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif;
+      font-size: 1.02em;
+      line-height: 1.65;
+      color: var(--foreground);
+    }
+    .eq-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 8px 0 5px;
+      padding: 10px 14px;
+      background: var(--background);
+      border: 1px solid var(--border);
+    }
+    .eq-main {
+      flex: 1;
+      min-width: 0;
+      text-align: center;
+      overflow: visible;
+      padding: 2px 0;
+    }
+    .eq-num {
+      flex: 0 0 auto;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--muted-foreground);
+      padding-left: 6px;
+    }
+    .eq-desc {
+      margin: 0 0 11px;
+      font-size: 14.5px;
+      line-height: 1.72;
+      color: var(--muted-foreground);
+    }
+
+    .course-bar {
+      background: color-mix(in srgb, var(--primary) 6%, var(--background));
+      border-bottom: 1px solid var(--border);
+      padding: 6px 16px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .course-bar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 12px;
+    }
+    .course-bar a {
+      color: var(--primary);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .course-bar a:hover {
+      text-decoration: underline;
+    }
+    .course-bar a.active-doc {
+      color: var(--foreground);
+      font-weight: 700;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 1px;
+    }
+    .course-bar .bar-sep {
+      color: var(--border);
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="course-bar" aria-label="课程文件快速切换">
+    <div class="course-bar-inner">
+      <a href="../../index.html" data-doc-key="home">首页</a> <span class="bar-sep">|</span> <a href="../../all_in_one_reader.html" data-doc-key="aio">合集单页版</a> <span class="bar-sep">|</span> <a href="../../docs/handbook.html" data-doc-key="hb">速查手册</a> <span class="bar-sep">|</span> <a href="../../docs/textbook.html" data-doc-key="tb">全书 9 章精讲</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case01_formulation_pairing.html" data-doc-key="s1">实战一·配方</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case02_supplier_qc.html" data-doc-key="s2">实战二·造粒</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case03a_orthogonal_doe.html" data-doc-key="s3a">实战三上·正交</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case03b_splitplot_anova.html" data-doc-key="s3b">实战三下·裂区</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case04_process_window.html" data-doc-key="s4">实战四·窗口</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case05_trial_ml_audit.html" data-doc-key="s5" class="active-doc">实战五·试产</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case06_bayesian_opt.html" data-doc-key="s6">实战六·优化</a>
+    </div>
+  </div>
+  <nav class="sticky-nav">
+    <div class="nav-title">实战五｜试产 120 炉预警模型与异常降强排查</div>
+    <div class="nav-links">
+      <a href="../../index.html">← 首页</a>
+      <a href="../handbook.html">速查手册</a>
+      <a href="../textbook.html">知识精讲</a>
+      <a href="#scenario">试验背景与问题</a>
+      <a href="#raw-sample">原表与探索双图</a>
+      <a href="#prob1-pbl">问题一：预警验收</a>
+      <a href="#prob2-task">问题二：归因拆解</a>
+      <a href="#rc-05b">2×2 对照实测</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1>实战五｜用 120 炉试产表建预警模型与排查异常降强</h1>
+    <p class="kw-subtitle"><strong>核心知识点：</strong>均值/线性/树模型基线对比 ｜ 均方根误差 RMSE ｜ 整炉隔离防数据泄漏 ｜ 前向时间切分与粉批留出 ｜ 输入越界外推警报 ｜ 树路径分解与 SHAP 边界 ｜ 2×2 裂区对照与差中差（DiD）</p>
+    <p class="subtitle">实战精解：配套原始数据为 <code>data/student_data/05_trial_production_120runs.csv</code>（字段说明见 <code>05_trial_production_fields.md</code>），后续验证对照表为 <code>data/reference_answers/05b_rootcause_2x2_control.csv</code>。</p>
+
+    <h2 id="scenario" class="sub-heading">一、试验背景、字段边界与两个待解决的问题</h2>
+    <div class="meta-box">
+      <strong>数据背景</strong>：试产车间在 <code>Line-1</code> 与 <code>Line-2</code> 两条产线上按生产顺序记录了 <strong>120 炉试产数据</strong>（<code>05_trial_production_120runs.csv</code>，每炉 3 根试条，共 <strong>360 行</strong>，跨 12 个原料粉批 <code>MP-LOT-01 ~ MP-LOT-12</code>，涵盖 3 个配方：<code>C-P1</code> 试探低温范围、<code>C-P2</code> 较高温度试产、<code>C-P3</code> 另一配方）。四项规格要求：抗弯强度 ≥ 400 MPa、相对密度 ≥ 98.0%、线收缩率 16.0%–18.0%、烧结温度 ≤ 1600 ℃。<br />
+      <strong>预测时点与字段分组</strong>：模型用于<strong>烧成出炉后、抗弯强度破坏测试出结果前的风险筛查</strong>：<br />
+      1. <strong>炉级物理输入（10 列）</strong>：烧结温度、保温时间、升温速率、实际 MgO、实际 SiO₂、每炉投料口取样测得的粉体 D50 与 BET、浆料固含量、成型压力、炉前露点仪测得的保温段气氛露点（越负越干燥）。<br />
+      2. <strong>逐条变化量（未入炉级模型）</strong>：干坯相对密度（每根试条单独变化）。<br />
+      3. <strong>分层与追溯列（不入预测特征）</strong>：炉号、生产序号、产线、原料粉批、目标配方编号、操作员（甲/乙）、班次、试条号。<br />
+      4. <strong>烧后测试输出（Y）</strong>：抗弯强度、相对密度、线收缩率。
+    </div>
+    <div class="task-box">
+      <strong>本练待解决的两个工程与数据分析问题</strong>：<br />
+      <strong>问题一（建预警模型与上线验收）</strong>：利用这张 120 炉（360 行）试产表建立出炉后强度预警模型（预测炉均 &lt; 400 MPa 触发复检），应如何切分训练与验证数据、选择哪些输入列、核对哪些验收指标后才能决定能否上线？<br />
+      <strong>问题二（排查后期异常降强与补烧验证）</strong>：后期连续 4 炉（MP-112 至 MP-115）在 1561–1567 ℃ 常规高温下强度骤降至 325–353 MPa，如何通过数据分析缩小重点排查对象，并设计最小对照试验拆清交互作用？
+    </div>
+
+    <h2 id="raw-sample" class="sub-heading">二、120 炉试产原始数据抽样（表 1）与探索双图（图 1、图 2）</h2>
+    <div class="tbl-title">表 1　05_trial_production_120runs.csv 关键代表炉次原始明细（全表 120 炉 / 360 行，按炉汇总展示 11 炉）</div>
+    <div class="table-wrap">
+      <table class="pure-table">
+        <colgroup>
+          <col style="width: 9%;" /><col style="width: 7%;" /><col style="width: 11%;" /><col style="width: 9%;" />
+          <col style="width: 9%;" /><col style="width: 8%;" /><col style="width: 8%;" /><col style="width: 8%;" />
+          <col style="width: 17%;" /><col style="width: 7%;" /><col style="width: 7%;" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>炉号</th><th>配方</th><th>原料粉批</th><th>产线 /<br />操作员</th><th>温度<br />℃</th>
+            <th>粉 D50<br />μm</th><th>BET<br />m²/g</th><th>露点<br />℃</th><th>同炉 3 根强度<br />(MPa)</th><th>炉均<br />MPa</th><th>密度<br />%TD</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>MP-001</td><td>C-P1</td><td>LOT-01</td><td>L1 / 甲</td><td>1512.4</td><td>0.620</td><td>10.62</td><td>−37.0</td><td>381.5 / 381.5 / 382.7</td><td>381.9</td><td>96.66</td></tr>
+          <tr><td>MP-002</td><td>C-P3</td><td>LOT-01</td><td>L1 / 甲</td><td>1519.2</td><td>0.668</td><td>10.80</td><td>−35.3</td><td>419.5 / 421.2 / 421.8</td><td>420.8</td><td>98.41</td></tr>
+          <tr><td>MP-003</td><td>C-P2</td><td>LOT-01</td><td>L2 / 乙</td><td>1569.3</td><td>0.649</td><td>11.33</td><td>−30.7</td><td>426.0 / 425.1 / 422.5</td><td>424.5</td><td>99.33</td></tr>
+          <tr><td>MP-097</td><td>C-P1</td><td>LOT-10</td><td>L1 / 甲</td><td>1510.9</td><td>0.672</td><td>10.59</td><td>−34.0</td><td>366.1 / 366.7 / 364.8</td><td>365.9</td><td>95.93</td></tr>
+          <tr><td>MP-108</td><td>C-P2</td><td>LOT-11</td><td>L2 / 乙</td><td><strong>1572.0</strong></td><td>0.643</td><td>10.91</td><td>−38.5</td><td>418.7 / 420.7 / 418.6</td><td>419.3</td><td>99.29</td></tr>
+          <tr><td>MP-111</td><td>C-P2</td><td>LOT-12</td><td>L2 / 乙</td><td>1568.4</td><td>0.660</td><td>10.76</td><td>−29.8</td><td>427.3 / 429.8 / 422.4</td><td>426.5</td><td>99.35</td></tr>
+          <tr class="tint-peach group-sep"><td><strong>MP-112</strong></td><td>C-P2</td><td>LOT-12</td><td>L2 / 甲</td><td>1566.2</td><td><strong>0.820</strong></td><td><strong>9.62</strong></td><td><strong>−18.2</strong></td><td>354.5 / 350.6 / 354.4</td><td><strong>353.2</strong></td><td>98.39</td></tr>
+          <tr class="tint-peach"><td><strong>MP-114</strong></td><td>C-P2</td><td>LOT-12</td><td>L2 / 乙</td><td>1567.1</td><td><strong>0.812</strong></td><td><strong>9.77</strong></td><td><strong>−18.7</strong></td><td>346.0 / 345.7 / 350.3</td><td><strong>347.3</strong></td><td>98.64</td></tr>
+          <tr class="tint-peach"><td><strong>MP-115</strong></td><td>C-P2</td><td>LOT-12</td><td>L2 / 甲</td><td>1561.4</td><td><strong>0.833</strong></td><td><strong>9.66</strong></td><td><strong>−18.6</strong></td><td>326.0 / 326.9 / 324.2</td><td><strong>325.7</strong></td><td>97.82</td></tr>
+          <tr class="tint-green group-sep"><td>MP-117</td><td>C-P2</td><td>LOT-12</td><td>L2 / 乙</td><td>1564.9</td><td>0.673</td><td>10.56</td><td>−32.4</td><td>418.9 / 421.5 / 416.8</td><td>419.1</td><td>99.09</td></tr>
+          <tr class="tint-green"><td>MP-120</td><td>C-P2</td><td>LOT-12</td><td>L2 / 乙</td><td>1566.9</td><td>0.620</td><td>10.75</td><td>−37.1</td><td>431.5 / 434.1 / 434.0</td><td>433.2</td><td>99.43</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-foot">注：正常 116 炉中全部低于 400 MPa 的炉次均属试探低温的 C-P1（1506.3–1532.9 ℃）；MP-112 至 MP-115 四炉处于正常高温但 D50、BET 与露点同时异常；MP-117、MP-120 为同配方同产线恢复对照炉。</p>
+
+    <div class="chart-box">
+      <svg viewBox="0 0 800 315" style="width:100%; height:auto; display:block;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="120炉强度和密度随温度双纵轴图">
+        <text x="400" y="24" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--foreground)">图 1　120 炉炉均强度（蓝/红圆）与相对密度（橙方）随温度变化</text>
+        <line x1="75" y1="265" x2="705" y2="265" stroke="var(--foreground)" stroke-width="1.3" />
+        <line x1="75" y1="45" x2="75" y2="265" stroke="var(--primary)" stroke-width="1.3" />
+        <line x1="705" y1="45" x2="705" y2="265" stroke="#b57c00" stroke-width="1.3" />
+        <line x1="75" y1="141.2" x2="705" y2="141.2" stroke="#c62828" stroke-width="1.3" stroke-dasharray="5 4" />
+        <text x="82" y="135" font-size="12.5" font-weight="700" fill="#c62828">强度 400 MPa</text>
+        <line x1="75" y1="142.8" x2="705" y2="142.8" stroke="#b57c00" stroke-width="1.2" stroke-dasharray="3 4" />
+        <text x="698" y="158" text-anchor="end" font-size="12.5" font-weight="700" fill="#b57c00">密度 98.0%</text>
+        <g><rect x="170.2" y="206.0" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="223.7" y="120.1" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="618.2" y="75.1" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="259.1" y="165.7" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="416.6" y="80.0" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="629.3" y="68.1" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="277.2" y="177.4" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="497.0" y="77.4" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="467.8" y="88.8" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="334.0" y="116.8" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="498.5" y="72.0" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="584.4" y="77.5" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="183.5" y="212.3" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="496.2" y="71.3" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="636.3" y="70.5" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="264.7" y="168.3" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="277.2" y="111.9" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="578.1" y="75.1" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="345.8" y="133.6" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="418.2" y="83.4" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="487.5" y="83.7" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="210.3" y="172.5" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="254.4" y="133.6" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="508.0" y="81.4" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="331.6" y="143.0" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="368.6" y="83.9" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="555.2" y="77.5" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="122.1" y="250.3" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="486.7" y="81.4" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="543.4" y="80.5" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="339.5" y="134.4" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="422.2" y="77.0" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="517.4" y="76.2" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="138.7" y="222.7" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="336.3" y="85.0" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="577.3" y="74.0" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="148.1" y="247.2" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="387.5" y="87.3" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="561.5" y="67.3" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="318.2" y="129.0" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="352.8" y="84.5" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="543.4" y="84.2" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="270.2" y="149.2" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="445.8" y="75.6" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="589.9" y="72.6" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="191.4" y="185.3" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="319.0" y="92.7" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="538.7" y="78.5" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="341.8" y="131.0" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="331.6" y="86.8" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="567.0" y="78.4" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="157.5" y="240.2" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="337.1" y="95.6" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="593.0" y="68.6" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="154.4" y="247.8" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="264.7" y="115.7" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="589.1" y="78.0" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="364.7" y="132.5" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="250.5" y="113.6" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="604.1" y="76.4" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="334.7" y="125.3" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="490.7" y="73.8" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="604.8" y="69.2" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="173.3" y="206.4" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="293.0" y="107.5" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="567.0" y="78.4" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="122.1" y="264.3" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="305.6" y="97.7" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="534.8" y="96.0" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="195.3" y="201.2" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="254.4" y="120.4" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="509.6" y="83.1" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="215.0" y="178.7" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="376.5" y="83.1" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="504.0" y="83.6" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="189.0" y="206.4" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="427.7" y="83.4" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="557.6" y="83.2" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="263.1" y="159.3" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="295.4" y="107.0" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="630.0" y="69.7" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="246.5" y="192.6" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="304.8" y="112.7" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="521.4" y="88.1" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="393.0" y="114.4" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="256.8" y="110.8" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="561.5" y="80.1" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="228.4" y="189.7" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="257.6" y="124.1" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="484.4" y="86.3" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="371.8" y="110.9" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="384.3" y="84.5" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="523.7" y="80.6" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="361.5" y="124.5" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="266.2" y="121.0" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="594.6" y="70.5" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="158.3" y="241.3" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="430.8" y="78.5" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="515.1" y="75.9" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="399.3" y="105.6" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="336.3" y="98.6" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="537.1" y="78.0" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="384.3" y="105.2" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="304.8" y="100.0" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="575.7" y="81.1" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="267.8" y="166.7" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="497.0" y="74.9" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="639.5" y="77.4" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="389.9" y="107.2" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="301.7" y="96.9" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="611.2" y="74.3" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="593.8" y="121.2" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="589.1" y="123.8" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="600.9" y="109.0" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="556.0" y="149.1" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="217.4" y="128.7" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="583.6" y="87.0" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="400.9" y="98.6" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="334.0" y="104.3" width="5" height="5" fill="#b57c00" opacity="0.65" />
+<rect x="599.3" y="70.4" width="5" height="5" fill="#b57c00" opacity="0.65" /></g><g><circle cx="172.7" cy="166.1" r="3.2" fill="#1d5b96" />
+<circle cx="226.2" cy="112.6" r="3.2" fill="#1d5b96" />
+<circle cx="620.7" cy="107.5" r="3.2" fill="#1d5b96" />
+<circle cx="261.6" cy="143.3" r="3.2" fill="#1d5b96" />
+<circle cx="419.1" cy="75.0" r="3.2" fill="#1d5b96" />
+<circle cx="631.8" cy="89.8" r="3.2" fill="#1d5b96" />
+<circle cx="279.8" cy="142.4" r="3.2" fill="#1d5b96" />
+<circle cx="499.5" cy="94.2" r="3.2" fill="#1d5b96" />
+<circle cx="470.3" cy="88.0" r="3.2" fill="#1d5b96" />
+<circle cx="336.5" cy="100.9" r="3.2" fill="#1d5b96" />
+<circle cx="501.0" cy="78.0" r="3.2" fill="#1d5b96" />
+<circle cx="586.9" cy="100.5" r="3.2" fill="#1d5b96" />
+<circle cx="186.0" cy="154.7" r="3.2" fill="#1d5b96" />
+<circle cx="498.7" cy="93.6" r="3.2" fill="#1d5b96" />
+<circle cx="638.8" cy="108.8" r="3.2" fill="#1d5b96" />
+<circle cx="267.2" cy="132.7" r="3.2" fill="#1d5b96" />
+<circle cx="279.8" cy="108.4" r="3.2" fill="#1d5b96" />
+<circle cx="580.6" cy="100.8" r="3.2" fill="#1d5b96" />
+<circle cx="348.3" cy="115.1" r="3.2" fill="#1d5b96" />
+<circle cx="420.7" cy="99.3" r="3.2" fill="#1d5b96" />
+<circle cx="490.0" cy="86.8" r="3.2" fill="#1d5b96" />
+<circle cx="212.8" cy="139.9" r="3.2" fill="#1d5b96" />
+<circle cx="256.9" cy="125.6" r="3.2" fill="#1d5b96" />
+<circle cx="510.5" cy="92.4" r="3.2" fill="#1d5b96" />
+<circle cx="334.1" cy="128.2" r="3.2" fill="#1d5b96" />
+<circle cx="371.1" cy="78.0" r="3.2" fill="#1d5b96" />
+<circle cx="557.7" cy="86.0" r="3.2" fill="#1d5b96" />
+<circle cx="124.6" cy="193.6" r="3.2" fill="#1d5b96" />
+<circle cx="489.2" cy="93.6" r="3.2" fill="#1d5b96" />
+<circle cx="545.9" cy="103.1" r="3.2" fill="#1d5b96" />
+<circle cx="342.0" cy="129.9" r="3.2" fill="#1d5b96" />
+<circle cx="424.7" cy="59.6" r="3.2" fill="#1d5b96" />
+<circle cx="519.9" cy="80.1" r="3.2" fill="#1d5b96" />
+<circle cx="141.2" cy="173.2" r="3.2" fill="#1d5b96" />
+<circle cx="338.8" cy="83.2" r="3.2" fill="#1d5b96" />
+<circle cx="579.8" cy="83.3" r="3.2" fill="#1d5b96" />
+<circle cx="150.6" cy="186.5" r="3.2" fill="#1d5b96" />
+<circle cx="390.0" cy="90.2" r="3.2" fill="#1d5b96" />
+<circle cx="564.0" cy="83.4" r="3.2" fill="#1d5b96" />
+<circle cx="320.7" cy="109.2" r="3.2" fill="#1d5b96" />
+<circle cx="355.3" cy="92.6" r="3.2" fill="#1d5b96" />
+<circle cx="545.9" cy="93.7" r="3.2" fill="#1d5b96" />
+<circle cx="272.7" cy="122.0" r="3.2" fill="#1d5b96" />
+<circle cx="448.3" cy="84.9" r="3.2" fill="#1d5b96" />
+<circle cx="592.4" cy="92.3" r="3.2" fill="#1d5b96" />
+<circle cx="193.9" cy="145.2" r="3.2" fill="#1d5b96" />
+<circle cx="321.5" cy="87.6" r="3.2" fill="#1d5b96" />
+<circle cx="541.2" cy="94.8" r="3.2" fill="#1d5b96" />
+<circle cx="344.3" cy="108.4" r="3.2" fill="#1d5b96" />
+<circle cx="334.1" cy="87.0" r="3.2" fill="#1d5b96" />
+<circle cx="569.5" cy="101.1" r="3.2" fill="#1d5b96" />
+<circle cx="160.0" cy="181.2" r="3.2" fill="#1d5b96" />
+<circle cx="339.6" cy="92.3" r="3.2" fill="#1d5b96" />
+<circle cx="595.5" cy="85.1" r="3.2" fill="#1d5b96" />
+<circle cx="156.9" cy="190.7" r="3.2" fill="#1d5b96" />
+<circle cx="267.2" cy="99.7" r="3.2" fill="#1d5b96" />
+<circle cx="591.6" cy="95.4" r="3.2" fill="#1d5b96" />
+<circle cx="367.2" cy="106.8" r="3.2" fill="#1d5b96" />
+<circle cx="253.0" cy="111.0" r="3.2" fill="#1d5b96" />
+<circle cx="606.6" cy="113.6" r="3.2" fill="#1d5b96" />
+<circle cx="337.2" cy="121.6" r="3.2" fill="#1d5b96" />
+<circle cx="493.2" cy="89.2" r="3.2" fill="#1d5b96" />
+<circle cx="607.3" cy="91.2" r="3.2" fill="#1d5b96" />
+<circle cx="175.8" cy="157.4" r="3.2" fill="#1d5b96" />
+<circle cx="295.5" cy="97.3" r="3.2" fill="#1d5b96" />
+<circle cx="569.5" cy="83.6" r="3.2" fill="#1d5b96" />
+<circle cx="124.6" cy="205.8" r="3.2" fill="#1d5b96" />
+<circle cx="308.1" cy="94.6" r="3.2" fill="#1d5b96" />
+<circle cx="537.3" cy="123.4" r="3.2" fill="#1d5b96" />
+<circle cx="197.8" cy="170.7" r="3.2" fill="#1d5b96" />
+<circle cx="256.9" cy="123.1" r="3.2" fill="#1d5b96" />
+<circle cx="512.1" cy="90.0" r="3.2" fill="#1d5b96" />
+<circle cx="217.5" cy="145.6" r="3.2" fill="#1d5b96" />
+<circle cx="379.0" cy="74.1" r="3.2" fill="#1d5b96" />
+<circle cx="506.5" cy="89.0" r="3.2" fill="#1d5b96" />
+<circle cx="191.5" cy="165.9" r="3.2" fill="#1d5b96" />
+<circle cx="430.2" cy="88.8" r="3.2" fill="#1d5b96" />
+<circle cx="560.1" cy="104.2" r="3.2" fill="#1d5b96" />
+<circle cx="265.6" cy="128.0" r="3.2" fill="#1d5b96" />
+<circle cx="297.9" cy="103.5" r="3.2" fill="#1d5b96" />
+<circle cx="632.5" cy="101.6" r="3.2" fill="#1d5b96" />
+<circle cx="249.0" cy="159.3" r="3.2" fill="#1d5b96" />
+<circle cx="307.3" cy="105.4" r="3.2" fill="#1d5b96" />
+<circle cx="523.9" cy="103.1" r="3.2" fill="#1d5b96" />
+<circle cx="395.5" cy="109.4" r="3.2" fill="#1d5b96" />
+<circle cx="259.3" cy="108.4" r="3.2" fill="#1d5b96" />
+<circle cx="564.0" cy="100.7" r="3.2" fill="#1d5b96" />
+<circle cx="230.9" cy="152.5" r="3.2" fill="#1d5b96" />
+<circle cx="260.1" cy="87.0" r="3.2" fill="#1d5b96" />
+<circle cx="486.9" cy="74.7" r="3.2" fill="#1d5b96" />
+<circle cx="374.2" cy="94.7" r="3.2" fill="#1d5b96" />
+<circle cx="386.8" cy="88.9" r="3.2" fill="#1d5b96" />
+<circle cx="526.2" cy="93.8" r="3.2" fill="#1d5b96" />
+<circle cx="364.0" cy="112.2" r="3.2" fill="#1d5b96" />
+<circle cx="268.7" cy="95.3" r="3.2" fill="#1d5b96" />
+<circle cx="597.1" cy="84.6" r="3.2" fill="#1d5b96" />
+<circle cx="160.8" cy="188.2" r="3.2" fill="#1d5b96" />
+<circle cx="433.3" cy="90.6" r="3.2" fill="#1d5b96" />
+<circle cx="517.6" cy="83.2" r="3.2" fill="#1d5b96" />
+<circle cx="401.8" cy="103.0" r="3.2" fill="#1d5b96" />
+<circle cx="338.8" cy="89.3" r="3.2" fill="#1d5b96" />
+<circle cx="539.6" cy="99.6" r="3.2" fill="#1d5b96" />
+<circle cx="386.8" cy="94.5" r="3.2" fill="#1d5b96" />
+<circle cx="307.3" cy="87.5" r="3.2" fill="#1d5b96" />
+<circle cx="578.2" cy="91.1" r="3.2" fill="#1d5b96" />
+<circle cx="270.3" cy="131.2" r="3.2" fill="#1d5b96" />
+<circle cx="499.5" cy="78.9" r="3.2" fill="#1d5b96" />
+<circle cx="642.0" cy="114.7" r="3.2" fill="#1d5b96" />
+<circle cx="392.4" cy="94.1" r="3.2" fill="#1d5b96" />
+<circle cx="304.2" cy="89.7" r="3.2" fill="#1d5b96" />
+<circle cx="613.7" cy="104.8" r="3.2" fill="#1d5b96" />
+<circle cx="596.3" cy="205.6" r="4.6" fill="#c62828" />
+<circle cx="591.6" cy="218.2" r="4.6" fill="#c62828" />
+<circle cx="603.4" cy="213.7" r="4.6" fill="#c62828" />
+<circle cx="558.5" cy="243.4" r="4.6" fill="#c62828" />
+<circle cx="219.9" cy="102.8" r="3.2" fill="#1d5b96" />
+<circle cx="586.1" cy="115.0" r="3.2" fill="#1d5b96" />
+<circle cx="403.4" cy="87.9" r="3.2" fill="#1d5b96" />
+<circle cx="336.5" cy="94.1" r="3.2" fill="#1d5b96" />
+<circle cx="601.8" cy="95.6" r="3.2" fill="#1d5b96" /></g>
+        <text x="545" y="242" text-anchor="end" font-size="12.5" font-weight="700" fill="#c62828">112~115：高温却显著降强 →</text>
+        <g font-size="12.5" fill="var(--foreground)" text-anchor="middle">
+          <text x="75" y="285">1500</text><text x="232.5" y="285">1520</text><text x="390" y="285">1540</text><text x="547.5" y="285">1560</text><text x="705" y="285">1580 ℃</text>
+        </g>
+        <g font-size="12.5" fill="var(--primary)" text-anchor="end">
+          <text x="68" y="77">450</text><text x="68" y="145">400</text><text x="68" y="214">350</text><text x="68" y="269">310 MPa</text>
+        </g>
+        <g font-size="12.5" fill="#b57c00" text-anchor="start">
+          <text x="712" y="50">100.0%</text><text x="712" y="147">98.0%</text><text x="712" y="269">95.5%</text>
+        </g>
+        <circle cx="150" cy="304" r="3.8" fill="#1d5b96" /><text x="160" y="308" font-size="12.5" fill="var(--foreground)">正常 116 炉强度</text>
+        <circle cx="310" cy="304" r="4.5" fill="#c62828" /><text x="320" y="308" font-size="12.5" fill="var(--foreground)">112–115 炉强度</text>
+        <rect x="460" y="300" width="7" height="7" fill="#b57c00" opacity="0.75" /><text x="473" y="308" font-size="12.5" fill="var(--foreground)">相对密度（右轴）</text>
+      </svg>
+    </div>
+    <div class="chart-box">
+      <svg viewBox="0 0 800 300" style="width:100%; height:auto; display:block;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="120炉强度随露点和D50并列图">
+        <text x="400" y="24" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--foreground)">图 2　120 炉炉均强度随「气氛露点」（左）与「投料粉 D50」（右）变化</text>
+        <line x1="65" y1="255" x2="365" y2="255" stroke="var(--foreground)" stroke-width="1.2" />
+        <line x1="65" y1="45" x2="65" y2="255" stroke="var(--foreground)" stroke-width="1.2" />
+        <line x1="65" y1="136.9" x2="365" y2="136.9" stroke="#c62828" stroke-width="1.2" stroke-dasharray="5 4" />
+        <rect x="75" y="48" width="135" height="204" fill="rgba(29, 91, 150, 0.06)" />
+        <text x="142" y="63" text-anchor="middle" font-size="11.5" fill="var(--primary)">正常 116 炉</text>
+        <g><circle cx="113.0" cy="160.6" r="3.0" fill="#b57c00" />
+<circle cx="133.4" cy="109.5" r="3.0" fill="#1d5b96" />
+<circle cx="188.6" cy="104.7" r="3.0" fill="#1d5b96" />
+<circle cx="187.4" cy="138.8" r="3.0" fill="#b57c00" />
+<circle cx="81.8" cy="73.7" r="3.0" fill="#1d5b96" />
+<circle cx="163.4" cy="87.8" r="3.0" fill="#1d5b96" />
+<circle cx="173.0" cy="137.9" r="3.0" fill="#b57c00" />
+<circle cx="93.8" cy="91.9" r="3.0" fill="#1d5b96" />
+<circle cx="161.0" cy="86.1" r="3.0" fill="#1d5b96" />
+<circle cx="125.0" cy="98.3" r="3.0" fill="#1d5b96" />
+<circle cx="96.2" cy="76.5" r="3.0" fill="#1d5b96" />
+<circle cx="209.0" cy="97.9" r="3.0" fill="#1d5b96" />
+<circle cx="111.8" cy="149.7" r="3.0" fill="#b57c00" />
+<circle cx="131.0" cy="91.4" r="3.0" fill="#1d5b96" />
+<circle cx="205.4" cy="105.9" r="3.0" fill="#1d5b96" />
+<circle cx="145.4" cy="128.7" r="3.0" fill="#1d5b96" />
+<circle cx="132.2" cy="105.5" r="3.0" fill="#1d5b96" />
+<circle cx="133.4" cy="98.3" r="3.0" fill="#1d5b96" />
+<circle cx="157.4" cy="111.9" r="3.0" fill="#1d5b96" />
+<circle cx="170.6" cy="96.8" r="3.0" fill="#1d5b96" />
+<circle cx="132.2" cy="84.9" r="3.0" fill="#1d5b96" />
+<circle cx="95.0" cy="135.6" r="3.0" fill="#1d5b96" />
+<circle cx="170.6" cy="122.0" r="3.0" fill="#1d5b96" />
+<circle cx="174.2" cy="90.2" r="3.0" fill="#1d5b96" />
+<circle cx="78.2" cy="124.4" r="3.0" fill="#1d5b96" />
+<circle cx="203.0" cy="76.5" r="3.0" fill="#1d5b96" />
+<circle cx="209.0" cy="84.1" r="3.0" fill="#1d5b96" />
+<circle cx="191.0" cy="186.9" r="3.0" fill="#b57c00" />
+<circle cx="195.8" cy="91.4" r="3.0" fill="#1d5b96" />
+<circle cx="209.0" cy="100.4" r="3.0" fill="#1d5b96" />
+<circle cx="104.6" cy="126.1" r="3.0" fill="#1d5b96" />
+<circle cx="84.2" cy="58.9" r="3.0" fill="#1d5b96" />
+<circle cx="81.8" cy="78.5" r="3.0" fill="#1d5b96" />
+<circle cx="155.0" cy="167.4" r="3.0" fill="#b57c00" />
+<circle cx="102.2" cy="81.5" r="3.0" fill="#1d5b96" />
+<circle cx="151.4" cy="81.5" r="3.0" fill="#1d5b96" />
+<circle cx="192.2" cy="180.1" r="3.0" fill="#b57c00" />
+<circle cx="121.4" cy="88.2" r="3.0" fill="#1d5b96" />
+<circle cx="109.4" cy="81.6" r="3.0" fill="#1d5b96" />
+<circle cx="140.6" cy="106.3" r="3.0" fill="#1d5b96" />
+<circle cx="93.8" cy="90.5" r="3.0" fill="#1d5b96" />
+<circle cx="207.8" cy="91.5" r="3.0" fill="#1d5b96" />
+<circle cx="85.4" cy="118.5" r="3.0" fill="#1d5b96" />
+<circle cx="119.0" cy="83.1" r="3.0" fill="#1d5b96" />
+<circle cx="125.0" cy="90.1" r="3.0" fill="#1d5b96" />
+<circle cx="209.0" cy="140.7" r="3.0" fill="#b57c00" />
+<circle cx="197.0" cy="85.6" r="3.0" fill="#1d5b96" />
+<circle cx="81.8" cy="92.6" r="3.0" fill="#1d5b96" />
+<circle cx="116.6" cy="105.5" r="3.0" fill="#1d5b96" />
+<circle cx="164.6" cy="85.1" r="3.0" fill="#1d5b96" />
+<circle cx="111.8" cy="98.5" r="3.0" fill="#1d5b96" />
+<circle cx="156.2" cy="175.0" r="3.0" fill="#b57c00" />
+<circle cx="141.8" cy="90.1" r="3.0" fill="#1d5b96" />
+<circle cx="195.8" cy="83.2" r="3.0" fill="#1d5b96" />
+<circle cx="159.8" cy="184.0" r="3.0" fill="#b57c00" />
+<circle cx="167.0" cy="97.2" r="3.0" fill="#1d5b96" />
+<circle cx="192.2" cy="93.1" r="3.0" fill="#1d5b96" />
+<circle cx="203.0" cy="104.0" r="3.0" fill="#1d5b96" />
+<circle cx="180.2" cy="108.0" r="3.0" fill="#1d5b96" />
+<circle cx="164.6" cy="110.5" r="3.0" fill="#1d5b96" />
+<circle cx="161.0" cy="118.1" r="3.0" fill="#1d5b96" />
+<circle cx="101.0" cy="87.2" r="3.0" fill="#1d5b96" />
+<circle cx="201.8" cy="89.1" r="3.0" fill="#1d5b96" />
+<circle cx="161.0" cy="152.3" r="3.0" fill="#b57c00" />
+<circle cx="98.6" cy="94.9" r="3.0" fill="#1d5b96" />
+<circle cx="107.0" cy="81.9" r="3.0" fill="#1d5b96" />
+<circle cx="117.8" cy="198.5" r="3.0" fill="#b57c00" />
+<circle cx="180.2" cy="92.4" r="3.0" fill="#1d5b96" />
+<circle cx="200.6" cy="119.9" r="3.0" fill="#1d5b96" />
+<circle cx="102.2" cy="165.0" r="3.0" fill="#b57c00" />
+<circle cx="205.4" cy="119.6" r="3.0" fill="#1d5b96" />
+<circle cx="120.2" cy="88.0" r="3.0" fill="#1d5b96" />
+<circle cx="163.4" cy="141.1" r="3.0" fill="#b57c00" />
+<circle cx="141.8" cy="72.7" r="3.0" fill="#1d5b96" />
+<circle cx="108.2" cy="87.0" r="3.0" fill="#1d5b96" />
+<circle cx="204.2" cy="160.4" r="3.0" fill="#b57c00" />
+<circle cx="188.6" cy="86.8" r="3.0" fill="#1d5b96" />
+<circle cx="209.0" cy="101.5" r="3.0" fill="#1d5b96" />
+<circle cx="127.4" cy="124.2" r="3.0" fill="#1d5b96" />
+<circle cx="191.0" cy="100.8" r="3.0" fill="#1d5b96" />
+<circle cx="143.0" cy="99.1" r="3.0" fill="#1d5b96" />
+<circle cx="169.4" cy="154.1" r="3.0" fill="#b57c00" />
+<circle cx="207.8" cy="102.7" r="3.0" fill="#1d5b96" />
+<circle cx="170.6" cy="100.4" r="3.0" fill="#1d5b96" />
+<circle cx="145.4" cy="106.5" r="3.0" fill="#1d5b96" />
+<circle cx="126.2" cy="105.5" r="3.0" fill="#1d5b96" />
+<circle cx="129.8" cy="98.2" r="3.0" fill="#1d5b96" />
+<circle cx="192.2" cy="147.6" r="3.0" fill="#b57c00" />
+<circle cx="141.8" cy="85.1" r="3.0" fill="#1d5b96" />
+<circle cx="200.6" cy="73.3" r="3.0" fill="#1d5b96" />
+<circle cx="95.0" cy="92.4" r="3.0" fill="#1d5b96" />
+<circle cx="89.0" cy="86.9" r="3.0" fill="#1d5b96" />
+<circle cx="150.2" cy="91.6" r="3.0" fill="#1d5b96" />
+<circle cx="121.4" cy="109.1" r="3.0" fill="#1d5b96" />
+<circle cx="138.2" cy="93.0" r="3.0" fill="#1d5b96" />
+<circle cx="115.4" cy="82.8" r="3.0" fill="#1d5b96" />
+<circle cx="149.0" cy="181.7" r="3.0" fill="#b57c00" />
+<circle cx="91.4" cy="88.6" r="3.0" fill="#1d5b96" />
+<circle cx="206.6" cy="81.4" r="3.0" fill="#1d5b96" />
+<circle cx="169.4" cy="100.3" r="3.0" fill="#1d5b96" />
+<circle cx="126.2" cy="87.3" r="3.0" fill="#1d5b96" />
+<circle cx="206.6" cy="97.2" r="3.0" fill="#1d5b96" />
+<circle cx="144.2" cy="92.2" r="3.0" fill="#1d5b96" />
+<circle cx="203.0" cy="85.6" r="3.0" fill="#1d5b96" />
+<circle cx="192.2" cy="89.0" r="3.0" fill="#1d5b96" />
+<circle cx="114.2" cy="127.3" r="3.0" fill="#1d5b96" />
+<circle cx="171.8" cy="77.3" r="3.0" fill="#1d5b96" />
+<circle cx="95.0" cy="111.5" r="3.0" fill="#1d5b96" />
+<circle cx="128.6" cy="91.9" r="3.0" fill="#1d5b96" />
+<circle cx="138.2" cy="87.7" r="3.0" fill="#1d5b96" />
+<circle cx="199.4" cy="102.1" r="3.0" fill="#1d5b96" />
+<circle cx="338.6" cy="198.3" r="4.6" fill="#c62828" />
+<circle cx="338.6" cy="210.3" r="4.6" fill="#c62828" />
+<circle cx="332.6" cy="206.0" r="4.6" fill="#c62828" />
+<circle cx="333.8" cy="234.4" r="4.6" fill="#c62828" />
+<circle cx="81.8" cy="100.2" r="3.0" fill="#1d5b96" />
+<circle cx="168.2" cy="111.9" r="3.0" fill="#1d5b96" />
+<circle cx="186.2" cy="85.9" r="3.0" fill="#1d5b96" />
+<circle cx="110.6" cy="91.9" r="3.0" fill="#1d5b96" />
+<circle cx="111.8" cy="93.3" r="3.0" fill="#1d5b96" /></g><text x="335" y="186" text-anchor="middle" font-size="12" font-weight="700" fill="#c62828">112~115</text>
+        <g font-size="12" fill="var(--foreground)" text-anchor="middle">
+          <text x="77" y="274">−40</text><text x="197" y="274">−30</text><text x="317" y="274">−20 ℃</text><text x="215" y="293" font-weight="700">气氛露点 (℃)</text>
+        </g>
+        <g font-size="12" fill="var(--foreground)" text-anchor="end">
+          <text x="58" y="75">450</text><text x="58" y="141">400</text><text x="58" y="207">350</text><text x="58" y="259">310</text>
+        </g>
+        <line x1="455" y1="255" x2="755" y2="255" stroke="var(--foreground)" stroke-width="1.2" />
+        <line x1="455" y1="45" x2="455" y2="255" stroke="var(--foreground)" stroke-width="1.2" />
+        <line x1="455" y1="136.9" x2="755" y2="136.9" stroke="#c62828" stroke-width="1.2" stroke-dasharray="5 4" />
+        <rect x="475" y="48" width="110" height="204" fill="rgba(29, 91, 150, 0.06)" />
+        <text x="530" y="63" text-anchor="middle" font-size="11.5" fill="var(--primary)">正常 116 炉</text>
+        <g><circle cx="479.0" cy="160.6" r="3.0" fill="#b57c00" />
+<circle cx="536.6" cy="109.5" r="3.0" fill="#1d5b96" />
+<circle cx="513.8" cy="104.7" r="3.0" fill="#1d5b96" />
+<circle cx="485.0" cy="138.8" r="3.0" fill="#b57c00" />
+<circle cx="522.2" cy="73.7" r="3.0" fill="#1d5b96" />
+<circle cx="522.2" cy="87.8" r="3.0" fill="#1d5b96" />
+<circle cx="530.6" cy="137.9" r="3.0" fill="#b57c00" />
+<circle cx="495.8" cy="91.9" r="3.0" fill="#1d5b96" />
+<circle cx="501.8" cy="86.1" r="3.0" fill="#1d5b96" />
+<circle cx="479.0" cy="98.3" r="3.0" fill="#1d5b96" />
+<circle cx="494.6" cy="76.5" r="3.0" fill="#1d5b96" />
+<circle cx="549.8" cy="97.9" r="3.0" fill="#1d5b96" />
+<circle cx="522.2" cy="149.7" r="3.0" fill="#b57c00" />
+<circle cx="491.0" cy="91.4" r="3.0" fill="#1d5b96" />
+<circle cx="528.2" cy="105.9" r="3.0" fill="#1d5b96" />
+<circle cx="512.6" cy="128.7" r="3.0" fill="#1d5b96" />
+<circle cx="498.2" cy="105.5" r="3.0" fill="#1d5b96" />
+<circle cx="511.4" cy="98.3" r="3.0" fill="#1d5b96" />
+<circle cx="541.4" cy="111.9" r="3.0" fill="#1d5b96" />
+<circle cx="522.2" cy="96.8" r="3.0" fill="#1d5b96" />
+<circle cx="512.6" cy="84.9" r="3.0" fill="#1d5b96" />
+<circle cx="500.6" cy="135.6" r="3.0" fill="#1d5b96" />
+<circle cx="543.8" cy="122.0" r="3.0" fill="#1d5b96" />
+<circle cx="551.0" cy="90.2" r="3.0" fill="#1d5b96" />
+<circle cx="522.2" cy="124.4" r="3.0" fill="#1d5b96" />
+<circle cx="516.2" cy="76.5" r="3.0" fill="#1d5b96" />
+<circle cx="515.0" cy="84.1" r="3.0" fill="#1d5b96" />
+<circle cx="479.0" cy="186.9" r="3.0" fill="#b57c00" />
+<circle cx="530.6" cy="91.4" r="3.0" fill="#1d5b96" />
+<circle cx="507.8" cy="100.4" r="3.0" fill="#1d5b96" />
+<circle cx="519.8" cy="126.1" r="3.0" fill="#1d5b96" />
+<circle cx="536.6" cy="58.9" r="3.0" fill="#1d5b96" />
+<circle cx="518.6" cy="78.5" r="3.0" fill="#1d5b96" />
+<circle cx="518.6" cy="167.4" r="3.0" fill="#b57c00" />
+<circle cx="509.0" cy="81.5" r="3.0" fill="#1d5b96" />
+<circle cx="515.0" cy="81.5" r="3.0" fill="#1d5b96" />
+<circle cx="506.6" cy="180.1" r="3.0" fill="#b57c00" />
+<circle cx="545.0" cy="88.2" r="3.0" fill="#1d5b96" />
+<circle cx="479.0" cy="81.6" r="3.0" fill="#1d5b96" />
+<circle cx="501.8" cy="106.3" r="3.0" fill="#1d5b96" />
+<circle cx="479.0" cy="90.5" r="3.0" fill="#1d5b96" />
+<circle cx="492.2" cy="91.5" r="3.0" fill="#1d5b96" />
+<circle cx="479.0" cy="118.5" r="3.0" fill="#1d5b96" />
+<circle cx="515.0" cy="83.1" r="3.0" fill="#1d5b96" />
+<circle cx="501.8" cy="90.1" r="3.0" fill="#1d5b96" />
+<circle cx="479.0" cy="140.7" r="3.0" fill="#b57c00" />
+<circle cx="506.6" cy="85.6" r="3.0" fill="#1d5b96" />
+<circle cx="479.0" cy="92.6" r="3.0" fill="#1d5b96" />
+<circle cx="523.4" cy="105.5" r="3.0" fill="#1d5b96" />
+<circle cx="479.0" cy="85.1" r="3.0" fill="#1d5b96" />
+<circle cx="516.2" cy="98.5" r="3.0" fill="#1d5b96" />
+<circle cx="516.2" cy="175.0" r="3.0" fill="#b57c00" />
+<circle cx="485.0" cy="90.1" r="3.0" fill="#1d5b96" />
+<circle cx="493.4" cy="83.2" r="3.0" fill="#1d5b96" />
+<circle cx="529.4" cy="184.0" r="3.0" fill="#b57c00" />
+<circle cx="543.8" cy="97.2" r="3.0" fill="#1d5b96" />
+<circle cx="485.0" cy="93.1" r="3.0" fill="#1d5b96" />
+<circle cx="575.0" cy="104.0" r="3.0" fill="#1d5b96" />
+<circle cx="479.0" cy="108.0" r="3.0" fill="#1d5b96" />
+<circle cx="518.6" cy="110.5" r="3.0" fill="#1d5b96" />
+<circle cx="522.2" cy="118.1" r="3.0" fill="#1d5b96" />
+<circle cx="498.2" cy="87.2" r="3.0" fill="#1d5b96" />
+<circle cx="491.0" cy="89.1" r="3.0" fill="#1d5b96" />
+<circle cx="479.0" cy="152.3" r="3.0" fill="#b57c00" />
+<circle cx="548.6" cy="94.9" r="3.0" fill="#1d5b96" />
+<circle cx="564.2" cy="81.9" r="3.0" fill="#1d5b96" />
+<circle cx="521.0" cy="198.5" r="3.0" fill="#b57c00" />
+<circle cx="479.0" cy="92.4" r="3.0" fill="#1d5b96" />
+<circle cx="558.2" cy="119.9" r="3.0" fill="#1d5b96" />
+<circle cx="524.6" cy="165.0" r="3.0" fill="#b57c00" />
+<circle cx="563.0" cy="119.6" r="3.0" fill="#1d5b96" />
+<circle cx="522.2" cy="88.0" r="3.0" fill="#1d5b96" />
+<circle cx="488.6" cy="141.1" r="3.0" fill="#b57c00" />
+<circle cx="533.0" cy="72.7" r="3.0" fill="#1d5b96" />
+<circle cx="561.8" cy="87.0" r="3.0" fill="#1d5b96" />
+<circle cx="541.4" cy="160.4" r="3.0" fill="#b57c00" />
+<circle cx="515.0" cy="86.8" r="3.0" fill="#1d5b96" />
+<circle cx="505.4" cy="101.5" r="3.0" fill="#1d5b96" />
+<circle cx="505.4" cy="124.2" r="3.0" fill="#1d5b96" />
+<circle cx="518.6" cy="100.8" r="3.0" fill="#1d5b96" />
+<circle cx="515.0" cy="99.1" r="3.0" fill="#1d5b96" />
+<circle cx="536.6" cy="154.1" r="3.0" fill="#b57c00" />
+<circle cx="581.0" cy="102.7" r="3.0" fill="#1d5b96" />
+<circle cx="558.2" cy="100.4" r="3.0" fill="#1d5b96" />
+<circle cx="549.8" cy="106.5" r="3.0" fill="#1d5b96" />
+<circle cx="499.4" cy="105.5" r="3.0" fill="#1d5b96" />
+<circle cx="576.2" cy="98.2" r="3.0" fill="#1d5b96" />
+<circle cx="582.2" cy="147.6" r="3.0" fill="#b57c00" />
+<circle cx="576.2" cy="85.1" r="3.0" fill="#1d5b96" />
+<circle cx="513.8" cy="73.3" r="3.0" fill="#1d5b96" />
+<circle cx="519.8" cy="92.4" r="3.0" fill="#1d5b96" />
+<circle cx="479.0" cy="86.9" r="3.0" fill="#1d5b96" />
+<circle cx="491.0" cy="91.6" r="3.0" fill="#1d5b96" />
+<circle cx="498.2" cy="109.1" r="3.0" fill="#1d5b96" />
+<circle cx="517.4" cy="93.0" r="3.0" fill="#1d5b96" />
+<circle cx="479.0" cy="82.8" r="3.0" fill="#1d5b96" />
+<circle cx="541.4" cy="181.7" r="3.0" fill="#b57c00" />
+<circle cx="488.6" cy="88.6" r="3.0" fill="#1d5b96" />
+<circle cx="479.0" cy="81.4" r="3.0" fill="#1d5b96" />
+<circle cx="512.6" cy="100.3" r="3.0" fill="#1d5b96" />
+<circle cx="491.0" cy="87.3" r="3.0" fill="#1d5b96" />
+<circle cx="515.0" cy="97.2" r="3.0" fill="#1d5b96" />
+<circle cx="518.6" cy="92.2" r="3.0" fill="#1d5b96" />
+<circle cx="483.8" cy="85.6" r="3.0" fill="#1d5b96" />
+<circle cx="493.4" cy="89.0" r="3.0" fill="#1d5b96" />
+<circle cx="494.6" cy="127.3" r="3.0" fill="#1d5b96" />
+<circle cx="509.0" cy="77.3" r="3.0" fill="#1d5b96" />
+<circle cx="506.6" cy="111.5" r="3.0" fill="#1d5b96" />
+<circle cx="535.4" cy="91.9" r="3.0" fill="#1d5b96" />
+<circle cx="519.8" cy="87.7" r="3.0" fill="#1d5b96" />
+<circle cx="527.0" cy="102.1" r="3.0" fill="#1d5b96" />
+<circle cx="719.0" cy="198.3" r="4.6" fill="#c62828" />
+<circle cx="707.0" cy="210.3" r="4.6" fill="#c62828" />
+<circle cx="709.4" cy="206.0" r="4.6" fill="#c62828" />
+<circle cx="734.6" cy="234.4" r="4.6" fill="#c62828" />
+<circle cx="512.6" cy="100.2" r="3.0" fill="#1d5b96" />
+<circle cx="542.6" cy="111.9" r="3.0" fill="#1d5b96" />
+<circle cx="479.0" cy="85.9" r="3.0" fill="#1d5b96" />
+<circle cx="516.2" cy="91.9" r="3.0" fill="#1d5b96" />
+<circle cx="479.0" cy="93.3" r="3.0" fill="#1d5b96" /></g><text x="715" y="186" text-anchor="middle" font-size="12" font-weight="700" fill="#c62828">112~115</text>
+        <g font-size="12" fill="var(--foreground)" text-anchor="middle">
+          <text x="455" y="274">0.60</text><text x="575" y="274">0.70</text><text x="695" y="274">0.80</text><text x="755" y="274">0.85</text><text x="605" y="293" font-weight="700">投料粉 D50 (μm)</text>
+        </g>
+        <g font-size="12" fill="var(--foreground)" text-anchor="end">
+          <text x="448" y="75">450</text><text x="448" y="141">400</text><text x="448" y="207">350</text><text x="448" y="259">310</text>
+        </g>
+      </svg>
+    </div>
+
+    <h2 id="prob1-pbl" class="sub-heading">三、问题一解答：预警模型构建、数据切分与上线验收</h2>
+
+    <div class="meta-box" style="border-left-color: var(--border);">
+      <strong>建模方案设计的 5 项关键核查点</strong>：① 必须按 <strong>120 炉</strong>整炉切分，禁止按 360 行试条随机拆分；② 产线台账应单向<strong>前 90 炉训 → 第 91–120 炉盲测</strong>，不能用后期异常炉反向训练前期；③ 特征应补全出炉前全部 <strong>10 列物理输入</strong>，不放入管理列或烧后密度（若预测密度需另建独立模型）；④ 验收必须包含<strong>均值/线性基线对比、命中/漏报/误报清单与输入越界清单</strong>。
+    </div>
+
+    <div class="supp-block">
+      <div class="supp-title"><span class="supp-badge">倒推第 1 层</span>上线判据：第 4 份（91–120 炉）盲测命中/漏报与输入越界清单</div>
+      <div class="tbl-title">表 2　前 90 炉训练 → 盲测第 4 份（预测炉均强度 &lt; 400 MPa 触发报警，三模型全对比）</div>
+      <div class="table-wrap">
+        <table class="pure-table">
+          <colgroup>
+            <col style="width: 22%;" /><col style="width: 30%;" /><col style="width: 14%;" /><col style="width: 34%;" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th>测试区间</th><th>均值 / 线性 / 树模型 RMSE</th><th>实际 &lt; 400</th><th>命中 / 漏报 / 误报<br />(均值 ｜ 线性 ｜ 树)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="tint-green"><td>第 91–111 炉（常规段）</td><td>18.49 / 13.76 / <strong>8.41 MPa</strong></td><td>1 炉</td><td>0/1/0 ｜ 1/0/1 ｜ <strong>1/0/0</strong></td></tr>
+            <tr class="tint-peach"><td><strong>第 91–120 炉（完整第 4 份）</strong></td><td>33.25 / 33.30 / <strong>34.03 MPa</strong></td><td>5 炉</td><td>0/5/0 ｜ <strong>1/4/1</strong> ｜ <strong>1/4/0</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note-foot">旁注：按 12 个原料粉批留出做 5 折（测换新粉批泛化），均值 / 线性 / 树模型 RMSE 为 25.90 / 20.50 / 19.61 MPa。</p>
+
+      <div class="meta-box" style="background: var(--background); margin: 8px 0 12px;">
+        <strong>指标说明｜RMSE（均方根误差）定义与 91–120 炉误差升至 34 MPa 的原因</strong><br />
+        • <strong>含义</strong>：衡量模型预测值与真实值的平均偏差（单位 MPa，越小越准）；<strong>均值基线</strong>为直接以训练集前 90 炉均值 421.5 MPa 预测全部新炉（常规段 RMSE = 18.49 MPa），树模型降至 8.41 MPa 才证明其显著优于常数均值估计。
+        <div class="eq-row">
+          <div class="eq-main">
+            <math display="block">
+              <mrow>
+                <mtext>RMSE</mtext><mo>=</mo>
+                <msqrt>
+                  <mfrac><mn>1</mn><mi>n</mi></mfrac>
+                  <munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover>
+                  <msup><mrow><mo>(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msub><mover><mi>y</mi><mo>^</mo></mover><mi>i</mi></msub><mo>)</mo></mrow><mn>2</mn></msup>
+                </msqrt>
+              </mrow>
+            </math>
+          </div>
+          <div class="eq-num">(5-1)</div>
+        </div>
+        <p class="eq-desc" style="margin-bottom: 6px;">式中：n 为测试炉数；yᵢ 为第 i 炉实测炉均强度（MPa）；ŷᵢ 为第 i 炉模型预测强度（MPa）。因误差先平方再求平均，少数极端漏报炉会显著放大 RMSE。</p>
+        • <strong>91–120 炉 RMSE 升至 34.03 MPa 的原因</strong>：MP-112 至 MP-115 四炉实测 325.7–353.2 MPa，树模型预测 430.6–432.2 MPa，单炉偏差 80–106 MPa；平方累加后将整段 30 炉的 RMSE 推高至 34.03 MPa。
+      </div>
+
+      <div class="tbl-title">表 3　第 91–120 炉关键逐炉核查清单（训练截止：第 90 炉）</div>
+      <div class="table-wrap">
+        <table class="pure-table">
+          <colgroup>
+            <col style="width: 14%;" /><col style="width: 13%;" /><col style="width: 13%;" /><col style="width: 15%;" /><col style="width: 45%;" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th>炉号</th><th>实测 MPa</th><th>树预测 MPa</th><th>预测预警</th><th class="left-cell">输入是否超出前 90 炉历史范围</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="tint-green"><td>MP-097 (P1)</td><td>365.9</td><td>377.1</td><td><strong>命中</strong></td><td class="left-cell">无越界（常规温区内低温规律）</td></tr>
+            <tr><td><strong>MP-108 (P2)</strong></td><td><strong>419.3</strong></td><td>433.6</td><td>正常</td><td class="left-cell"><strong>越界：温度 1572.0 ℃</strong>（仅超前 90 炉上限 0.4 ℃）</td></tr>
+            <tr class="tint-peach"><td><strong>MP-112~115</strong></td><td><strong>325.7–353.2</strong></td><td><strong>430.6–432.2</strong></td><td><strong>4 炉全漏报</strong></td><td class="left-cell"><strong>越界：D50 (0.81–0.83)、露点 (−18.2~−18.7)、BET</strong></td></tr>
+            <tr><td>MP-117/120</td><td>419.1 / 433.2</td><td>433.3 / 433.6</td><td>正常</td><td class="left-cell">无越界（同配方 P2 / Line-2 恢复对照）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-bottom: 0;"><strong>上线决策</strong>：① <strong>否决仅靠预测值 &lt; 400 MPa 报警直接上线</strong>——树模型在常规工况内误差低（8.41 MPa），但遇历史未出现过的新故障（MP-112 至 MP-115）时外推失效，4 炉全估 430+ MPa 漏报；② <strong>可行上线方案</strong>：常规范围内采用模型预测，同时增加<strong>输入越界触发人工核查</strong>（MP-108 仅超温 0.4 ℃ 却合格，越界只触发核查加测，不自动判废）。</p>
+    </div>
+
+    <div class="supp-block">
+      <div class="supp-title"><span class="supp-badge">倒推第 2 层</span>数据切分与特征边界：整炉隔离、单向时间切分与 10 列输入</div>
+      <p>• <strong>必须按 120 炉隔离，严禁按 360 行随机切分</strong>：同炉 3 根试条输入参数完全一致。实算同一 2 近邻算法：360 行随机 5 折交叉验证中有 <strong>345/360</strong> 根落入含同炉样本的训练集，使误差虚降至 <strong>6.31 MPa（R² = 0.940）</strong>；改为整炉留出（0/360）后真实误差显现为 <strong>16.80 MPa（R² = 0.575）</strong>（5 折交叉验证是将 5 轮折外预测合并后统一计算 R² 与 RMSE，标准化等预处理仅在训练折内拟合）。<br />
+      • <strong>产线台账须执行前向时间切分（前 90 炉训 → 第 91–120 炉验）</strong>：研发室无时间漂移的独立炉次可做整炉随机交叉验证；但产线存在换粉批与突发新故障——若把 120 炉随机切 5 折，MP-112 至 MP-115 会被拆入训练集与测试集两侧，无法检验新故障首次出现时的预警能力。<br />
+      • <strong>输入与输出边界</strong>：补全全部 10 列已得物理量（温度、保温、升温、MgO、SiO₂、投料口 D50 与 BET、固含、压力、露点）；干坯密度逐条变化不入炉级模型；操作员/产线/班次存在排班混杂（正常 116 炉合并乙 − 甲 = +14.6，按配方拆开 P1 +18.1 [温差 10 ℃]、P2 −2.7、P3 −4.8）仅留作分层追溯；若同时评估密度风险，密度须另建独立模型。<br />
+      • <strong>标准 AI 指令示范</strong>：「锁定出炉后、测强度前，用 10 列物理输入按炉合并为 120 炉，前 90 炉训练均值/线性/树模型（seed=90），输出第 91–120 炉逐炉预测、越界、命中/漏报/误报清单再汇总决定能否上线。」</p>
+    </div>
+
+    <h2 id="prob2-task" class="sub-heading">四、问题二排查：MP-112 至 MP-115 炉异常降强的归因拆解</h2>
+    <p>若把时间拉回第 111 炉结束冻结模型，去回放首炉异常 MP-112（实测 353.2）和 MP-114（实测 347.3），岭回归与树模型事前仍分别估 425–435 MPa（全漏报），但输入越界清单准确标出 <strong>3 列越界</strong>（D50、BET、露点）。为把 10 个变量缩成重点排查对象，用全部 120 炉做了<strong>事后树路径贡献分解</strong>（严格限事后复盘，不是事前预警，算法与 SHAP 不同）：</p>
+
+    <div class="tbl-title">表 4　MP-114 事后模型贡献拆解（实测 347.3 MPa；树基准 421.0 → 拟合 366.4 MPa）</div>
+    <div class="table-wrap">
+      <table class="pure-table">
+        <colgroup>
+          <col style="width: 24%;" /><col style="width: 28%;" /><col style="width: 24%;" /><col style="width: 24%;" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>变量</th><th>MP-114 实测 vs 1–111 历史</th><th>树路径贡献 (MPa)</th><th>线性模型贡献 (MPa)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="tint-peach"><td><strong>投料粉 D50</strong></td><td><strong>0.812</strong> vs [0.620, 0.706] μm</td><td><strong>−30.5</strong></td><td><strong>−39.9</strong></td></tr>
+          <tr class="tint-peach"><td><strong>气氛露点</strong></td><td><strong>−18.7</strong> vs [−39.9, −29.0] ℃</td><td><strong>−24.3</strong></td><td><strong>−22.0</strong></td></tr>
+          <tr><td>粉体 BET</td><td><strong>9.77</strong> vs [10.21, 11.52] m²/g</td><td>−2.8</td><td>−4.0</td></tr>
+          <tr><td>其余 7 列参数</td><td>均在历史范围内</td><td>−0.5 ~ +2.6</td><td>−3.8 ~ +17.7</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="meta-box" style="border-left-color: var(--border);">
+      <strong>排查与补烧设计的两项关键辨析</strong>：① 工程应急时同时修复粉体与露点是合理的；但在数据分析上，<strong>历史表中粗粉与高露点 100% 绑定从未分开，且设备源头独立不等于烧结物理无交互</strong>，表 4 的 −30.5 vs −24.3 仅是模型内部拆分，不能用来证明优先单改某一项收益更大；② 露点按整炉设定，但<strong>常规粉与粗粉可并排放进同一炉</strong>——单炉只放一种粉会浪费炉内配对并漏掉 2×2 交互格，正确做法见下节裂区 2×2 排炉方案。
+    </div>
+
+    <div class="supp-block">
+      <div class="supp-title"><span class="supp-badge">概念补齐</span>树路径贡献分解与 SHAP 值的区别及边界</div>
+      <p style="margin-bottom: 0;">• <strong>共同作用</strong>：将复杂模型的单炉预测拆解为「基准均值 ＋ 各特征加减分」，用于把 15–30 个变量缩小为重点排查对象。<br />
+      • <strong>算法区别</strong>：<strong>树路径分解（表 4 所用）</strong>按决策树从根到叶的分叉顺序累加变化，受分叉先后顺序影响；<strong>SHAP 值</strong>对所有变量排列顺序取平均，不受顺序影响但计算量更大。<br />
+      • <strong>共同边界</strong>：两者仅拆解模型内部的预测差值，不能替代对照试验判断干预效果排序；仅 2–4 个变量时直接画散点图或建回归即可。</p>
+    </div>
+
+    <h2 id="rc-05b" class="sub-heading">五、问题二验证：裂区 2×2 对照试验实测（表 05b 解锁）</h2>
+    <p><strong>正确排炉方案（裂区设计）</strong>：露点按整炉设定（低露点 −35 ℃、高露点 −18 ℃ 各 1 炉为一轮），<strong>每炉炉内同时并排放常规粉（0.66 μm）与粗粉（0.83 μm）</strong>，炉位交错各 3 根——1 轮 2 炉即凑齐 2×2 全部 4 格，并在炉内直接相减抵消炉间漂移。为验证重复性，实际执行 <strong>2 轮共 4 炉</strong>（24 根试条，配方 C-P2、1560 ℃、2 h）：</p>
+
+    <div class="tbl-title">表 5　2×2 裂区对照实测：先算炉内差（粗粉 − 常规粉），再算露点间「差中差」</div>
+    <div class="table-wrap">
+      <table class="pure-table">
+        <colgroup>
+          <col style="width: 14%;" /><col style="width: 18%;" /><col style="width: 22%;" /><col style="width: 22%;" /><col style="width: 24%;" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>炉号</th><th>整炉露点设定</th><th>炉内：常规粉 (0.66 μm)</th><th>炉内：粗粉 (0.83 μm)</th><th>同炉差 (粗粉 − 常规粉)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="tint-green"><td>RC-F01</td><td>低露点 (−35 ℃)</td><td>432.1 MPa</td><td>404.2 MPa</td><td>−27.90 MPa</td></tr>
+          <tr class="tint-green"><td>RC-F03</td><td>低露点 (−35 ℃)</td><td>432.7 MPa</td><td>404.5 MPa</td><td>−28.20 MPa</td></tr>
+          <tr class="tint-green"><td><strong>低露点均值</strong></td><td><strong>2 个独立炉</strong></td><td><strong>432.4 MPa</strong></td><td><strong>404.4 MPa</strong></td><td><strong>−28.05 MPa</strong></td></tr>
+          <tr class="tint-peach group-sep"><td>RC-F02</td><td>高露点 (−18 ℃)</td><td>409.8 MPa</td><td>323.7 MPa</td><td>−86.13 MPa</td></tr>
+          <tr class="tint-peach"><td>RC-F04</td><td>高露点 (−18 ℃)</td><td>407.6 MPa</td><td>323.5 MPa</td><td>−84.10 MPa</td></tr>
+          <tr class="tint-peach"><td><strong>高露点均值</strong></td><td><strong>2 个独立炉</strong></td><td><strong>408.7 MPa</strong></td><td><strong>323.6 MPa</strong></td><td><strong>−85.12 MPa</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="supp-block">
+      <div class="supp-title"><span class="supp-badge">实战五总结</span>从表 5 定量计算交互效应与最终整改结论</div>
+      <p><strong>1. 强负交互效应（差中差 = −57.07 MPa）</strong>：低露点下粗粉较常规粉低 28.05 MPa；高露点下粗粉较常规粉下降 85.12 MPa，两者叠加引发额外降幅：</p>
+      <div class="eq-row">
+        <div class="eq-main">
+          <math display="block">
+            <mrow>
+              <mtext>DiD</mtext><mo>=</mo><msub><mi>Δ</mi><mtext>高露点</mtext></msub><mo>−</mo><msub><mi>Δ</mi><mtext>低露点</mtext></msub>
+              <mo>=</mo><mo>(</mo><mo>−</mo><mn>85.12</mn><mo>)</mo><mo>−</mo><mo>(</mo><mo>−</mo><mn>28.05</mn><mo>)</mo><mo>=</mo><mo>−</mo><mn>57.07</mn><mtext> MPa</mtext>
+            </mrow>
+          </math>
+        </div>
+        <div class="eq-num">(5-2)</div>
+      </div>
+      <p class="eq-desc" style="margin-bottom: 6px;">式中：DiD 为差中差交互效应（MPa）；Δ_高露点、Δ_低露点分别为高、低露点炉内粗粉与常规粉的强度差均值（MPa）。</p>
+      <p style="margin-bottom: 0;"><strong>2. 整改决策与统计边界</strong>：单修露点（404.4 MPa）或单修粉体（408.7 MPa）虽均值略超 400 MPa，但安全余量偏窄且显著低于双恢复水平（432.4 MPa）。注：每档露点仅 2 个独立炉次（不能将 24 根试条充当 24 次独立重复），且两种粉干坯密度中心略有差异（56.8 vs 56.4），结论限定为两种粉体条件下的综合差异。证据支持<strong>优先同时排除双异常</strong>（同步修复筛分与除湿后，MP-117 与 MP-120 恢复至 419.1 与 433.2 MPa）；若需验证单修一项能否长期稳定达标，须另行独立复验。</p>
+    </div>
+    <div style="margin-top:28px; padding-top:14px; border-top:1px solid var(--border); display:flex; flex-wrap:wrap; gap:16px; font-size:14px;"><span><a href="../../index.html">← 返回课程首页</a></span><span><a href="../handbook.html">速查手册与 8 项自检</a></span><span><a href="case04_process_window.html">上一实战：实战四｜烧结工艺窗口</a></span><span><a href="case06_bayesian_opt.html">下一实战：实战六｜小样本贝叶斯优化</a></span></div>
+  </div>
+</body>
+</html>

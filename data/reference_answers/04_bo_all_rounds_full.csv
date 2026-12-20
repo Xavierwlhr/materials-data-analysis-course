@@ -1,0 +1,17 @@
+﻿BO_Round,Furnace_ID,Schedule_Slot,Selection_Step,Trial_ID,Composition_ID,Temp_C,Al2O3_wt,MgO_wt,SiO2_wt,OrganicFree_Green_Density_pctTD,Pred_Train_Cutoff_N,Pred_Strength_Mean,Pred_Latent_SD,Pred_NewFurnace_SD,Pred_P_Density_Shrink_Approx,Pred_P_All3_Approx,Acq_cEI,Actual_Strength_MPa,Actual_Density_pct,Actual_Shrinkage_pct,All_Specs_Pass,Strategy_Tag
+1,BO-F01,1,1,BOT-01,C-BO01,1520.0,94.6,1.8,3.6,56.73,,,,,,,,374.2,96.55,16.24,未达标,R1_2Furnace_SpaceFill
+1,BO-F01,2,2,BOT-02,C-BO02,1520.0,94.0,4.2,1.8,56.91,,,,,,,,387.3,97.0,16.28,未达标,R1_2Furnace_SpaceFill
+1,BO-F02,3,3,BOT-03,C-BO03,1585.0,93.4,2.4,4.2,56.78,,,,,,,,384.8,99.46,17.04,未达标,R1_2Furnace_SpaceFill
+1,BO-F02,4,4,BOT-04,C-BO04,1585.0,94.0,3.6,2.4,56.74,,,,,,,,404.3,99.47,17.07,达标,R1_2Furnace_SpaceFill
+2,BO-F03,1,4,BOT-05,C-BO05,1570.0,92.8,4.2,3.0,56.7,4,399.1,14.0,14.6,0.897,0.428,3.04,420.3,99.5,17.09,达标,R2_Batch_cEI_KB_Max2Furnace
+2,BO-F04,2,1,BOT-06,C-BO02,1600.0,94.0,4.2,1.8,56.86,4,402.0,18.5,18.9,0.838,0.455,5.26,373.0,99.4,16.99,未达标,R2_Batch_cEI_KB_Max2Furnace
+2,BO-F04,3,2,BOT-07,C-BO06,1600.0,95.2,3.0,1.8,56.9,4,401.2,18.4,18.8,0.869,0.457,5.11,375.1,99.35,16.95,未达标,R2_Batch_cEI_KB_Max2Furnace
+2,BO-F04,4,3,BOT-08,C-BO05,1600.0,92.8,4.2,3.0,56.87,4,400.9,16.8,17.2,0.919,0.479,4.72,372.2,99.5,17.01,未达标,R2_Batch_cEI_KB_Max2Furnace
+3,BO-F05,1,1,BOT-09,C-BO07,1555.0,93.4,3.6,3.0,56.79,8,427.2,11.0,11.7,0.917,0.907,7.94,435.8,99.23,16.97,达标,R3_Batch_cEI_KB_Max2Furnace
+3,BO-F05,2,2,BOT-10,C-BO05,1555.0,92.8,4.2,3.0,56.64,8,426.7,6.0,7.2,0.998,0.998,6.8,424.8,99.34,17.08,达标,R3_Batch_cEI_KB_Max2Furnace
+3,BO-F05,3,3,BOT-11,C-BO04,1555.0,94.0,3.6,2.4,56.88,8,424.1,7.8,8.7,0.884,0.881,4.73,438.8,99.24,16.93,达标,R3_Batch_cEI_KB_Max2Furnace
+3,BO-F05,4,4,BOT-12,C-BO08,1555.0,92.2,4.2,3.6,56.8,8,421.0,9.0,9.8,0.995,0.978,3.91,419.4,99.16,16.95,达标,R3_Batch_cEI_KB_Max2Furnace
+4A,BO-F06,1,1,AL-01,C-BO04,1540.0,94.0,3.6,2.4,56.68,12,429.5,5.7,6.9,0.932,0.932,,437.3,98.75,16.89,达标,R4A_SameRecipe_Drop15C_Check
+4A,BO-F06,2,2,AL-02,C-M5,1540.0,94.0,3.0,3.0,56.7,12,424.8,8.7,9.6,0.761,0.757,,442.5,99.0,16.95,达标,R4A_SameRecipe_Drop15C_Check
+4B,BO-F07,1,3,AL-03,C-BO04,1520.0,94.0,3.6,2.4,56.78,14,418.2,8.4,9.3,0.465,0.453,,413.3,97.76,16.57,未达标,R4B_ActiveBoundary_After4A
+4B,BO-F07,2,4,AL-04,C-M5,1520.0,94.0,3.0,3.0,56.88,14,424.1,9.7,10.5,0.621,0.615,,413.3,97.67,16.49,未达标,R4B_ActiveBoundary_After4A

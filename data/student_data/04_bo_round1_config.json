@@ -1,0 +1,74 @@
+{
+  "description": "实战六首轮无答案计算配置（不含后续候选配方 ID，供 AI 复算第 2 轮推荐）",
+  "specs": {
+    "Strength_MPa_min": 400.0,
+    "Rel_Density_pct_min": 98.0,
+    "Linear_Shrinkage_pct": [
+      16.0,
+      18.0
+    ],
+    "Temp_C_max": 1600.0
+  },
+  "fixed_process_conditions": {
+    "Hold_h": 2.0,
+    "Ramp_Cmin": 5.0,
+    "Composition_Closure_wt": 100.0
+  },
+  "round_budget": {
+    "max_furnaces_per_round": 2,
+    "temps_per_furnace": 1,
+    "total_slots_per_round": 4
+  },
+  "candidate_grid": {
+    "Temp_C": [
+      1510,
+      1520,
+      1540,
+      1555,
+      1570,
+      1585,
+      1600
+    ],
+    "MgO_wt": [
+      1.8,
+      2.4,
+      3.0,
+      3.6,
+      4.2
+    ],
+    "SiO2_wt": [
+      1.8,
+      2.4,
+      3.0,
+      3.6,
+      4.2
+    ],
+    "total_grid_points": 175,
+    "total_additive_wt_range": [
+      3.6,
+      8.4
+    ]
+  },
+  "gpr_model_params": {
+    "kernel": "ARD_RBF",
+    "length_scales_Temp_MgO_SiO2": [
+      42.0,
+      1.4,
+      1.4
+    ],
+    "Strength_signal_var_and_noise_var": [
+      900.0,
+      16.0
+    ],
+    "Density_signal_var_and_noise_var": [
+      2.2,
+      0.04
+    ],
+    "Shrinkage_signal_var_and_noise_var": [
+      0.6,
+      0.02
+    ],
+    "acquisition": "cEI = EI(Strength_mu, Strength_latent_SD, best_feasible) * P_indep(Density>=98, 16<=Shrinkage<=18 using new_obs_SD)",
+    "batch_strategy": "Kriging Believer with fixed round real-data prior mean; virtual fill each selected point's own predicted mean; discard virtual points after real firing."
+  }
+}

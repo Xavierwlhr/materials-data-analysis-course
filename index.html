@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>材料研发中的数据处理与分析｜开源互动课程</title>
+  <style>
+    :root {
+      --background: #ffffff;
+      --foreground: #1f2328;
+      --muted-foreground: #59636e;
+      --primary: #1d5b96;
+      --border: #d0d7de;
+      --card: #f6f8fa;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0d1117;
+        --foreground: #e6edf3;
+        --muted-foreground: #8b949e;
+        --primary: #58a6ff;
+        --border: #30363d;
+        --card: #161b22;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 0 0 72px;
+      background: var(--background);
+      color: color-mix(in srgb, var(--foreground) 90%, transparent);
+      font-family: "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 15px;
+      line-height: 1.9;
+      letter-spacing: 0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--background);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+    }
+    .sticky-nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .nav-title {
+      font-weight: 700;
+      color: var(--foreground);
+      font-size: 15px;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 14px;
+    }
+    .nav-links a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .nav-links a:hover {
+      text-decoration: underline;
+    }
+    .page-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 20px 0;
+    }
+    h1, h2, h3, strong {
+      color: var(--foreground);
+    }
+    p {
+      margin: 0 0 12px 0;
+    }
+    .hero-title {
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.4;
+      margin: 0 0 8px 0;
+    }
+    .hero-kw {
+      margin: 6px 0 12px;
+      padding: 8px 14px;
+      border-left: 3px solid var(--primary);
+      background: color-mix(in srgb, var(--primary) 7%, transparent);
+      font-size: 14.5px;
+      color: var(--foreground);
+    }
+    .hero-sub {
+      font-size: 14.5px;
+      color: var(--muted-foreground);
+      margin: 0 0 22px 0;
+    }
+    .sub-heading {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.5;
+      margin: 30px 0 12px 0;
+      padding-left: 10px;
+      border-left: 3px solid var(--primary);
+      scroll-margin-top: 64px;
+    }
+    .entry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin: 0 0 18px 0;
+    }
+    .entry-card {
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--primary);
+      border-radius: 3px;
+      padding: 14px 16px;
+      background: var(--background);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .entry-card h3 {
+      font-size: 16px;
+      margin: 0 0 6px 0;
+    }
+    .entry-card p {
+      font-size: 14px;
+      margin: 0;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 6px 12px;
+      border: 1px solid var(--primary);
+      border-radius: 3px;
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .btn:hover {
+      background: color-mix(in srgb, var(--primary) 10%, transparent);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: color-mix(in srgb, var(--primary) 88%, #000000);
+    }
+    .key-claim {
+      font-weight: 700;
+      color: var(--foreground);
+      background: color-mix(in srgb, var(--primary) 11%, transparent);
+      padding: 1px 6px;
+      border-radius: 3px;
+    }
+    .info-box {
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--primary);
+      border-radius: 3px;
+      padding: 12px 16px;
+      margin: 0 0 16px 0;
+      background: var(--background);
+      font-size: 14.5px;
+    }
+    .tbl-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--foreground);
+      margin: 14px 0 6px;
+      text-align: center;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 0 0 18px;
+    }
+    table.pure-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.8px;
+      line-height: 1.65;
+      background: transparent;
+    }
+    table.pure-table th,
+    table.pure-table td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      background: transparent;
+    }
+    table.pure-table th {
+      font-weight: 700;
+      color: var(--foreground);
+      border-bottom: 1.5px solid var(--foreground);
+      text-align: center;
+    }
+    table.pure-table td.center-cell {
+      text-align: center;
+      white-space: nowrap;
+    }
+    table.pure-table a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    table.pure-table a:hover {
+      text-decoration: underline;
+    }
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 13px;
+      padding: 1px 4px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+    }
+    .foot-note {
+      font-size: 13px;
+      color: var(--muted-foreground);
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .course-bar {
+      background: color-mix(in srgb, var(--primary) 6%, var(--background));
+      border-bottom: 1px solid var(--border);
+      padding: 6px 16px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .course-bar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 12px;
+    }
+    .course-bar a {
+      color: var(--primary);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .course-bar a:hover {
+      text-decoration: underline;
+    }
+    .course-bar a.active-doc {
+      color: var(--foreground);
+      font-weight: 700;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 1px;
+    }
+    .course-bar .bar-sep {
+      color: var(--border);
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="course-bar" aria-label="课程文件快速切换">
+    <div class="course-bar-inner">
+      <a href="index.html" data-doc-key="home" class="active-doc">首页</a> <span class="bar-sep">|</span> <a href="all_in_one_reader.html" data-doc-key="aio">合集单页版</a> <span class="bar-sep">|</span> <a href="docs/handbook.html" data-doc-key="hb">速查手册</a> <span class="bar-sep">|</span> <a href="docs/textbook.html" data-doc-key="tb">全书 9 章精讲</a> <span class="bar-sep">|</span> <a href="docs/cases/case01_formulation_pairing.html" data-doc-key="s1">实战一·配方</a> <span class="bar-sep">|</span> <a href="docs/cases/case02_supplier_qc.html" data-doc-key="s2">实战二·造粒</a> <span class="bar-sep">|</span> <a href="docs/cases/case03a_orthogonal_doe.html" data-doc-key="s3a">实战三上·正交</a> <span class="bar-sep">|</span> <a href="docs/cases/case03b_splitplot_anova.html" data-doc-key="s3b">实战三下·裂区</a> <span class="bar-sep">|</span> <a href="docs/cases/case04_process_window.html" data-doc-key="s4">实战四·窗口</a> <span class="bar-sep">|</span> <a href="docs/cases/case05_trial_ml_audit.html" data-doc-key="s5">实战五·试产</a> <span class="bar-sep">|</span> <a href="docs/cases/case06_bayesian_opt.html" data-doc-key="s6">实战六·优化</a>
+    </div>
+  </div>
+  <nav class="sticky-nav" aria-label="课程总导航">
+    <div class="sticky-nav-inner">
+      <div class="nav-title">材料研发中的数据处理与分析｜开源互动课程</div>
+      <div class="nav-links">
+        <a href="#start">学习入口</a>
+        <a href="#ai-guide">配 AI 交互学</a>
+        <a href="#cases">6 大实战案例</a>
+        <a href="#chapters">全书 9 章地图</a>
+        <a href="docs/handbook.html">速查手册</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-wrap">
+    <h1 class="hero-title">材料研发中的数据处理与分析</h1>
+    <p class="hero-kw"><strong>面向人群：</strong>材料与陶瓷研发工程师、实验工艺人员、材料专业研究生 ｜ <strong>内容构成：</strong>全书 4 阶段 9 章 37 节知识精讲 ＋ 6 套氧化铝陶瓷全流程实战数据与精解 ＋ 通用 AI 交互教练规则</p>
+    <p class="hero-sub">全套网页支持本地浏览器离线直开且任意页面顶部均可一键互跳；如需在单窗口内免切换文件通读全部 9 份网页，可直接打开 <a href="all_in_one_reader.html" style="color:var(--primary);font-weight:700;">合集单页版（all_in_one_reader.html）</a>。</p>
+
+    <h2 id="start" class="sub-heading">一、自由选择学习入口（先学知识点或先做案例均可）</h2>
+
+    <div class="entry-grid">
+      <div class="entry-card">
+        <div>
+          <h3>路线 A：先学知识点，再做案例</h3>
+          <p>按 4 阶段 9 章顺序系统打通实验数据结构、统计推断、试验设计（DOE）、工艺窗口、模型验收与贝叶斯优化，每节含原理图解与参考练习。</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="docs/textbook.html">打开全书 9 章知识精讲</a>
+          <a class="btn" href="docs/handbook.html">速查手册与 AI 8 项自检</a>
+        </div>
+      </div>
+
+      <div class="entry-card">
+        <div>
+          <h3>路线 B：先做实战案例，按需反查知识点</h3>
+          <p>围绕真实氧化铝陶瓷研发数据（造粒、配方、烧结响应面、120 炉试产表与小样本优化），先自主思考分析思路或与 AI 对练，再核对完整推导与公式。</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#cases">查看 6 大实战案例</a>
+          <a class="btn" href="docs/cases/case01_formulation_pairing.html">直接进入实战一</a>
+        </div>
+      </div>
+    </div>
+
+    <h2 id="ai-guide" class="sub-heading">二、如何像 1 对 1 私教一样配合 AI 交互学习（不限工具）</h2>
+
+    <p>仓库内置 <span class="key-claim">AI_TUTOR_PROMPT.md</span>（通用提示词）与 <span class="key-claim">AGENTS.md</span>（代码型 AI 自动加载规则），使任意 AI 遵循统一交互规范：不提前剧透答案、按问题倒推（PBL）分步引导、先点评你的思路再运行核验，并强制执行 8 项数据分析自检清单。</p>
+
+    <div class="tbl-title">表 1　两类常见 AI 工具的 3 步上手方式</div>
+    <div class="table-wrap">
+      <table class="pure-table">
+        <colgroup>
+          <col style="width: 24%;" /><col style="width: 38%;" /><col style="width: 38%;" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>使用方式</th>
+            <th>适用工具</th>
+            <th>3 步操作方法</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>方式 1：网页版聊天 AI</strong><br />（最简单，零安装）</td>
+            <td>ChatGPT、Claude、Gemini、DeepSeek、Kimi、豆包等任意支持上传文件的对话 AI</td>
+            <td>1. 复制根目录 <code>AI_TUTOR_PROMPT.md</code> 全文发给 AI，建立教练模式；<br />2. 学知识时直接说「带我学第 X.Y 节」或粘贴网页段落提问；做实战时上传 <code>data/student_data/</code> 对应 CSV 并说「开始实战 X」；<br />3. 做完一步后，打开下方对应实战精解核对公式与图表。</td>
+          </tr>
+          <tr>
+            <td><strong>方式 2：本地代码型 AI 工具</strong><br />（自动读表＋跑 Python）</td>
+            <td>Cursor、Claude Code、Codex、Antigravity、Windsurf、VS Code + AI 插件等</td>
+            <td>1. 下载并解压本仓库，用 AI 工具打开项目文件夹（工具会自动读取根目录 <code>AGENTS.md</code>）；<br />2. 直接发一句「开始实战一」或「讲清楚 6.4 裂区设计的两级误差项」；<br />3. AI 会按步骤只读取当前允许公开的数据、自动运行 Python 复算并分步解锁后续验证表。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="info-box">
+      <strong>数据目录分工</strong>：<code>data/student_data/</code> 仅存放各实战开局可见的原始数据（交给 AI 练手时只传该目录，避免提前剧透）；<code>data/reference_answers/</code> 存放后续补烧验证表与核验基准，供做完前序思考后分步解锁或自学对照；<code>scripts/generate_and_verify_data.py</code> 支持一键复现全部仿真 CSV 与核对结果。
+    </div>
+
+    <h2 id="cases" class="sub-heading">三、6 大氧化铝陶瓷全流程实战案例</h2>
+
+    <div class="tbl-title">表 2　六大实战案例、原始数据与精解网页直达</div>
+    <div class="table-wrap">
+      <table class="pure-table">
+        <colgroup>
+          <col style="width: 14%;" /><col style="width: 24%;" /><col style="width: 30%;" /><col style="width: 18%;" /><col style="width: 14%;" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>实战轮次</th>
+            <th>核心工程问题</th>
+            <th>覆盖知识点关键词</th>
+            <th>对应原始数据</th>
+            <th>精解网页</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="center-cell"><strong>实战一</strong><br />配方初筛</td>
+            <td>新配方强度是否高于旧配方，能否进入下一轮</td>
+            <td>两级波动拆解、同炉配对 t 检验与 95% CI、炉位对称剥离、逐炉剔除敏感性、单件四项规格核查</td>
+            <td><code>03a_case01_formulation_pairing.csv</code><br />(4 炉 24 根)</td>
+            <td class="center-cell"><a href="docs/cases/case01_formulation_pairing.html">进入精解</a></td>
+          </tr>
+          <tr>
+            <td class="center-cell"><strong>实战二</strong><br />造粒评估</td>
+            <td>三家氧化铝粉体供应商如何定主供与备选</td>
+            <td>测次—袋—批三级汇总、伪重复防线、缺失/左删失/异常低值敏感性、SD 与 SE 辨析、小样本 t 临界值</td>
+            <td><code>01_granulation_batches.csv</code><br />(1B_Supplier_Lot_QC)</td>
+            <td class="center-cell"><a href="docs/cases/case02_supplier_qc.html">进入精解</a></td>
+          </tr>
+          <tr>
+            <td class="center-cell"><strong>实战三（上）</strong><br />正交初筛</td>
+            <td>4 因素 3 水平喷雾造粒如何用 9 锅排主次并拆交互</td>
+            <td>L₉(3⁴) 正交表极差排序、饱和设计误差自由度为 0、混叠边界、未实测最优复验、2×2 补格量化交互</td>
+            <td><code>01_granulation_batches.csv</code><br />(1A_L9_Screen)</td>
+            <td class="center-cell"><a href="docs/cases/case03a_orthogonal_doe.html">进入精解</a></td>
+          </tr>
+          <tr>
+            <td class="center-cell"><strong>实战三（下）</strong><br />烧结裂区</td>
+            <td>整炉改温度、炉内并排 4 配方如何正确做方差分析</td>
+            <td>裂区方差分析（Split-Plot ANOVA）、整区炉间误差与裂区炉内残差、F 值判据、多指标配方定型</td>
+            <td><code>03_rd_sintering_specimens.csv</code><br />(2B_SplitPlot)</td>
+            <td class="center-cell"><a href="docs/cases/case03b_splitplot_anova.html">进入精解</a></td>
+          </tr>
+          <tr>
+            <td class="center-cell"><strong>实战四</strong><br />工艺窗口</td>
+            <td>锁定主力配方后如何确定多指标稳健烧结窗口并确认</td>
+            <td>面心二次响应面（CCF）、R² 与调整 R²、双纵轴多指标叠加图（含双 95% 预测带）、中介变量混淆规避、跨批边界确认</td>
+            <td><code>03_rd_sintering_specimens.csv</code><br />(2C_RSM_CCF)</td>
+            <td class="center-cell"><a href="docs/cases/case04_process_window.html">进入精解</a></td>
+          </tr>
+          <tr>
+            <td class="center-cell"><strong>实战五</strong><br />试产排障</td>
+            <td>如何验收 120 炉预警模型并查实连续 4 炉降强真因</td>
+            <td>均值/线性/树模型对比、RMSE、整炉隔离与前向时间切分、输入越界核查、树路径与 SHAP 边界、2×2 裂区差中差（DiD）</td>
+            <td><code>05_trial_production_120runs.csv</code></td>
+            <td class="center-cell"><a href="docs/cases/case05_trial_ml_audit.html">进入精解</a></td>
+          </tr>
+          <tr>
+            <td class="center-cell"><strong>实战六</strong><br />贝叶斯优化</td>
+            <td>仅 4 个点起步，如何在排炉受限下优化并探索降温下界</td>
+            <td>贝叶斯定理与高斯过程回归（GPR）、带约束期望改进（cEI）、虚拟填充轮后清零、主动学习分步降温、独立复烧确认</td>
+            <td><code>04_bo_round1_visible.csv</code><br /><code>04_bo_round1_config.json</code></td>
+            <td class="center-cell"><a href="docs/cases/case06_bayesian_opt.html">进入精解</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="chapters" class="sub-heading">四、全书 4 阶段 9 章知识点直达地图</h2>
+
+    <div class="tbl-title">表 3　九章 37 节知识体系与配套实战对应关系</div>
+    <div class="table-wrap">
+      <table class="pure-table">
+        <colgroup>
+          <col style="width: 16%;" /><col style="width: 22%;" /><col style="width: 44%;" /><col style="width: 18%;" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>学习阶段</th>
+            <th>章节入口</th>
+            <th>包含小节</th>
+            <th>配套实战</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td rowspan="3" class="center-cell"><strong>第一阶段</strong><br />理解数据</td>
+            <td><a href="docs/textbook.html#ch-1">第 1 章 数据分析全景</a></td>
+            <td>1.1 知识地图 · 1.2 确定比较对象 · 1.3 解释与预测 · 1.4 方法选择与审核</td>
+            <td>全局前置</td>
+          </tr>
+          <tr>
+            <td><a href="docs/textbook.html#ch-2">第 2 章 数据的产生</a></td>
+            <td>2.1 变量与层次 · 2.2 试验单位与独立重复 · 2.3 抽样与测量误差 · 2.4 批次可比性</td>
+            <td>实战一、实战二</td>
+          </tr>
+          <tr>
+            <td><a href="docs/textbook.html#ch-3">第 3 章 探索性分析</a></td>
+            <td>3.1 分布与离散 · 3.2 数据整理与矩阵 · 3.3 分组比较 · 3.4 趋势与热力图 · 3.5 缺失与异常</td>
+            <td>实战一、实战二</td>
+          </tr>
+          <tr>
+            <td rowspan="2" class="center-cell"><strong>第二阶段</strong><br />分析差异</td>
+            <td><a href="docs/textbook.html#ch-4">第 4 章 统计推断</a></td>
+            <td>4.1 抽样与概率 · 4.2 标准误与置信区间 · 4.3 假设检验与效应量 · 4.4 小样本配对比较</td>
+            <td>实战一、实战二</td>
+          </tr>
+          <tr>
+            <td><a href="docs/textbook.html#ch-5">第 5 章 因素效应与回归</a></td>
+            <td>5.1 主效应与交互 · 5.2 方差分析 · 5.3 相关回归与残差 · 5.4 混杂因素与因果</td>
+            <td>实战三、实战四</td>
+          </tr>
+          <tr>
+            <td rowspan="2" class="center-cell"><strong>第三阶段</strong><br />试验设计与优化</td>
+            <td><a href="docs/textbook.html#ch-6">第 6 章 试验设计</a></td>
+            <td>6.1 对照区组随机化 · 6.2 析因与正交 · 6.3 混料设计与配比 · 6.4 裂区设计</td>
+            <td>实战三（上/下）</td>
+          </tr>
+          <tr>
+            <td><a href="docs/textbook.html#ch-7">第 7 章 工艺窗口</a></td>
+            <td>7.1 响应面与曲率 · 7.2 多目标可行域 · 7.3 稳健设计 · 7.4 边界估计与确认试验</td>
+            <td>实战四</td>
+          </tr>
+          <tr>
+            <td rowspan="2" class="center-cell"><strong>第四阶段</strong><br />预测与试验优化</td>
+            <td><a href="docs/textbook.html#ch-8">第 8 章 预测模型与验证</a></td>
+            <td>8.1 线性与树模型 · 8.2 高斯过程回归 · 8.3 分组交叉验证与防泄漏 · 8.4 模型解释与外推</td>
+            <td>实战五、实战六</td>
+          </tr>
+          <tr>
+            <td><a href="docs/textbook.html#ch-9">第 9 章 序贯与贝叶斯优化</a></td>
+            <td>9.1 序贯试验设计 · 9.2 贝叶斯更新与优化 · 9.3 约束批量优化 · 9.4 主动学习与可行域</td>
+            <td>实战六</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="foot-note">
+      开源说明：本课程基于 MIT License 开源共享，所有实战数据均由 <code>scripts/generate_and_verify_data.py</code> 生成（不含真实工厂保密配方与个人信息），可直接用于自学、教学或本地复现。
+    </p>
+  </main>
+</body>
+</html>

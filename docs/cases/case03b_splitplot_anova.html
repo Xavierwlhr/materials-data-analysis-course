@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>实战三（下）｜烧结裂区方差分析与两级误差项</title>
+  <style>
+    :root {
+      --background: #ffffff;
+      --foreground: #1f2328;
+      --muted-foreground: #59636e;
+      --primary: #1d5b96;
+      --border: #d0d7de;
+      --tint-peach: #FDF3EC;
+      --tint-blue: #EFF6FC;
+      --tint-green: #F1F8EC;
+      --tint-yellow: #FFFAEB;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0d1117;
+        --foreground: #e6edf3;
+        --muted-foreground: #8b949e;
+        --primary: #58a6ff;
+        --border: #30363d;
+        --tint-peach: rgba(251, 229, 214, 0.08);
+        --tint-blue: rgba(222, 235, 247, 0.08);
+        --tint-green: rgba(226, 240, 217, 0.08);
+        --tint-yellow: rgba(255, 242, 204, 0.08);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0 0 56px;
+      background: var(--background);
+      color: color-mix(in srgb, var(--foreground) 90%, transparent);
+      font-family: "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16.5px;
+      line-height: 1.8;
+      letter-spacing: 0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--background);
+      border-bottom: 1px solid var(--border);
+      padding: 9px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .nav-title { font-weight: 700; color: var(--foreground); font-size: 15.5px; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 14.5px; }
+    .nav-links a { color: var(--primary); text-decoration: none; }
+    .nav-links a:hover { text-decoration: underline; }
+    .container { max-width: 920px; margin: 0 auto; padding: 20px 20px 0; }
+    h1 { margin: 0 0 6px; font-size: 23px; color: var(--foreground); }
+    .kw-subtitle {
+      margin: 4px 0 8px;
+      padding: 6px 12px;
+      border-left: 3px solid var(--primary);
+      background: color-mix(in srgb, var(--primary) 7%, transparent);
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--foreground);
+    }
+    .subtitle { margin: 0 0 14px; font-size: 14.8px; color: var(--muted-foreground); }
+    h2.sub-heading {
+      margin: 22px 0 8px;
+      padding-left: 10px;
+      border-left: 3px solid var(--primary);
+      font-size: 18px;
+      color: var(--foreground);
+    }
+    p { margin: 0 0 8px; }
+    .meta-box {
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--primary);
+      padding: 11px 15px;
+      margin: 10px 0 12px;
+      font-size: 15.5px;
+    }
+    .supp-block {
+      margin: 14px 0;
+      padding: 13px 16px;
+      border: 1px dashed var(--border);
+      border-left: 4px solid #b57c00;
+      background: var(--tint-yellow);
+      font-size: 15.5px;
+    }
+    .supp-title {
+      margin: 0 0 8px;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--foreground);
+    }
+    .tbl-title {
+      text-align: center;
+      font-weight: 700;
+      color: var(--foreground);
+      font-size: 15px;
+      margin: 12px 0 6px;
+    }
+    .legend-bar {
+      font-size: 14px;
+      color: var(--muted-foreground);
+      text-align: center;
+      margin: -2px 0 8px;
+    }
+    .swatch {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border: 1px solid var(--border);
+      vertical-align: -2px;
+      margin: 0 4px 0 10px;
+    }
+    .swatch-blue  { background: var(--tint-blue); }
+    .swatch-peach { background: var(--tint-peach); }
+    .table-wrap { margin-bottom: 12px; }
+    table.pure-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 14.2px;
+      line-height: 1.5;
+      background: var(--background);
+    }
+    table.pure-table th,
+    table.pure-table td {
+      border: 1px solid var(--border);
+      padding: 6px 5px;
+      text-align: center;
+      vertical-align: middle;
+      background: transparent;
+      font-weight: 400;
+      word-break: break-word;
+    }
+    table.pure-table thead th {
+      font-weight: 700;
+      color: var(--foreground);
+      border-bottom: 1.5px solid var(--foreground);
+    }
+    table.pure-table td.left-cell,
+    table.pure-table th.left-cell { text-align: left; }
+    table.pure-table tr.tint-blue td  { background: var(--tint-blue); }
+    table.pure-table tr.tint-peach td { background: var(--tint-peach); }
+    table.pure-table tr.tint-green td { background: var(--tint-green); }
+    table.pure-table tr.group-sep td { border-top: 2px solid var(--foreground); }
+    .note-foot {
+      font-size: 14px;
+      color: var(--muted-foreground);
+      margin-top: -4px;
+      margin-bottom: 12px;
+    }
+    math {
+      font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif;
+      font-size: 1.02em;
+      line-height: 1.65;
+      color: var(--foreground);
+    }
+    .eq-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 8px 0 5px;
+      padding: 10px 14px;
+      background: var(--background);
+      border: 1px solid var(--border);
+    }
+    .eq-main {
+      flex: 1;
+      min-width: 0;
+      text-align: center;
+      overflow: visible;
+      padding: 2px 0;
+    }
+    .eq-num {
+      flex: 0 0 auto;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--muted-foreground);
+      padding-left: 6px;
+    }
+    .eq-desc {
+      margin: 0 0 11px;
+      font-size: 14.5px;
+      line-height: 1.72;
+      color: var(--muted-foreground);
+    }
+
+    .course-bar {
+      background: color-mix(in srgb, var(--primary) 6%, var(--background));
+      border-bottom: 1px solid var(--border);
+      padding: 6px 16px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .course-bar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 12px;
+    }
+    .course-bar a {
+      color: var(--primary);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .course-bar a:hover {
+      text-decoration: underline;
+    }
+    .course-bar a.active-doc {
+      color: var(--foreground);
+      font-weight: 700;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 1px;
+    }
+    .course-bar .bar-sep {
+      color: var(--border);
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="course-bar" aria-label="课程文件快速切换">
+    <div class="course-bar-inner">
+      <a href="../../index.html" data-doc-key="home">首页</a> <span class="bar-sep">|</span> <a href="../../all_in_one_reader.html" data-doc-key="aio">合集单页版</a> <span class="bar-sep">|</span> <a href="../../docs/handbook.html" data-doc-key="hb">速查手册</a> <span class="bar-sep">|</span> <a href="../../docs/textbook.html" data-doc-key="tb">全书 9 章精讲</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case01_formulation_pairing.html" data-doc-key="s1">实战一·配方</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case02_supplier_qc.html" data-doc-key="s2">实战二·造粒</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case03a_orthogonal_doe.html" data-doc-key="s3a">实战三上·正交</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case03b_splitplot_anova.html" data-doc-key="s3b" class="active-doc">实战三下·裂区</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case04_process_window.html" data-doc-key="s4">实战四·窗口</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case05_trial_ml_audit.html" data-doc-key="s5">实战五·试产</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case06_bayesian_opt.html" data-doc-key="s6">实战六·优化</a>
+    </div>
+  </div>
+  <nav class="sticky-nav">
+    <div class="nav-title">实战三（下）｜烧结裂区方差分析</div>
+    <div class="nav-links">
+      <a href="../../index.html">← 首页</a>
+      <a href="../handbook.html">速查手册</a>
+      <a href="../textbook.html">知识精讲</a>
+      <a href="#scenario">试验背景</a>
+      <a href="#raw-data">4 炉实测表</a>
+      <a href="#split-result">裂区分析（表 2）</a>
+      <a href="#temp-recipe">分配方对比（表 3）</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1>实战三（下）｜烧结「温度 × 配方」裂区试验与两级误差项</h1>
+    <p class="kw-subtitle"><strong>核心知识点：</strong>裂区设计（Split-Plot） ｜ 整区炉间误差与裂区炉内残差 ｜ 方差分析均方 MS 与 F 值判据 ｜ 强交互下拆分配方分析</p>
+    <p class="subtitle">实战精解：配套原始数据为 <code>data/student_data/03_rd_sintering_specimens.csv</code>（筛选 <code>2B_SplitPlot</code>）及配方主表 <code>02_formulations_master.csv</code>。</p>
+
+    <h2 id="scenario" class="sub-heading">一、试验背景与待解决的问题</h2>
+    <div class="meta-box">
+      <strong>试验条件</strong>：同时评估 <strong>2 个烧结温度（1525 ℃ 与 1565 ℃）</strong> 和 <strong>4 个配方（旧基准 A0 / 表中 <code>C-S0</code>、低助剂 A1 / 表中 <code>C-F1</code>、中助剂 A2 / 表中 <code>C-F2</code>、高助剂 A3 / 表中 <code>C-F3</code>）</strong> 对烧结性能的影响。受设备限制，每炉只能设 1 个温度，但炉内可并排装入全部 4 个配方（每配方每炉 4 根试条，2 前排 + 2 后排对称布位）。共烧结 4 炉（每温度 2 炉，原表 <code>03_rd_sintering_specimens.csv</code> 阶段 <code>2B_SplitPlot</code> 共 64 根试条）。<br />
+      <strong>核心分析问题</strong>：如何在存在显著炉间漂移的情况下，正确检验温度、配方及两者交互效应，并确定进入下一阶段的主力配方与温度方向。
+    </div>
+
+    <h2 id="raw-data" class="sub-heading">二、实测数据汇总（4 炉 × 4 配方抗弯强度均值，单位 MPa）</h2>
+    <div class="tbl-title">表 1　2B 阶段 4 炉 × 4 配方抗弯强度炉内均值表（每格为 4 根对称试条均值，共 64 根）</div>
+    <div class="legend-bar">
+      <span class="swatch swatch-blue"></span>极浅蓝：1525 ℃（2 炉）
+      <span class="swatch swatch-peach"></span>极浅橙：1565 ℃（2 炉）
+    </div>
+    <div class="table-wrap">
+      <table class="pure-table">
+        <colgroup>
+          <col style="width: 14%;" /><col style="width: 14%;" /><col style="width: 14%;" /><col style="width: 14%;" />
+          <col style="width: 14%;" /><col style="width: 14%;" /><col style="width: 16%;" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>炉次</th><th>设定温度</th><th>配方 A0<br />(旧基准)</th><th>配方 A1<br />(低助剂)</th>
+            <th>配方 A2<br />(中助剂)</th><th>配方 A3<br />(高助剂)</th><th>整炉均值<br />(MPa)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="tint-blue"><td>第 1 炉 (F05)</td><td><strong>1525 ℃</strong></td><td>356.6</td><td>355.9</td><td>407.8</td><td>403.6</td><td><strong>380.9</strong></td></tr>
+          <tr class="tint-blue"><td>第 4 炉 (F08)</td><td><strong>1525 ℃</strong></td><td>388.6</td><td>387.9</td><td>439.8</td><td>434.3</td><td><strong>412.7</strong></td></tr>
+          <tr class="tint-peach group-sep"><td>第 2 炉 (F06)</td><td><strong>1565 ℃</strong></td><td>427.2</td><td>425.3</td><td>447.1</td><td>422.8</td><td><strong>430.6</strong></td></tr>
+          <tr class="tint-peach"><td>第 3 炉 (F07)</td><td><strong>1565 ℃</strong></td><td>399.0</td><td>390.4</td><td>416.8</td><td>390.5</td><td><strong>399.2</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-foot">注：1525 ℃ 两炉均值 396.8 MPa，1565 ℃ 两炉均值 414.9 MPa；同温度两炉自身差异约 31 MPa（F08 高于 F05，F06 高于 F07）。所有炉次保温 2 h、升温 5 ℃/min。</p>
+
+    <h2 id="split-result" class="sub-heading">三、裂区方差分析（Split-Plot ANOVA）与两级误差项</h2>
+
+    <div class="meta-box" style="border-left-color: var(--border);">
+      <strong>分析逻辑与常见误读辨析</strong>：正确的工程拆解顺序是先比较 1、4 炉和 2、3 炉的同温度炉间差异（定出整区误差基准），再分别检验跨温主效应、炉内配方差异与跨温交互。<br />
+      <strong>F 值辨析</strong>：表 2 中 <code>F = 0.66</code> 衡量的是<strong>整区温度效应</strong>（1565 ℃ 与 1525 ℃ 均值差 18.1 MPa 小于同温炉间漂移 31 MPa），而不是炉间配方差异；衡量炉内配方差异的是裂区层的 <code>F = 592.36</code>。
+    </div>
+
+    <div class="supp-block">
+      <div class="supp-title">裂区 F 值计算公式与判定规则</div>
+      <p><strong>F 值的直观判据</strong>：F = 因素均方（信号）÷ 对应层级误差均方（噪声）。F ≤ 1 说明信号弱于噪声；F 大于 1 且超过对应自由度临界值（p &lt; 0.05）时确认因素效应显著。在裂区设计中，整区与裂区必须各自使用对应的误差分母：</p>
+
+      <div class="eq-row">
+        <div class="eq-main">
+          <math display="block">
+            <mrow>
+              <msub><mi>F</mi><mtext>温度（整区）</mtext></msub>
+              <mo>=</mo><mfrac><msub><mi>MS</mi><mtext>温度</mtext></msub><msub><mi>MS</mi><mtext>同温炉间</mtext></msub></mfrac>
+              <mo>=</mo><mfrac><mn>1307.27</mn><mn>1992.82</mn></mfrac><mo>=</mo><mn>0.66</mn>
+            </mrow>
+          </math>
+        </div>
+        <div class="eq-num">(3-4)</div>
+      </div>
+      <p class="eq-desc">式中：MS_温度 = 1307.27 MPa² 为温度主效应均方（df = 1）；MS_同温炉间 = 1992.82 MPa² 为同温度下独立炉次之间的误差均方（df = 2）。温度按整炉切换，因此只能以炉间误差作分母。</p>
+
+      <div class="eq-row">
+        <div class="eq-main">
+          <math display="block">
+            <mtable columnalign="left">
+              <mtr>
+                <mtd>
+                  <msub><mi>F</mi><mtext>配方（裂区）</mtext></msub>
+                  <mo>=</mo><mfrac><msub><mi>MS</mi><mtext>配方</mtext></msub><msub><mi>MS</mi><mtext>炉内残差</mtext></msub></mfrac>
+                  <mo>=</mo><mfrac><mn>1275.85</mn><mn>2.15</mn></mfrac><mo>=</mo><mn>592.36</mn>
+                </mtd>
+              </mtr>
+              <mtr>
+                <mtd>
+                  <msub><mi>F</mi><mrow><mtext>温度</mtext><mo>×</mo><mtext>配方（裂区）</mtext></mrow></msub>
+                  <mo>=</mo><mfrac><msub><mi>MS</mi><mrow><mtext>温度</mtext><mo>×</mo><mtext>配方</mtext></mrow></msub><msub><mi>MS</mi><mtext>炉内残差</mtext></msub></mfrac>
+                  <mo>=</mo><mfrac><mn>613.82</mn><mn>2.15</mn></mfrac><mo>=</mo><mn>284.99</mn>
+                </mtd>
+              </mtr>
+            </mtable>
+          </math>
+        </div>
+        <div class="eq-num">(3-5)</div>
+      </div>
+      <p class="eq-desc" style="margin-bottom: 0;">式中：MS_配方 = 1275.85 MPa²（df = 3）、MS_温度×配方 = 613.82 MPa²（df = 3）；MS_炉内残差 = 2.15 MPa²（df = 6）为消除整炉漂移后的炉内误差均方。<strong>重要辨析</strong>：F_温度 = 0.66 不代表温度在物理上无效——一方面每温度仅 2 炉且炉间漂移达 31 MPa，另一方面不同配方随升温的变化方向相反（A0/A1 升高、A3 下降），合并总均值相互抵消。存在强交互作用时，必须拆分各配方分别比较（见表 3）。</p>
+    </div>
+
+    <div class="tbl-title">表 2　裂区方差分析结果（正确分层模型 vs 误用普通双因素模型对照）</div>
+    <div class="table-wrap">
+      <table class="pure-table">
+        <colgroup>
+          <col style="width: 19%;" /><col style="width: 27%;" /><col style="width: 12%;" />
+          <col style="width: 15%;" /><col style="width: 13%;" /><col style="width: 14%;" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>层级与变异来源</th><th class="left-cell">物理对应关系</th><th>均方 MS<br />(MPa²)</th>
+            <th>正确误差分母</th><th>正确 F 值<br />(信号÷噪声)</th><th>误用炉内残差<br />算出的 F 值</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="tint-peach"><td><strong>整区（炉间）<br />温度 (df = 1)</strong></td><td class="left-cell">1565 ℃ 均值 (414.9) 与 1525 ℃ 均值 (396.8) 之差</td><td><strong>1307.27</strong></td><td>同温炉间<br /><strong>1992.82</strong></td><td><strong>0.66</strong><br />(小于 1)</td><td><strong>606.95</strong><br />(分母错误，虚高)</td></tr>
+          <tr class="tint-peach"><td><strong>整区误差项<br />同温炉间 (df = 2)</strong></td><td class="left-cell">同温度两炉之间的炉间漂移（约 31 MPa）</td><td><strong>1992.82</strong></td><td>专用于检验温度</td><td>—</td><td>—</td></tr>
+          <tr class="tint-blue group-sep"><td><strong>裂区（炉内）<br />配方 (df = 3)</strong></td><td class="left-cell">同一炉内 A0 / A1 / A2 / A3 彼此间的强度差距</td><td><strong>1275.85</strong></td><td>炉内残差<br /><strong>2.15</strong></td><td><strong>592.36</strong><br />(显著)</td><td>592.36</td></tr>
+          <tr class="tint-blue"><td><strong>裂区（炉内）<br />温度×配方 (df = 3)</strong></td><td class="left-cell">A0/A1 升温升高而 A3 升温下降的方向反转</td><td><strong>613.82</strong></td><td>炉内残差<br /><strong>2.15</strong></td><td><strong>284.99</strong><br />(显著)</td><td>284.99</td></tr>
+          <tr class="tint-blue"><td><strong>裂区误差项<br />炉内残差 (df = 6)</strong></td><td class="left-cell">抵消炉间漂移后，炉内配方差在各炉间的残余波动</td><td><strong>2.15</strong></td><td>专用于配方与交互</td><td>—</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="temp-recipe" class="sub-heading">四、分配方三指标对比与选型结论</h2>
+    <div class="tbl-title">表 3　2B 阶段各配方在 1525 ℃ 与 1565 ℃ 下的强度 / 密度 / 收缩对比</div>
+    <div class="table-wrap">
+      <table class="pure-table">
+        <colgroup>
+          <col style="width: 18%;" /><col style="width: 27%;" /><col style="width: 27%;" /><col style="width: 14%;" /><col style="width: 14%;" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>配方</th><th>1525 ℃（2 炉均值）</th><th>1565 ℃（2 炉均值）</th><th>升温强度变化</th><th>工艺评价</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>A0（旧基准）</strong></td><td>372.6 MPa / 96.66% / 16.23%</td><td>413.1 MPa / 99.03% / 16.95%</td><td><strong>+40.5 MPa</strong></td><td>1525 ℃ 欠烧</td></tr>
+          <tr><td><strong>A1（低助剂）</strong></td><td>371.9 MPa / 96.67% / 16.26%</td><td>407.9 MPa / 99.12% / 16.97%</td><td><strong>+36.0 MPa</strong></td><td>1525 ℃ 欠烧</td></tr>
+          <tr class="tint-green"><td><strong>A2（中助剂）</strong></td><td><strong>423.8 MPa / 98.09% / 16.64%</strong></td><td><strong>431.9 MPa / 99.33% / 17.01%</strong></td><td>+8.1 MPa</td><td><strong>两温均达标且最高</strong></td></tr>
+          <tr class="tint-peach"><td><strong>A3（高助剂）</strong></td><td>418.9 MPa / 98.94% / 16.90%</td><td>406.7 MPa / 99.44% / 17.08%</td><td><strong>−12.3 MPa</strong></td><td>1565 ℃ 过烧降强</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="meta-box" style="border-left-color: #2e7d32;">
+      <strong>实战三（下）核心准则与结论</strong><br />
+      1. <strong>选定主力体系</strong>：锁定<strong>中助剂 A2</strong>，在 1525 ℃（423.8 MPa / 98.09%）与 1565 ℃（431.9 MPa / 99.33%）两档温度下均稳定达标且强度居首位，烧结温度窗口较宽；高助剂 A3 在 1565 ℃ 出现过烧强度下降，窗口偏窄。<br />
+      2. <strong>裂区审核规则（对应笔记 #26 终版 8 项自检清单第 2 项）</strong>：试验同时包含整炉变更因素（温度、气氛）与炉内并排因素（配方）时，必须采用裂区模型分别配对误差分母，严禁用炉内残差检验整炉温度效应。
+    </div>
+    <div style="margin-top:28px; padding-top:14px; border-top:1px solid var(--border); display:flex; flex-wrap:wrap; gap:16px; font-size:14px;"><span><a href="../../index.html">← 返回课程首页</a></span><span><a href="../handbook.html">速查手册与 8 项自检</a></span><span><a href="case03a_orthogonal_doe.html">上一实战：实战三（上）｜正交初筛</a></span><span><a href="case04_process_window.html">下一实战：实战四｜烧结工艺窗口</a></span></div>
+  </div>
+</body>
+</html>

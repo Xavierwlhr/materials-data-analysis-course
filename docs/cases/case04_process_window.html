@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>实战四｜烧结工艺窗口与响应面</title>
+  <style>
+    :root {
+      --background: #ffffff;
+      --foreground: #1f2328;
+      --muted-foreground: #59636e;
+      --primary: #1d5b96;
+      --border: #d0d7de;
+      --code-bg: #f6f8fa;
+      --tint-peach: #FDF3EC;
+      --tint-blue: #EFF6FC;
+      --tint-green: #F1F8EC;
+      --tint-yellow: #FFFAEB;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0d1117;
+        --foreground: #e6edf3;
+        --muted-foreground: #8b949e;
+        --primary: #58a6ff;
+        --border: #30363d;
+        --code-bg: #161b22;
+        --tint-peach: rgba(251, 229, 214, 0.08);
+        --tint-blue: rgba(222, 235, 247, 0.08);
+        --tint-green: rgba(226, 240, 217, 0.08);
+        --tint-yellow: rgba(255, 242, 204, 0.08);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0 0 64px;
+      background: var(--background);
+      color: color-mix(in srgb, var(--foreground) 90%, transparent);
+      font-family: "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16.5px;
+      line-height: 1.85;
+      letter-spacing: 0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--background);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .nav-title { font-weight: 700; color: var(--foreground); font-size: 15.5px; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 12px; font-size: 14.5px; }
+    .nav-links a { color: var(--primary); text-decoration: none; }
+    .nav-links a:hover { text-decoration: underline; }
+    .container { max-width: 920px; margin: 0 auto; padding: 22px 20px 0; }
+    h1 { margin: 0 0 6px; font-size: 23px; color: var(--foreground); }
+    .kw-subtitle {
+      margin: 4px 0 8px;
+      padding: 6px 12px;
+      border-left: 3px solid var(--primary);
+      background: color-mix(in srgb, var(--primary) 7%, transparent);
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--foreground);
+    }
+    .subtitle { margin: 0 0 18px; font-size: 15px; color: var(--muted-foreground); }
+    h2.sub-heading {
+      margin: 24px 0 10px;
+      padding-left: 10px;
+      border-left: 3px solid var(--primary);
+      font-size: 18px;
+      color: var(--foreground);
+    }
+    p { margin: 0 0 10px; }
+    .meta-box {
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--primary);
+      padding: 12px 15px;
+      margin: 10px 0 16px;
+      font-size: 15.5px;
+    }
+    .supp-block {
+      margin: 22px 0;
+      padding: 14px 16px;
+      border: 1px dashed var(--border);
+      border-left: 4px solid #b57c00;
+      background: var(--tint-yellow);
+    }
+    .supp-title {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--foreground);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .supp-badge {
+      display: inline-block;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border: 1px solid #b57c00;
+      color: #8a5e00;
+      border-radius: 3px;
+    }
+    .tbl-title {
+      text-align: center;
+      font-weight: 700;
+      color: var(--foreground);
+      font-size: 15.5px;
+      margin: 12px 0 6px;
+    }
+    .legend-bar {
+      font-size: 14.5px;
+      color: var(--muted-foreground);
+      text-align: center;
+      margin: -2px 0 8px;
+    }
+    .swatch {
+      display: inline-block;
+      width: 13px;
+      height: 13px;
+      border: 1px solid var(--border);
+      vertical-align: -2px;
+      margin: 0 4px 0 10px;
+    }
+    .swatch-blue  { background: var(--tint-blue); }
+    .swatch-green { background: var(--tint-green); }
+    .swatch-peach { background: var(--tint-peach); }
+    .table-wrap { margin-bottom: 16px; }
+    table.pure-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 14.5px;
+      line-height: 1.5;
+    }
+    table.pure-table th,
+    table.pure-table td {
+      border: 1px solid var(--border);
+      padding: 6px 5px;
+      text-align: center;
+      vertical-align: middle;
+      background: transparent;
+      font-weight: 400;
+      word-break: break-word;
+    }
+    table.pure-table thead th {
+      font-weight: 700;
+      color: var(--foreground);
+      border-bottom: 1.5px solid var(--foreground);
+    }
+    table.pure-table td.left-cell,
+    table.pure-table th.left-cell { text-align: left; }
+    table.pure-table tr.tint-blue td  { background: var(--tint-blue); }
+    table.pure-table tr.tint-green td { background: var(--tint-green); }
+    table.pure-table tr.tint-peach td { background: var(--tint-peach); }
+    table.pure-table tr.group-sep td { border-top: 2px solid var(--foreground); }
+    .note-foot {
+      font-size: 14.5px;
+      color: var(--muted-foreground);
+      margin-top: -6px;
+      margin-bottom: 16px;
+    }
+    math {
+      font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif;
+      font-size: 1.02em;
+      line-height: 1.65;
+      color: var(--foreground);
+    }
+    .eq-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 8px 0 5px;
+      padding: 10px 14px;
+      background: var(--background);
+      border: 1px solid var(--border);
+    }
+    .eq-main {
+      flex: 1;
+      min-width: 0;
+      text-align: center;
+      overflow: visible;
+      padding: 2px 0;
+    }
+    .eq-num {
+      flex: 0 0 auto;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--muted-foreground);
+      padding-left: 6px;
+    }
+    .eq-desc {
+      margin: 0 0 11px;
+      font-size: 14.5px;
+      line-height: 1.72;
+      color: var(--muted-foreground);
+    }
+
+    .course-bar {
+      background: color-mix(in srgb, var(--primary) 6%, var(--background));
+      border-bottom: 1px solid var(--border);
+      padding: 6px 16px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .course-bar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 12px;
+    }
+    .course-bar a {
+      color: var(--primary);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .course-bar a:hover {
+      text-decoration: underline;
+    }
+    .course-bar a.active-doc {
+      color: var(--foreground);
+      font-weight: 700;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 1px;
+    }
+    .course-bar .bar-sep {
+      color: var(--border);
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="course-bar" aria-label="课程文件快速切换">
+    <div class="course-bar-inner">
+      <a href="../../index.html" data-doc-key="home">首页</a> <span class="bar-sep">|</span> <a href="../../all_in_one_reader.html" data-doc-key="aio">合集单页版</a> <span class="bar-sep">|</span> <a href="../../docs/handbook.html" data-doc-key="hb">速查手册</a> <span class="bar-sep">|</span> <a href="../../docs/textbook.html" data-doc-key="tb">全书 9 章精讲</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case01_formulation_pairing.html" data-doc-key="s1">实战一·配方</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case02_supplier_qc.html" data-doc-key="s2">实战二·造粒</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case03a_orthogonal_doe.html" data-doc-key="s3a">实战三上·正交</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case03b_splitplot_anova.html" data-doc-key="s3b">实战三下·裂区</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case04_process_window.html" data-doc-key="s4" class="active-doc">实战四·窗口</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case05_trial_ml_audit.html" data-doc-key="s5">实战五·试产</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case06_bayesian_opt.html" data-doc-key="s6">实战六·优化</a>
+    </div>
+  </div>
+  <nav class="sticky-nav">
+    <div class="nav-title">实战四｜烧结工艺窗口与响应面</div>
+    <div class="nav-links">
+      <a href="../../index.html">← 首页</a>
+      <a href="../handbook.html">速查手册</a>
+      <a href="../textbook.html">知识精讲</a>
+      <a href="#scenario">试验情景</a>
+      <a href="#raw-data">12 炉原表</a>
+      <a href="#pbl-s4">四层倒推</a>
+      <a href="#s4-confirm">4 炉独立确认</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1>实战四｜锁定主力配方后，确定烧结工艺窗口</h1>
+    <p class="kw-subtitle"><strong>核心知识点：</strong>面心二次响应面（CCF） ｜ 决定系数 R² 与调整 R² ｜ 新炉 95% 预测区间 ｜ 双纵轴多指标叠加图（Overlay Plot） ｜ 重叠等高线图 ｜ 稳健设计 ｜ 中介变量混淆规避 ｜ 异常双口径 ｜ 中心与边界跨批确认</p>
+    <p class="subtitle">实战精解：配套原始数据为 <code>data/student_data/03_rd_sintering_specimens.csv</code>（<code>2C_RSM_CCF</code> 与 <code>RD-F22</code> 历史超温记录，以及 <code>RD-F23 ~ RD-F26</code> 确认试验）。</p>
+
+    <h2 id="scenario" class="sub-heading">一、情景说明（终点数据分析问题）</h2>
+    <div class="meta-box">
+      <strong>研发背景</strong>：已选定主力配方（<strong>中助剂平衡配方，MgO 3.0% + SiO₂ 3.0%</strong>，原表编码 <code>C-M5</code>），车间在 ≤ 1600 ℃ 范围内做了 <strong>11 炉试验</strong>（温度 1515 / 1555 / 1595 ℃ × 保温 1 / 2 / 3 h，其中中心点 1555 ℃ 2 h 重复烧了 3 炉，每炉 4 根试条：2 根前排、2 根后排），另有一条早期 <strong>1635 ℃ 历史超温失效炉</strong>记录。<br />
+      <strong>四项硬规格</strong>：抗弯强度 <strong>≥ 400 MPa</strong> ｜ 相对密度 <strong>≥ 98.0%</strong> ｜ 线收缩率 <strong>16.0%–18.0%</strong> ｜ 烧结温度 <strong>≤ 1600 ℃</strong>。<br />
+      <strong>终点数据分析问题</strong>：拿到这 12 炉实测数据，<strong>① 如何通过数据分析把三项指标同时达标的工艺窗口定出来？② 如何向 AI 下清晰指令，避开变量混淆、直线误拟合与异常误删？③ 如何设计独立确认炉，把纸上预测验证成可签字的结论？</strong>
+    </div>
+
+    <h2 id="raw-data" class="sub-heading">二、实测数据（v2 版 03_rd_sintering_specimens.csv，按温度分组）</h2>
+
+    <div class="tbl-title">表 1　主力配方 11 炉窗口试验 + 1 炉历史超温失效明细（每炉前 2 根前排、后 2 根后排）</div>
+    <div class="legend-bar">
+      <span class="swatch swatch-blue"></span>极浅蓝：1515 ℃
+      <span class="swatch swatch-green"></span>极浅绿：1555 ℃
+      <span class="swatch swatch-peach"></span>极浅橙：1595 ℃
+      　｜　无底色：1635 ℃ 历史越界炉
+    </div>
+    <div class="table-wrap">
+      <table class="pure-table">
+        <colgroup>
+          <col style="width: 11%;" />
+          <col style="width: 10%;" />
+          <col style="width: 8%;" />
+          <col style="width: 9%;" />
+          <col style="width: 28%;" />
+          <col style="width: 11%;" />
+          <col style="width: 12%;" />
+          <col style="width: 11%;" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>炉号</th>
+            <th>温度 ℃</th>
+            <th>保温 h</th>
+            <th>完好数</th>
+            <th>单件强度 MPa<br />(前 2 根前排 / 后 2 根后排)</th>
+            <th>强度均值<br />MPa</th>
+            <th>密度均值<br />%TD</th>
+            <th>收缩均值<br />%</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="tint-blue"><td>RD-F11</td><td>1515</td><td>1.0</td><td>4/4</td><td>377.8, 377.2 / 407.7, 406.4</td><td>392.3</td><td>96.91</td><td>16.30</td></tr>
+          <tr class="tint-blue"><td>RD-F18</td><td>1515</td><td>2.0</td><td>4/4</td><td>400.1, 398.9 / 422.8, 425.4</td><td>411.8</td><td>97.45</td><td>16.46</td></tr>
+          <tr class="tint-blue"><td>RD-F13</td><td>1515</td><td>3.0</td><td>4/4</td><td>409.6, 417.1 / 431.0, 425.1</td><td>420.7</td><td>97.90</td><td>16.59</td></tr>
+
+          <tr class="tint-green group-sep"><td>RD-F20</td><td>1555</td><td>1.0</td><td>4/4</td><td>442.0, 443.7 / 437.6, 435.9</td><td>439.8</td><td>99.11</td><td>16.95</td></tr>
+          <tr class="tint-green"><td>RD-F15</td><td>1555</td><td>2.0</td><td>4/4</td><td>445.6, 445.0 / 438.4, <strong>290.0 (编号SP-0180)</strong></td><td>404.8</td><td>99.22</td><td>16.96</td></tr>
+          <tr class="tint-green"><td>RD-F16</td><td>1555</td><td>2.0</td><td>4/4</td><td>447.1, 439.9 / 435.2, 443.7</td><td>441.5</td><td>99.25</td><td>16.88</td></tr>
+          <tr class="tint-green"><td>RD-F17</td><td>1555</td><td>2.0</td><td>4/4</td><td>440.4, 440.6 / 437.6, 438.5</td><td>439.3</td><td>99.17</td><td>16.90</td></tr>
+          <tr class="tint-green"><td>RD-F21</td><td>1555</td><td>3.0</td><td>4/4</td><td>439.2, 440.5 / 433.4, 430.0</td><td>435.8</td><td>99.34</td><td>16.98</td></tr>
+
+          <tr class="tint-peach group-sep"><td>RD-F12</td><td>1595</td><td>1.0</td><td>4/4</td><td>408.7, 413.5 / 387.3, 387.5</td><td>399.2</td><td>99.37</td><td>16.98</td></tr>
+          <tr class="tint-peach"><td>RD-F19</td><td>1595</td><td>2.0</td><td>4/4</td><td>414.2, 407.5 / 387.2, 393.3</td><td>400.6</td><td>99.43</td><td>17.07</td></tr>
+          <tr class="tint-peach"><td>RD-F14</td><td>1595</td><td>3.0</td><td>4/4</td><td>402.0, 406.7 / 385.3, 382.3</td><td>394.1</td><td>99.39</td><td>17.11</td></tr>
+
+          <tr class="group-sep"><td>RD-F22<br />(历史超温)</td><td><strong>1635</strong></td><td>2.0</td><td><strong>2/5</strong><br />(3根开裂)</td><td>252.6, 254.4（其余3根开裂无读数）</td><td>253.5</td><td>97.28</td><td>16.39</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-foot">注：<code>RD-F15</code> 中强度为 290.0 MPa 的试条编号为 <code>SP-0180</code>；<code>RD-F22</code> 超过 1600 ℃ 上限，属历史过烧失效记录。</p>
+
+    <h2 id="pbl-s4" class="sub-heading">三、PBL 四层倒推：从「工艺窗口怎么定」一路反推到每一步怎么算</h2>
+
+    <div class="meta-box" style="border-left-color: var(--border);">
+      <strong>常见指令写法对照</strong>：处理异常与开裂件时应保留原记录并对单点异常输出保留与排除两组口径；编写建模指令时需避免把「温度、保温、位置和烧后密度」并列写在“随”字之后（易导致 AI 将烧后密度塞入强度方程引发中介反转），同时须明确要求对强度、密度、收缩各自建立二次曲线模型。
+    </div>
+
+    <div class="meta-box" style="border-left-color: #b54708; background: var(--tint-peach);">
+      <strong>终点问题（方法论视角）</strong>：基于 12 炉多指标实测表，如何通过数据分析确定三项指标同时达标、且对炉内温差不敏感的工艺窗口，并规避建模与变量混用偏差。
+    </div>
+
+    <!-- 倒推第 1 层 -->
+    <div class="supp-block">
+      <div class="supp-title"><span class="supp-badge">倒推第 1 层</span>多指标叠加图（含两条 95% 预测带）与炉位稳健表</div>
+      <p><strong>从图中界定保守窗口的规则</strong>：需同时核对<strong>拟合曲线与新炉 95% 预测带下沿</strong>：<br />
+      • <strong>左边界受限于密度预测带</strong>：1525 ℃ 时密度拟合线刚超 98.0%（98.02%），但<strong>浅橙预测带下沿仅 97.79%</strong>；至 <strong>1530 ℃</strong> 时浅橙带下沿才达到 <strong>98.05%</strong>，因此左边界定为 1530 ℃。<br />
+      • <strong>右边界受限于强度预测带</strong>：≥ 1590 ℃ 时强度浅蓝预测带下沿低于 400 MPa，且 1595 ℃ 后排实测降至 385 MPa。<br />
+      • <strong>直接结论（保温 2 h）</strong>：保守达标窗口为 <strong>1530–1585 ℃</strong>；结合表 2 炉位敏感度，<strong>1550–1560 ℃</strong> 为峰顶稳健核心区。</p>
+
+      <div style="margin: 10px 0 10px; border: 1px solid var(--border); padding: 10px; background: var(--background);">
+        <svg viewBox="0 0 800 375" style="width:100%; height:auto; display:block;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="双纵轴多指标工艺窗口叠加图（含强度和密度95%预测区间带）">
+          <text x="400" y="26" text-anchor="middle" font-size="16.5" font-weight="700" fill="var(--foreground)">双纵轴多指标叠加图（保温 2 h，排除 RD-F15 气孔件条件模型）</text>
+          <rect x="202.5" y="50" width="412.5" height="250" fill="rgba(46, 125, 50, 0.11)" />
+          <rect x="352.5" y="50" width="75" height="250" fill="rgba(29, 91, 150, 0.13)" stroke="var(--primary)" stroke-dasharray="4 3" stroke-width="1.2" />
+          <text x="390" y="69" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--primary)">稳健核心区</text>
+          <text x="390" y="86" text-anchor="middle" font-size="12.5" fill="var(--primary)">1550–1560 ℃</text>
+          <text x="495" y="288" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2e7d32">保守达标窗口：1530–1585 ℃</text>
+          <line x1="90" y1="300" x2="690" y2="300" stroke="var(--foreground)" stroke-width="1.4" />
+          <line x1="90" y1="50" x2="90" y2="300" stroke="var(--primary)" stroke-width="1.4" />
+          <line x1="690" y1="50" x2="690" y2="300" stroke="#b57c00" stroke-width="1.4" />
+          <line x1="90" y1="237.5" x2="690" y2="237.5" stroke="#c62828" stroke-width="1.5" stroke-dasharray="6 4" />
+          <text x="96" y="231" font-size="13" font-weight="700" fill="#c62828">强度下限 ≥ 400 MPa</text>
+          <line x1="90" y1="192.9" x2="690" y2="192.9" stroke="#b57c00" stroke-width="1.4" stroke-dasharray="4 4" />
+          <text x="684" y="186" text-anchor="end" font-size="13" font-weight="700" fill="#b57c00">密度下限 ≥ 98.0%</text>
+          <!-- Strength 95% PI -->
+          <polygon points="90,161.2 202.5,102.8 352.5,69.4 427.5,73.4 540,105.6 690,193.4 690,277.2 540,181.9 427.5,150.0 352.5,145.9 202.5,179.7 90,245.0" fill="rgba(29, 91, 150, 0.14)" />
+          <!-- Density 95% PI (+/-0.23%TD) -->
+          <polygon points="90.0,215.6 165.0,174.3 202.5,156.0 240.0,139.2 315.0,110.9 390.0,89.6 412.5,84.6 465.0,75.6 540.0,68.6 577.5,67.6 615.0,68.3 690.0,74.2 690.0,110.4 615.0,102.0 577.5,100.8 540.0,101.5 465.0,108.6 412.5,117.8 390.0,122.7 315.0,143.9 240.0,172.2 202.5,189.1 165.0,208.0 90.0,251.8" fill="rgba(181, 124, 0, 0.17)" />
+          <line x1="90" y1="181" x2="690" y2="212" stroke="var(--muted-foreground)" stroke-width="1.6" stroke-dasharray="3 4" />
+          <text x="682" y="226" text-anchor="end" font-size="12.5" fill="var(--muted-foreground)">直线拟合失败 (R²=0.05)</text>
+          <polyline fill="none" stroke="var(--primary)" stroke-width="3" points="90,203.1 165,158.4 240,127.8 352.5,107.5 390,107.8 465,118.8 540,143.8 615,182.5 690,235.3" />
+          <polyline fill="none" stroke="#b57c00" stroke-width="2.6" points="90,233.6 165,191.4 240,155.7 390,106.4 540,85.0 690,92.1" />
+          <circle cx="90" cy="200.6" r="5" fill="var(--primary)" />
+          <circle cx="390" cy="107.8" r="5" fill="var(--primary)" />
+          <circle cx="390" cy="114.7" r="5" fill="var(--primary)" />
+          <circle cx="690" cy="235.6" r="5" fill="var(--primary)" />
+          <circle cx="390" cy="222.5" r="5.5" fill="none" stroke="#c62828" stroke-width="2.2" />
+          <text x="380" y="227" text-anchor="end" font-size="12.5" font-weight="700" fill="#c62828">RD-F15 含 290 低值(404.8)</text>
+          <g font-size="13.5" fill="var(--foreground)" text-anchor="middle">
+            <text x="90" y="322">1515</text>
+            <text x="202.5" y="322" font-weight="700" fill="#2e7d32">1530</text>
+            <text x="390" y="322" font-weight="700" fill="var(--primary)">1555</text>
+            <text x="615" y="322" font-weight="700" fill="#2e7d32">1585</text>
+            <text x="690" y="322">1595 ℃</text>
+          </g>
+          <g font-size="13" fill="var(--primary)" text-anchor="end">
+            <text x="82" y="55">460</text>
+            <text x="82" y="117.5">440</text>
+            <text x="82" y="180">420</text>
+            <text x="82" y="242.5">400</text>
+            <text x="82" y="304">380 MPa</text>
+          </g>
+          <g font-size="13" fill="#b57c00" text-anchor="start">
+            <text x="698" y="55">100.0%</text>
+            <text x="698" y="126.4">99.0%</text>
+            <text x="698" y="197.9">98.0%</text>
+            <text x="698" y="304">96.5%</text>
+          </g>
+          <line x1="80" y1="354" x2="110" y2="354" stroke="var(--primary)" stroke-width="3" />
+          <text x="116" y="358" font-size="13" fill="var(--foreground)">强度二次曲线 + 浅蓝 95% 预测带</text>
+          <line x1="395" y1="354" x2="425" y2="354" stroke="#b57c00" stroke-width="2.6" />
+          <text x="431" y="358" font-size="13" fill="var(--foreground)">密度二次曲线 + 浅橙 95% 预测带(±0.23%)</text>
+        </svg>
+      </div>
+
+      <div class="meta-box" style="margin: 8px 0 12px; background: var(--background); border-left-color: #2e7d32;">
+        <strong>【实用记名】这种图叫什么？以后直接这样让 AI 画</strong><br />
+        • <strong>看 1 个主控参数（如本图，固定保温扫温度）</strong>：叫<strong>双纵轴多指标叠加图（Overlay Plot）带 95% 预测区间阴影带</strong>。<br />
+        • <strong>同时看 2 个主控参数（如横轴温度 × 纵轴保温时间）</strong>：叫<strong>重叠等高线图（Overlaid Contour Plot / 响应面工艺窗口图）</strong>——把各指标不合格区域涂灰，留出来的白色空地就是多指标可行域。<br />
+        • <strong>为什么两条阴影带都要画？</strong> 密度炉间误差小（RMSE 仅 0.08%），浅橙带比强度浅蓝带窄得多；但不画浅橙带，就看不出「1525 ℃ 拟合线虽达标、但下沿破 98.0%」而错定左边界。
+      </div>
+
+      <div class="tbl-title">表 2　炉位（后排 − 前排）随温度反转：为什么 1555 ℃ 最稳健</div>
+      <div class="table-wrap" style="margin-bottom: 0;">
+        <table class="pure-table" style="background: var(--background);">
+          <colgroup>
+            <col style="width: 19%;" />
+            <col style="width: 16%;" />
+            <col style="width: 21%;" />
+            <col style="width: 16%;" />
+            <col style="width: 28%;" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th>设定温度</th>
+              <th>前排均值</th>
+              <th>后排均值 (排290低值)</th>
+              <th>后排 − 前排</th>
+              <th class="left-cell">工程判断</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="tint-blue"><td>1515 ℃（欠烧）</td><td>396.8</td><td>419.7</td><td><strong>+22.9 MPa</strong></td><td class="left-cell">后排热 10 ℃，欠烧减轻</td></tr>
+            <tr class="tint-green"><td><strong>1555 ℃（峰顶）</strong></td><td><strong>442.4</strong></td><td><strong>436.7</strong></td><td><strong>−5.7 MPa</strong></td><td class="left-cell"><strong>峰顶平缓，对炉温差最不敏感</strong></td></tr>
+            <tr class="tint-peach"><td>1595 ℃（过烧）</td><td>408.8</td><td>387.1</td><td><strong>−21.6 MPa</strong></td><td class="left-cell">后排热 10 ℃ 更过烧，跌破 400</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 倒推第 2 层 -->
+    <div class="supp-block">
+      <div class="supp-title"><span class="supp-badge">倒推第 2 层</span>二次曲线（响应面）方程与拟合优度检验</div>
+      <p><strong>二次响应面模型</strong>：在回归方程中同时包含一次项、平方项与交互项，用于描述先升后降的抛物线趋势。本例实测强度随温度先升后降（1515 ℃ 411 MPa → 1555 ℃ 441 MPa → 1595 ℃ 401 MPa），直线拟合 R² 仅为 0.051（图中灰色虚线）；引入负平方项后，强度、密度、收缩三个二次模型的 R² 均达到 0.976–0.996（调整 R² 扣除了增加项数引起的自由度损耗；新炉 95% 预测区间反映下一炉单次实测值的预期范围，宽于均值的置信区间）。保温 2 h 条件下的强度二次方程为：</p>
+      <div class="eq-row">
+        <div class="eq-main">
+          <math display="block">
+            <mrow>
+              <msub><mover><mi>y</mi><mo>^</mo></mover><mtext>强度</mtext></msub>
+              <mo>=</mo><mn>441.5</mn><mo>−</mo><mn>5.2</mn><mi>x</mi><mo>−</mo><mn>35.7</mn><msup><mi>x</mi><mn>2</mn></msup>
+              <mo>,</mo><mspace width="1.4em"/>
+              <mi>x</mi><mo>=</mo><mfrac><mrow><mi>T</mi><mo>−</mo><mn>1555</mn></mrow><mn>40</mn></mfrac>
+            </mrow>
+          </math>
+        </div>
+        <div class="eq-num">(4-1)</div>
+      </div>
+      <p class="eq-desc" style="margin-bottom: 0;">式中：ŷ_强度 为抗弯强度预测均值（MPa）；T 为烧结设定温度（℃）；x 为以 1555 ℃ 为中心、40 ℃ 为半跨度标准化后的无量纲温度编码（x = −1 对应 1515 ℃，x = 0 对应 1555 ℃，x = +1 对应 1595 ℃）。平方项系数为 −35.7 &lt; 0，表明曲线开口向下、在峰顶附近变化最平缓。</p>
+    </div>
+
+    <!-- 倒推第 3 层 -->
+    <div class="supp-block">
+      <div class="supp-title"><span class="supp-badge">倒推第 3 层</span>分离可控输入 X 与测试输出 Y，避免烧后密度中介混淆</div>
+      <p><strong>指令易被误解的原因</strong>：若指令写成「找出强度随温度、保温时间、摆放位置和密度的变化」，4 个变量并列于“随”字之后，分析程序会自动翻译为同一多元回归 <code>强度 ~ 温度 + 保温 + 位置 + 烧后密度</code>。<br />
+      <strong>中介混淆的定量后果</strong>：在 1515 → 1555 ℃ 升温段，单放可控温度时升温 40 ℃ 强度升高 <strong>+31.6 MPa</strong>；一旦将烧后密度纳入同一强度方程，温度系数立刻反转成 <strong>−14.9 MPa</strong>。</p>
+      <div class="meta-box" style="margin: 8px 0 0; background: var(--background); border-left-color: var(--primary);">
+        <strong>给 AI 防混淆的规范写法（将输入 X 与输出 Y 分两行明确列出）</strong>：<br />
+        • 易混淆写法：「找出强度随温度、保温时间、位置和密度的变化。」<br />
+        • 规范写法：「<strong>可控输入 X（仅限烧结前参数）</strong>：温度、保温时间、炉位。<strong>测试输出 Y（各自独立建立二次模型）</strong>：抗弯强度、烧后相对密度、线收缩率。严禁将烧后密度作为自变量 X 放入强度方程；输出双纵轴多指标叠加图（含两条 95% 预测带）或重叠等高线图界定三项同时达标的窗口。」
+      </div>
+    </div>
+
+    <!-- 倒推第 4 层 -->
+    <div class="supp-block">
+      <div class="supp-title"><span class="supp-badge">倒推第 4 层</span>异常低值与历史超温开裂件的入模前处理</div>
+      <p>• <strong>RD-F22（1635 ℃ 历史超温）</strong>：超过 1600 ℃ 上限，3 根开裂（读数留空不填 0）、2 根完好仅 253 MPa，成品合格 0/5，单列警示且不纳入 ≤ 1600 ℃ 响应面拟合。<br />
+      • <strong>RD-F15 的 290.0 MPa 低值（编号 SP-0180）</strong>：不得按 <code>&gt;350 MPa</code> 阈值过滤，必须同时汇报<strong>保留全 44 根</strong>和<strong>仅按编号排除 SP-0180</strong>两组结果（表 3）——该单根气孔缺陷直接决定了 1558 ℃ 预测下限是否高于 400 MPa。</p>
+
+      <div class="tbl-title">表 3　异常双口径对照（11 炉 CCF，Python 实跑）</div>
+      <div class="table-wrap" style="margin-bottom: 0;">
+        <table class="pure-table" style="background: var(--background);">
+          <colgroup>
+            <col style="width: 26%;" />
+            <col style="width: 14%;" />
+            <col style="width: 14%;" />
+            <col style="width: 15%;" />
+            <col style="width: 15%;" />
+            <col style="width: 16%;" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th>处理口径</th>
+              <th>中心 3 炉<br />强度 SD</th>
+              <th>中心 3 炉<br />密度 SD</th>
+              <th>强度直线<br />R² / 调 R²</th>
+              <th>强度二次<br />R² / 调 R²</th>
+              <th>1558 ℃ 新炉<br />95% 预测区间</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="tint-peach">
+              <td><strong>主分析（保留全 44 根）</strong><br />含 RD-F15 的 290 低值</td>
+              <td><strong>20.60 MPa</strong></td>
+              <td>0.044%</td>
+              <td>0.057 / −0.179</td>
+              <td>0.728 / 0.457</td>
+              <td><strong>[389.0, 472.8]</strong><br />(下限破 400)</td>
+            </tr>
+            <tr class="tint-green">
+              <td><strong>敏感性（仅排 290 低值）</strong><br />按编号排 SP-0180，剩 43 根</td>
+              <td><strong>1.87 MPa</strong></td>
+              <td>0.048%</td>
+              <td>0.051 / −0.186</td>
+              <td><strong>0.979 / 0.958</strong></td>
+              <td><strong>[428.6, 453.2]</strong><br />(全大于 400)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h2 id="s4-confirm" class="sub-heading">四、4 炉独立确认方案设计与实测验收（RD-F23 ~ RD-F26）</h2>
+
+    <div class="meta-box" style="border-left-color: var(--primary);">
+      <strong>4 炉独立确认方案的 4 项核心设计原则</strong>（检验表 4 排炉依据）：<br />
+      1. <strong>同炉配对且前后排对称</strong>：每炉并排放入粉商 A 与整改后粉商 B，前后排数量一致，消除炉间漂移与炉位温差偏倚。<br />
+      2. <strong>必须覆盖窗口真边界，不能只偏中心 ±4 ℃</strong>：中心点（1558 ℃）重复 2 炉验证重复性之外，其余 2 炉须分别推进至低温边界附近（<strong>1535 ℃</strong>，核验密度是否 ≥ 98.0%）与高温边界附近（<strong>1580 ℃</strong>，核验后排强度是否 ≥ 400 MPa）。<br />
+      3. <strong>中心重复炉引入新原料批（R04）</strong>：第 2 炉中心点切入新原料批次，检验换粉批后的跨批稳定性。<br />
+      4. <strong>保证单炉足够试条数</strong>：炉膛允许时每家粉前后各放 2 根（共 4 根），用于同时检查炉均值与单件四项规格合格率。
+    </div>
+
+    <div class="tbl-title">表 4　实际 4 炉独立确认实测结果（Python 实跑，每组 2 前 + 2 后共 4 根）</div>
+    <div class="legend-bar">
+      <span class="swatch swatch-green"></span>极浅绿：落在二次 95% 预测区间内且单件 4/4 全通过
+      <span class="swatch swatch-peach"></span>极浅橙：炉均达标但单件收缩超 18.0%
+    </div>
+    <div class="table-wrap">
+      <table class="pure-table">
+        <colgroup>
+          <col style="width: 11%;" />
+          <col style="width: 12%;" />
+          <col style="width: 14%;" />
+          <col style="width: 17%;" />
+          <col style="width: 17%;" />
+          <col style="width: 16%;" />
+          <col style="width: 13%;" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>炉号</th>
+            <th>温度/用途</th>
+            <th>粉商与批号</th>
+            <th>强度均值<br />(95%预测带)</th>
+            <th>密度均值<br />(95%预测带)</th>
+            <th>收缩均值<br />(最差单件)</th>
+            <th>单件四项<br />合格数</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="tint-green">
+            <td>RD-F23</td>
+            <td>1558 ℃<br />中心第 1 炉</td>
+            <td>粉商 A<br />(批 R03)</td>
+            <td><strong>438.4</strong><br />[428.6, 453.2] ✅</td>
+            <td><strong>99.29%</strong><br />[99.05, 99.52] ✅</td>
+            <td>17.03%<br />(最大 17.05%)</td>
+            <td><strong>4 / 4</strong></td>
+          </tr>
+          <tr class="tint-green">
+            <td>RD-F23</td>
+            <td>1558 ℃<br />同炉配对</td>
+            <td>粉商 B<br />(批 R03)</td>
+            <td>432.4</td>
+            <td>99.09%</td>
+            <td>17.54%<br />(最大 17.57%)</td>
+            <td><strong>4 / 4</strong></td>
+          </tr>
+          <tr class="tint-green group-sep">
+            <td>RD-F24</td>
+            <td>1558 ℃<br />中心第 2 炉</td>
+            <td>粉商 A<br />(<strong>新批 R04</strong>)</td>
+            <td><strong>440.0</strong><br />[428.6, 453.2] ✅</td>
+            <td><strong>99.36%</strong><br />[99.05, 99.52] ✅</td>
+            <td>16.97%<br />(最大 17.06%)</td>
+            <td><strong>4 / 4</strong></td>
+          </tr>
+          <tr class="tint-peach">
+            <td><strong>RD-F24</strong></td>
+            <td>1558 ℃<br />同炉配对</td>
+            <td><strong>粉商 B<br />(新批 R04)</strong></td>
+            <td>435.3 ✅</td>
+            <td>99.16% ✅</td>
+            <td><strong>炉均 17.89%</strong><br /><strong>后排 18.21/18.26% ❌</strong></td>
+            <td><strong>2 / 4 ❌</strong></td>
+          </tr>
+          <tr class="tint-green group-sep">
+            <td>RD-F25</td>
+            <td><strong>1535 ℃</strong><br />下边界确认</td>
+            <td>粉商 A<br />(新批 R04)</td>
+            <td><strong>439.0</strong><br />[422.9, 447.4] ✅</td>
+            <td><strong>98.74%</strong><br />[98.29, 98.75] ✅</td>
+            <td>16.82%<br />(最弱密度 98.42%)</td>
+            <td><strong>4 / 4</strong></td>
+          </tr>
+          <tr class="tint-green group-sep">
+            <td>RD-F26</td>
+            <td><strong>1580 ℃</strong><br />上边界确认</td>
+            <td>粉商 A<br />(新批 R04)</td>
+            <td><strong>417.3</strong><br />[412.1, 436.6] ✅</td>
+            <td><strong>99.50%</strong><br />[99.29, 99.75] ✅</td>
+            <td>17.03%<br />(最弱强度 410.5)</td>
+            <td><strong>4 / 4</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="supp-block">
+      <div class="supp-title"><span class="supp-badge">实战四总结</span>独立确认得出的 2 项核心结论</div>
+      <p style="margin-bottom: 0;"><strong>1. 粉商 A 工艺窗口验收通过</strong>：4 炉粉商 A（中心 2 炉 + 1535 ℃ 下界 + 1580 ℃ 上界）的强度与密度全部落在二次 95% 预测带内，16 根试条 <strong>16/16 全部满足四项规格</strong>。锁定工艺窗口 <strong>1530–1585 ℃</strong>（推荐中心 <strong>1558 ℃、保温 2 h</strong>）。<br />
+      <strong>2. 跨批复验识别出粉商 B 新批波动风险</strong>：第 1 炉 R03 4/4 达标；换用新批 R04（RD-F24）时，<strong>炉均收缩 17.89% 低于 18.0%</strong>，但拆查单件发现后排 2 根生坯密度降至 54.1–54.3%TD，烧后收缩升至 <strong>18.21% 和 18.26%</strong>，单件合格率降至 <strong>2/4</strong>。仅测旧批或仅核炉均值会掩盖单件超限风险。</p>
+    </div>
+    <div style="margin-top:28px; padding-top:14px; border-top:1px solid var(--border); display:flex; flex-wrap:wrap; gap:16px; font-size:14px;"><span><a href="../../index.html">← 返回课程首页</a></span><span><a href="../handbook.html">速查手册与 8 项自检</a></span><span><a href="case03b_splitplot_anova.html">上一实战：实战三（下）｜烧结裂区分析</a></span><span><a href="case05_trial_ml_audit.html">下一实战：实战五｜试产 120 炉模型验收</a></span></div>
+  </div>
+</body>
+</html>

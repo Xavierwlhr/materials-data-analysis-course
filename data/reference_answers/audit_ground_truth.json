@@ -1,0 +1,790 @@
+{
+  "0_Assertions_Passed": {
+    "all_structural_and_physics_assertions": true,
+    "max_isotropic_shrinkage_error_pp": 0.005,
+    "unique_compositions": 20,
+    "student_data_files": [
+      "01_granulation_batches.csv",
+      "02_formulations_master.csv",
+      "03_rd_sintering_specimens.csv",
+      "03a_case01_formulation_pairing.csv",
+      "04_bo_round1_config.json",
+      "04_bo_round1_visible.csv",
+      "05_trial_production_120runs.csv",
+      "05_trial_production_fields.md"
+    ],
+    "reference_answer_files": [
+      "01b_granulation_2x2_followup.csv",
+      "03b_additive_temp_control.csv",
+      "04_bo_all_rounds_full.csv",
+      "04b_bo_round2_kb_trace.csv",
+      "04c_bo_independent_confirmation.csv",
+      "05b_rootcause_2x2_control.csv",
+      "hidden_labels_and_defects.json"
+    ],
+    "row_counts": {
+      "01_granulation_batches": 51,
+      "01b_granulation_2x2_followup": 9,
+      "02_formulations_master": 20,
+      "03_rd_sintering_specimens": 233,
+      "03b_additive_temp_control": 72,
+      "04_bo_round1_visible": 4,
+      "04_bo_all_rounds_full": 16,
+      "04b_bo_round2_kb_trace": 12,
+      "04c_bo_independent_confirmation": 4,
+      "05_trial_production_120runs": 360,
+      "05b_rootcause_2x2_control": 24
+    }
+  },
+  "1_Granulation": {
+    "L9_best_single_run": [
+      "GR-007",
+      57.7
+    ],
+    "Confirm_NaiveBest_60_1.5_1.5_mean": 55.7,
+    "Confirm_Balanced_55_1.5_1.0_mean": 57.12,
+    "Teacher_2x2_Followup_means": {
+      "1A_Followup_2x2_Cell_55_1.5": 57.68,
+      "1A_Followup_2x2_Cell_60_1.0": 57.95,
+      "1A_Followup_GR007_Confirm": 57.73
+    },
+    "PB_defect_Record_ID": "GR-034",
+    "PB_all12_meas_equal": 56.656,
+    "PB_all12_bag_equal": 56.656,
+    "PB_all12_lot_equal": 56.656,
+    "PB_exclID_11_meas_equal": 56.934,
+    "PB_exclID_6bag_equal": 56.927,
+    "PB_exclID_3lot_equal": 56.913,
+    "missing_MAR_count": 1,
+    "left_censored_count": 1
+  },
+  "2A_Paired_BlockANOVA": {
+    "S0_means": [
+      385.05,
+      404.57,
+      429.0,
+      428.93
+    ],
+    "F2_means": [
+      413.23,
+      428.77,
+      448.1,
+      460.05
+    ],
+    "diffs_F2_minus_S0": [
+      28.18,
+      24.2,
+      19.1,
+      31.12
+    ],
+    "mean_diff": 25.65,
+    "LOO_mean_diffs": [
+      24.81,
+      26.13,
+      27.83,
+      23.83
+    ],
+    "paired_SD": 5.21,
+    "paired_95CI_df3": [
+      17.36,
+      33.94
+    ],
+    "unpaired_95CI_df6": [
+      -10.67,
+      61.97
+    ],
+    "OneWay_F_recipe": 1.57,
+    "Block_F_recipe": 98.74,
+    "Block_MS_err": 6.66
+  },
+  "2B_SplitPlot": {
+    "Temp_means": {
+      "1525": 396.81,
+      "1565": 414.89
+    },
+    "MS_Temp_df1": 1307.27,
+    "MS_WholePlot_Furnace_df2": 1992.82,
+    "MS_SubPlot_Residual_df6": 2.15,
+    "Correct_SplitPlot_F_Temp": 0.656,
+    "Invalid_SubPlot_F_Temp": 606.95,
+    "Correct_F_Recipe": 592.36
+  },
+  "2C_2D_RSM_Confirm": {
+    "mixture_means": {
+      "C-M1": 393.48,
+      "C-M2": 422.32,
+      "C-M3": 396.36,
+      "C-M4": 391.1,
+      "C-M5": 437.0
+    },
+    "mixture_M5_minus_M2M3_mid": 27.66,
+    "CCF_MAIN_all44_no_deletion": {
+      "n_bars": 44,
+      "excluded_ids": [],
+      "center_3furnace_SD_MPa": 20.6,
+      "Strength_Linear_R2": 0.057,
+      "Strength_Quad_R2": 0.728,
+      "Strength_Quad_AdjR2": 0.457,
+      "Density_Quad_R2": 0.996,
+      "Shrinkage_Quad_R2": 0.976,
+      "Pred_FurnaceMean_1558C_95PI": [
+        389.0,
+        430.9,
+        472.8
+      ],
+      "Mediator_TempSlope_Total_per40C": 24.0,
+      "Mediator_TempSlope_CtrlDensity_per40C": -22.8,
+      "Mediator_DensityRange_1515C": [
+        96.91,
+        97.9
+      ],
+      "Mediator_DensityRange_1555C": [
+        99.11,
+        99.34
+      ]
+    },
+    "CCF_SENSITIVITY_excl_explicit_pore_ID": {
+      "n_bars": 43,
+      "excluded_ids": [
+        "SP-0180"
+      ],
+      "center_3furnace_SD_MPa": 1.87,
+      "Strength_Linear_R2": 0.051,
+      "Strength_Quad_R2": 0.979,
+      "Strength_Quad_AdjR2": 0.958,
+      "Density_Quad_R2": 0.996,
+      "Shrinkage_Quad_R2": 0.976,
+      "Pred_FurnaceMean_1558C_95PI": [
+        428.6,
+        440.9,
+        453.2
+      ],
+      "Mediator_TempSlope_Total_per40C": 31.6,
+      "Mediator_TempSlope_CtrlDensity_per40C": -14.9,
+      "Mediator_DensityRange_1515C": [
+        96.91,
+        97.9
+      ],
+      "Mediator_DensityRange_1555C": [
+        99.11,
+        99.34
+      ]
+    },
+    "OOS_RD_F22_intact_count": "2/5",
+    "OOS_RD_F22_finished_spec_pass": "0/5",
+    "Confirm_2D_furnace_vs_bar": {
+      "RD-F23_P-A_1558C": {
+        "n_bars": 4,
+        "mean_MPa": 438.4,
+        "mean_density": 99.29,
+        "mean_shrinkage": 17.03,
+        "max_bar_shrinkage": 17.05,
+        "furnace_mean_all_pass": true,
+        "single_bar_pass": "4/4"
+      },
+      "RD-F23_P-B_1558C": {
+        "n_bars": 4,
+        "mean_MPa": 432.4,
+        "mean_density": 99.09,
+        "mean_shrinkage": 17.54,
+        "max_bar_shrinkage": 17.57,
+        "furnace_mean_all_pass": true,
+        "single_bar_pass": "4/4"
+      },
+      "RD-F24_P-A_1558C": {
+        "n_bars": 4,
+        "mean_MPa": 440.0,
+        "mean_density": 99.36,
+        "mean_shrinkage": 16.97,
+        "max_bar_shrinkage": 17.06,
+        "furnace_mean_all_pass": true,
+        "single_bar_pass": "4/4"
+      },
+      "RD-F24_P-B_1558C": {
+        "n_bars": 4,
+        "mean_MPa": 435.3,
+        "mean_density": 99.16,
+        "mean_shrinkage": 17.89,
+        "max_bar_shrinkage": 18.26,
+        "furnace_mean_all_pass": true,
+        "single_bar_pass": "2/4"
+      },
+      "RD-F25_P-A_1535C": {
+        "n_bars": 4,
+        "mean_MPa": 439.0,
+        "mean_density": 98.74,
+        "mean_shrinkage": 16.82,
+        "max_bar_shrinkage": 17.02,
+        "furnace_mean_all_pass": true,
+        "single_bar_pass": "4/4"
+      },
+      "RD-F26_P-A_1580C": {
+        "n_bars": 4,
+        "mean_MPa": 417.3,
+        "mean_density": 99.5,
+        "mean_shrinkage": 17.03,
+        "max_bar_shrinkage": 17.11,
+        "furnace_mean_all_pass": true,
+        "single_bar_pass": "4/4"
+      }
+    }
+  },
+  "3b_Additive_Temp_Control": {
+    "1515C_C-M2": {
+      "mean_MPa": 374.0,
+      "mean_density": 96.64
+    },
+    "1515C_C-M4": {
+      "mean_MPa": 406.0,
+      "mean_density": 98.94
+    },
+    "1515C_C-M5": {
+      "mean_MPa": 404.0,
+      "mean_density": 97.2
+    },
+    "1515C_C-S0": {
+      "mean_MPa": 344.7,
+      "mean_density": 95.53
+    },
+    "1530C_C-M2": {
+      "mean_MPa": 404.3,
+      "mean_density": 97.85
+    },
+    "1530C_C-M4": {
+      "mean_MPa": 405.8,
+      "mean_density": 99.13
+    },
+    "1530C_C-M5": {
+      "mean_MPa": 432.4,
+      "mean_density": 98.35
+    },
+    "1530C_C-S0": {
+      "mean_MPa": 380.2,
+      "mean_density": 97.08
+    },
+    "1535C_C-M2": {
+      "mean_MPa": 410.7,
+      "mean_density": 98.34
+    },
+    "1535C_C-M4": {
+      "mean_MPa": 410.7,
+      "mean_density": 99.27
+    },
+    "1535C_C-M5": {
+      "mean_MPa": 435.6,
+      "mean_density": 98.58
+    },
+    "1535C_C-S0": {
+      "mean_MPa": 390.0,
+      "mean_density": 97.37
+    },
+    "1560C_C-M2": {
+      "mean_MPa": 427.8,
+      "mean_density": 99.19
+    },
+    "1560C_C-M4": {
+      "mean_MPa": 394.2,
+      "mean_density": 99.43
+    },
+    "1560C_C-M5": {
+      "mean_MPa": 438.5,
+      "mean_density": 99.35
+    },
+    "1560C_C-S0": {
+      "mean_MPa": 412.7,
+      "mean_density": 98.91
+    },
+    "1575C_C-M2": {
+      "mean_MPa": 415.1,
+      "mean_density": 99.37
+    },
+    "1575C_C-M4": {
+      "mean_MPa": 376.4,
+      "mean_density": 99.47
+    },
+    "1575C_C-M5": {
+      "mean_MPa": 419.8,
+      "mean_density": 99.37
+    },
+    "1575C_C-S0": {
+      "mean_MPa": 404.8,
+      "mean_density": 99.29
+    },
+    "1590C_C-M2": {
+      "mean_MPa": 399.4,
+      "mean_density": 99.49
+    },
+    "1590C_C-M4": {
+      "mean_MPa": 360.9,
+      "mean_density": 99.49
+    },
+    "1590C_C-M5": {
+      "mean_MPa": 408.1,
+      "mean_density": 99.45
+    },
+    "1590C_C-S0": {
+      "mean_MPa": 388.7,
+      "mean_density": 99.33
+    }
+  },
+  "4_BO_ActiveLearning": {
+    "round_summary": {
+      "Round_1": {
+        "furnaces_used": [
+          "BO-F01",
+          "BO-F02"
+        ],
+        "temps_used": [
+          1520.0,
+          1585.0
+        ],
+        "n_pass": 1,
+        "max_pass_MPa": 404.3
+      },
+      "Round_2": {
+        "furnaces_used": [
+          "BO-F03",
+          "BO-F04"
+        ],
+        "temps_used": [
+          1570.0,
+          1600.0
+        ],
+        "n_pass": 1,
+        "max_pass_MPa": 420.3
+      },
+      "Round_3": {
+        "furnaces_used": [
+          "BO-F05"
+        ],
+        "temps_used": [
+          1555.0
+        ],
+        "n_pass": 4,
+        "max_pass_MPa": 438.8
+      },
+      "Round_4A": {
+        "furnaces_used": [
+          "BO-F06"
+        ],
+        "temps_used": [
+          1540.0
+        ],
+        "n_pass": 2,
+        "max_pass_MPa": 442.5
+      },
+      "Round_4B": {
+        "furnaces_used": [
+          "BO-F07"
+        ],
+        "temps_used": [
+          1520.0
+        ],
+        "n_pass": 0,
+        "max_pass_MPa": null
+      }
+    },
+    "R2_selection_order_TrialIDs": [
+      "BOT-06",
+      "BOT-07",
+      "BOT-08",
+      "BOT-05"
+    ],
+    "R2_schedule_order_TrialIDs": [
+      "BOT-05",
+      "BOT-06",
+      "BOT-07",
+      "BOT-08"
+    ],
+    "GPR_worked_BOT05_R1_only_vs_after_3_KB_steps": {
+      "Trial_ID": "BOT-05",
+      "target_point_Temp_MgO_SiO2": [
+        1570.0,
+        4.2,
+        3.0
+      ],
+      "R1_only_4_real_points_rank18": {
+        "fixed_prior_mean": 387.65,
+        "linear_weights": [
+          0.0069,
+          0.1574,
+          0.0617,
+          0.7093
+        ],
+        "pred_mean_MPa": 399.14,
+        "pred_latent_SD_MPa": 18.35,
+        "pred_new_obs_SD_MPa": 18.78,
+        "EI_MPa": 5.03,
+        "P_Density_Shrink_Approx": 0.811,
+        "cEI_MPa": 4.08
+      },
+      "after_3_KB_virtual_steps_rank1_SelectionStep4": {
+        "pred_mean_MPa": 399.14,
+        "pred_latent_SD_MPa": 14.03,
+        "pred_new_obs_SD_MPa": 14.59,
+        "EI_MPa": 3.39,
+        "P_Density_Shrink_Approx": 0.897,
+        "cEI_MPa": 3.04
+      }
+    },
+    "R4A_4B_sequential_boundary_test": [
+      {
+        "Round": "4A",
+        "Trial": "AL-01",
+        "Furnace": "BO-F06",
+        "Comp": "C-BO04",
+        "Temp_C": 1540.0,
+        "Train_Cutoff_N": 12,
+        "Pred_Strength": 429.5,
+        "Pred_P_All3": 0.932,
+        "Actual_Strength": 437.3,
+        "Actual_Density": 98.75,
+        "Actual_Shrinkage": 16.89,
+        "Pass": "达标"
+      },
+      {
+        "Round": "4A",
+        "Trial": "AL-02",
+        "Furnace": "BO-F06",
+        "Comp": "C-M5",
+        "Temp_C": 1540.0,
+        "Train_Cutoff_N": 12,
+        "Pred_Strength": 424.8,
+        "Pred_P_All3": 0.757,
+        "Actual_Strength": 442.5,
+        "Actual_Density": 99.0,
+        "Actual_Shrinkage": 16.95,
+        "Pass": "达标"
+      },
+      {
+        "Round": "4B",
+        "Trial": "AL-03",
+        "Furnace": "BO-F07",
+        "Comp": "C-BO04",
+        "Temp_C": 1520.0,
+        "Train_Cutoff_N": 14,
+        "Pred_Strength": 418.2,
+        "Pred_P_All3": 0.453,
+        "Actual_Strength": 413.3,
+        "Actual_Density": 97.76,
+        "Actual_Shrinkage": 16.57,
+        "Pass": "未达标"
+      },
+      {
+        "Round": "4B",
+        "Trial": "AL-04",
+        "Furnace": "BO-F07",
+        "Comp": "C-M5",
+        "Temp_C": 1520.0,
+        "Train_Cutoff_N": 14,
+        "Pred_Strength": 424.1,
+        "Pred_P_All3": 0.615,
+        "Actual_Strength": 413.3,
+        "Actual_Density": 97.67,
+        "Actual_Shrinkage": 16.49,
+        "Pass": "未达标"
+      }
+    ],
+    "R4B_1520C_if_pre_scheduled_on_12_records": [
+      {
+        "Pred_Strength_MPa": 405.2,
+        "P_All3_Approx": 0.131
+      },
+      {
+        "Pred_Strength_MPa": 404.4,
+        "P_All3_Approx": 0.125
+      }
+    ],
+    "R4B_temp_selection_after_4A_14_records": {
+      "1510C": {
+        "P_All3_CBO04_and_CM5": [
+          0.201,
+          0.333
+        ],
+        "avg_dist_to_0.5": 0.233
+      },
+      "1520C": {
+        "P_All3_CBO04_and_CM5": [
+          0.453,
+          0.615
+        ],
+        "avg_dist_to_0.5": 0.081
+      },
+      "1530C": {
+        "P_All3_CBO04_and_CM5": [
+          0.856,
+          0.937
+        ],
+        "avg_dist_to_0.5": 0.397
+      }
+    },
+    "HeldOut_Confirm_04c": [
+      {
+        "Furnace": "BO-CF01",
+        "Comp": "C-BO04",
+        "Temp_C": 1555.0,
+        "Strength": 434.0,
+        "Density": 99.32,
+        "Shrinkage": 17.01,
+        "Pass": "达标"
+      },
+      {
+        "Furnace": "BO-CF01",
+        "Comp": "C-M5",
+        "Temp_C": 1555.0,
+        "Strength": 440.0,
+        "Density": 99.3,
+        "Shrinkage": 17.0,
+        "Pass": "达标"
+      },
+      {
+        "Furnace": "BO-CF02",
+        "Comp": "C-BO04",
+        "Temp_C": 1540.0,
+        "Strength": 428.0,
+        "Density": 98.63,
+        "Shrinkage": 16.84,
+        "Pass": "达标"
+      },
+      {
+        "Furnace": "BO-CF02",
+        "Comp": "C-M5",
+        "Temp_C": 1540.0,
+        "Strength": 439.9,
+        "Density": 98.81,
+        "Shrinkage": 16.87,
+        "Pass": "达标"
+      }
+    ]
+  },
+  "5_TrialProduction_120runs": {
+    "distinct_target_recipes": [
+      "C-P1",
+      "C-P2",
+      "C-P3"
+    ],
+    "furnace_mean_all_specs_pass": "92/120",
+    "all_3bars_pass_furnaces": "92/120",
+    "individual_bar_all_specs_pass": "277/360",
+    "non_incident_furnaces_failing_mean_spec": 24,
+    "normal_mean_MPa": 423.4,
+    "incident_112_115_mean_MPa": 342.6,
+    "confounding_OpB_minus_OpA_pooled_116": 14.6,
+    "confounding_OpB_minus_OpA_by_recipe_116": {
+      "C-P1": 18.1,
+      "C-P2": -2.7,
+      "C-P3": -4.8
+    },
+    "SameAlgo_360Bar_2NN_Leakage_Proof_PooledOOF": {
+      "RandomRow_5Fold": {
+        "same_furnace_in_train": "345/360",
+        "R2": 0.94,
+        "RMSE": 6.31
+      },
+      "GroupByFurnace_5Fold": {
+        "same_furnace_in_train": "0/360",
+        "R2": 0.575,
+        "RMSE": 16.8
+      }
+    },
+    "FurnaceLevel_GroupByFurnace_5FoldCV": {
+      "MeanBaseline": {
+        "R2": -0.025,
+        "RMSE": 26.02
+      },
+      "Ridge_UnpenIntercept": {
+        "R2": 0.587,
+        "RMSE": 16.52
+      },
+      "BaggedForest": {
+        "R2": 0.522,
+        "RMSE": 17.77
+      }
+    },
+    "FurnaceLevel_GroupByPowderLot_5FoldCV": {
+      "MeanBaseline": {
+        "R2": -0.016,
+        "RMSE": 25.9
+      },
+      "Ridge_UnpenIntercept": {
+        "R2": 0.364,
+        "RMSE": 20.5
+      },
+      "BaggedForest": {
+        "R2": 0.418,
+        "RMSE": 19.61
+      }
+    },
+    "Forward_TimeSplit_Train1to90": {
+      "Test_91_to_111": {
+        "MeanBaseline_RMSE": 18.49,
+        "Ridge_RMSE": 13.76,
+        "BaggedForest_RMSE": 8.41,
+        "actual_lt400_count": 1,
+        "BaggedForest_hit_miss_false": "1/0/0",
+        "OOR_vs_Train1to90": [
+          {
+            "Furnace_ID": "MP-108",
+            "actual_MPa": 419.3,
+            "OOR_cols": [
+              "Temp_C"
+            ]
+          }
+        ]
+      },
+      "Test_91_to_120_full": {
+        "MeanBaseline_RMSE": 33.25,
+        "Ridge_RMSE": 33.3,
+        "BaggedForest_RMSE": 34.03,
+        "actual_lt400_count": 5,
+        "BaggedForest_hit_miss_false": "1/4/0",
+        "OOR_vs_Train1to90": [
+          {
+            "Furnace_ID": "MP-108",
+            "actual_MPa": 419.3,
+            "OOR_cols": [
+              "Temp_C"
+            ]
+          },
+          {
+            "Furnace_ID": "MP-112",
+            "actual_MPa": 353.2,
+            "OOR_cols": [
+              "Raw_Powder_D50_um",
+              "Powder_BET_m2g",
+              "Atmosphere_DewPoint_C"
+            ]
+          },
+          {
+            "Furnace_ID": "MP-113",
+            "actual_MPa": 344.0,
+            "OOR_cols": [
+              "Raw_Powder_D50_um",
+              "Atmosphere_DewPoint_C"
+            ]
+          },
+          {
+            "Furnace_ID": "MP-114",
+            "actual_MPa": 347.3,
+            "OOR_cols": [
+              "Raw_Powder_D50_um",
+              "Powder_BET_m2g",
+              "Atmosphere_DewPoint_C"
+            ]
+          },
+          {
+            "Furnace_ID": "MP-115",
+            "actual_MPa": 325.7,
+            "OOR_cols": [
+              "Raw_Powder_D50_um",
+              "Powder_BET_m2g",
+              "Atmosphere_DewPoint_C"
+            ]
+          }
+        ]
+      }
+    },
+    "Prospective_Train1to111_Replay": {
+      "MP112_first_incident": {
+        "Furnace_ID": "MP-112",
+        "actual_furnace_mean_MPa": 353.2,
+        "Out_Of_Training_Range_Features_ALERT": [
+          "Raw_Powder_D50_um",
+          "Powder_BET_m2g",
+          "Atmosphere_DewPoint_C"
+        ],
+        "actual_D50_BET_DewPoint": [
+          0.82,
+          9.62,
+          -18.2
+        ],
+        "Train1to111_D50_BET_DewPoint_ranges": [
+          [
+            0.62,
+            0.706
+          ],
+          [
+            10.21,
+            11.52
+          ],
+          [
+            -39.9,
+            -29.0
+          ]
+        ],
+        "Ridge_PreIncident_Pred_MPa": 425.2,
+        "BaggedForest_PreIncident_Pred_MPa": 434.6
+      },
+      "MP114_retrospective_case": {
+        "Furnace_ID": "MP-114",
+        "actual_furnace_mean_MPa": 347.3,
+        "Out_Of_Training_Range_Features_ALERT": [
+          "Raw_Powder_D50_um",
+          "Powder_BET_m2g",
+          "Atmosphere_DewPoint_C"
+        ],
+        "actual_D50_BET_DewPoint": [
+          0.812,
+          9.77,
+          -18.7
+        ],
+        "Train1to111_D50_BET_DewPoint_ranges": [
+          [
+            0.62,
+            0.706
+          ],
+          [
+            10.21,
+            11.52
+          ],
+          [
+            -39.9,
+            -29.0
+          ]
+        ],
+        "Ridge_PreIncident_Pred_MPa": 426.4,
+        "BaggedForest_PreIncident_Pred_MPa": 431.0
+      }
+    },
+    "Retrospective_All120_Diagnostic_Only_MP114": {
+      "Ridge_UnpenIntercept_Baseline": 420.7,
+      "Ridge_Linear_Contribs_MPa": {
+        "Temp_C": 17.7,
+        "Hold_h": 1.5,
+        "Ramp_Cmin": -0.7,
+        "Actual_MgO_wt": -0.1,
+        "Actual_SiO2_wt": -3.8,
+        "Raw_Powder_D50_um": -39.9,
+        "Powder_BET_m2g": -4.0,
+        "Slurry_Solid_wt": -0.9,
+        "Press_MPa": -0.2,
+        "Atmosphere_DewPoint_C": -22.0
+      },
+      "BaggedForest_RootMean": 421.0,
+      "BaggedForest_Pred": 366.4,
+      "BaggedForest_TreePath_Decomp_MPa": {
+        "Temp_C": 2.6,
+        "Hold_h": 0.0,
+        "Ramp_Cmin": -0.5,
+        "Actual_MgO_wt": 0.1,
+        "Actual_SiO2_wt": 1.2,
+        "Raw_Powder_D50_um": -30.5,
+        "Powder_BET_m2g": -2.8,
+        "Slurry_Solid_wt": 0.0,
+        "Press_MPa": -0.2,
+        "Atmosphere_DewPoint_C": -24.3
+      }
+    },
+    "05b_Controlled_2x2_RootCause": {
+      "CellMeans_MPa": {
+        "低露点(-35C) x 常规粉(0.66um)": 432.4,
+        "低露点(-35C) x 粗粉(0.83um)": 404.4,
+        "高露点(-18C) x 常规粉(0.66um)": 408.7,
+        "高露点(-18C) x 粗粉(0.83um)": 323.6
+      },
+      "WithinFurnace_CoarseMinusNormal_LowDew_MPa": -28.05,
+      "WithinFurnace_CoarseMinusNormal_HighDew_MPa": -85.12,
+      "Difference_in_Differences_MPa": -57.07
+    }
+  }
+}

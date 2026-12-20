@@ -1,0 +1,5 @@
+﻿BO_Round,Furnace_ID,Schedule_Slot,Selection_Step,Trial_ID,Composition_ID,Temp_C,Al2O3_wt,MgO_wt,SiO2_wt,OrganicFree_Green_Density_pctTD,Pred_Train_Cutoff_N,Pred_Strength_Mean,Pred_Latent_SD,Pred_NewFurnace_SD,Pred_P_Density_Shrink_Approx,Pred_P_All3_Approx,Acq_cEI,Actual_Strength_MPa,Actual_Density_pct,Actual_Shrinkage_pct,All_Specs_Pass,Strategy_Tag
+1,BO-F01,1,1,BOT-01,C-BO01,1520.0,94.6,1.8,3.6,56.73,,,,,,,,374.2,96.55,16.24,未达标,R1_2Furnace_SpaceFill
+1,BO-F01,2,2,BOT-02,C-BO02,1520.0,94.0,4.2,1.8,56.91,,,,,,,,387.3,97.0,16.28,未达标,R1_2Furnace_SpaceFill
+1,BO-F02,3,3,BOT-03,C-BO03,1585.0,93.4,2.4,4.2,56.78,,,,,,,,384.8,99.46,17.04,未达标,R1_2Furnace_SpaceFill
+1,BO-F02,4,4,BOT-04,C-BO04,1585.0,94.0,3.6,2.4,56.74,,,,,,,,404.3,99.47,17.07,达标,R1_2Furnace_SpaceFill

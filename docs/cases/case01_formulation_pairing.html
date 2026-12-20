@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>实战一｜研发配方配对比较与单件规格核查</title>
+  <style>
+    :root {
+      --background: #ffffff;
+      --foreground: #1f2328;
+      --muted-foreground: #59636e;
+      --primary: #1d5b96;
+      --border: #d0d7de;
+      --tint-peach: #FDF3EC;
+      --tint-blue: #EFF6FC;
+      --tint-green: #F1F8EC;
+      --tint-yellow: #FFFAEB;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0d1117;
+        --foreground: #e6edf3;
+        --muted-foreground: #8b949e;
+        --primary: #58a6ff;
+        --border: #30363d;
+        --tint-peach: rgba(251, 229, 214, 0.08);
+        --tint-blue: rgba(222, 235, 247, 0.08);
+        --tint-green: rgba(226, 240, 217, 0.08);
+        --tint-yellow: rgba(255, 242, 204, 0.08);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0 0 56px;
+      background: var(--background);
+      color: color-mix(in srgb, var(--foreground) 90%, transparent);
+      font-family: "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16.5px;
+      line-height: 1.8;
+      letter-spacing: 0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--background);
+      border-bottom: 1px solid var(--border);
+      padding: 9px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .nav-title { font-weight: 700; color: var(--foreground); font-size: 15.5px; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 14.5px; }
+    .nav-links a { color: var(--primary); text-decoration: none; }
+    .nav-links a:hover { text-decoration: underline; }
+    .container { max-width: 920px; margin: 0 auto; padding: 20px 20px 0; }
+    h1 { margin: 0 0 6px; font-size: 23px; color: var(--foreground); }
+    .kw-subtitle {
+      margin: 4px 0 8px;
+      padding: 6px 12px;
+      border-left: 3px solid var(--primary);
+      background: color-mix(in srgb, var(--primary) 7%, transparent);
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--foreground);
+    }
+    .subtitle { margin: 0 0 14px; font-size: 14.8px; color: var(--muted-foreground); }
+    h2.sub-heading {
+      margin: 22px 0 8px;
+      padding-left: 10px;
+      border-left: 3px solid var(--primary);
+      font-size: 18px;
+      color: var(--foreground);
+    }
+    p { margin: 0 0 8px; }
+    .meta-box {
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--primary);
+      padding: 11px 15px;
+      margin: 10px 0 12px;
+      font-size: 15.5px;
+    }
+    .supp-block {
+      margin: 14px 0;
+      padding: 13px 16px;
+      border: 1px dashed var(--border);
+      border-left: 4px solid #b57c00;
+      background: var(--tint-yellow);
+      font-size: 15.5px;
+    }
+    .supp-title {
+      margin: 0 0 8px;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--foreground);
+    }
+    .tbl-title {
+      text-align: center;
+      font-weight: 700;
+      color: var(--foreground);
+      font-size: 15px;
+      margin: 12px 0 6px;
+    }
+    .legend-bar {
+      font-size: 14px;
+      color: var(--muted-foreground);
+      text-align: center;
+      margin: -2px 0 8px;
+    }
+    .swatch {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border: 1px solid var(--border);
+      vertical-align: -2px;
+      margin: 0 4px 0 10px;
+    }
+    .swatch-peach { background: var(--tint-peach); }
+    .swatch-blue  { background: var(--tint-blue); }
+    .table-wrap { margin-bottom: 12px; }
+    table.pure-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 14.2px;
+      line-height: 1.5;
+      background: var(--background);
+    }
+    table.pure-table th,
+    table.pure-table td {
+      border: 1px solid var(--border);
+      padding: 6px 5px;
+      text-align: center;
+      vertical-align: middle;
+      background: transparent;
+      font-weight: 400;
+      word-break: break-word;
+    }
+    table.pure-table td.left-cell,
+    table.pure-table th.left-cell { text-align: left; }
+    table.pure-table thead th {
+      font-weight: 700;
+      color: var(--foreground);
+      border-bottom: 1.5px solid var(--foreground);
+    }
+    table.pure-table tr.tint-peach td { background: var(--tint-peach); }
+    table.pure-table tr.tint-blue td  { background: var(--tint-blue); }
+    table.pure-table tr.furnace-sep td { border-top: 2px solid var(--foreground); }
+    .note-foot {
+      font-size: 14px;
+      color: var(--muted-foreground);
+      margin-top: -4px;
+      margin-bottom: 12px;
+    }
+    math {
+      font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif;
+      font-size: 1.02em;
+      line-height: 1.65;
+      color: var(--foreground);
+    }
+    .eq-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 8px 0 5px;
+      padding: 10px 14px;
+      background: var(--background);
+      border: 1px solid var(--border);
+    }
+    .eq-main {
+      flex: 1;
+      min-width: 0;
+      text-align: center;
+      overflow: visible;
+      padding: 2px 0;
+    }
+    .eq-num {
+      flex: 0 0 auto;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--muted-foreground);
+      padding-left: 6px;
+    }
+    .eq-desc {
+      margin: 0 0 11px;
+      font-size: 14.5px;
+      line-height: 1.72;
+      color: var(--muted-foreground);
+    }
+
+    .course-bar {
+      background: color-mix(in srgb, var(--primary) 6%, var(--background));
+      border-bottom: 1px solid var(--border);
+      padding: 6px 16px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .course-bar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 12px;
+    }
+    .course-bar a {
+      color: var(--primary);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .course-bar a:hover {
+      text-decoration: underline;
+    }
+    .course-bar a.active-doc {
+      color: var(--foreground);
+      font-weight: 700;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 1px;
+    }
+    .course-bar .bar-sep {
+      color: var(--border);
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="course-bar" aria-label="课程文件快速切换">
+    <div class="course-bar-inner">
+      <a href="../../index.html" data-doc-key="home">首页</a> <span class="bar-sep">|</span> <a href="../../all_in_one_reader.html" data-doc-key="aio">合集单页版</a> <span class="bar-sep">|</span> <a href="../../docs/handbook.html" data-doc-key="hb">速查手册</a> <span class="bar-sep">|</span> <a href="../../docs/textbook.html" data-doc-key="tb">全书 9 章精讲</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case01_formulation_pairing.html" data-doc-key="s1" class="active-doc">实战一·配方</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case02_supplier_qc.html" data-doc-key="s2">实战二·造粒</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case03a_orthogonal_doe.html" data-doc-key="s3a">实战三上·正交</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case03b_splitplot_anova.html" data-doc-key="s3b">实战三下·裂区</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case04_process_window.html" data-doc-key="s4">实战四·窗口</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case05_trial_ml_audit.html" data-doc-key="s5">实战五·试产</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case06_bayesian_opt.html" data-doc-key="s6">实战六·优化</a>
+    </div>
+  </div>
+  <nav class="sticky-nav">
+    <div class="nav-title">实战一｜配方配对比较与单件规格核查</div>
+    <div class="nav-links">
+      <a href="../../index.html">← 首页</a>
+      <a href="../handbook.html">速查手册</a>
+      <a href="../textbook.html">知识精讲</a>
+      <a href="#scenario">试验背景</a>
+      <a href="#raw-data">原始数据</a>
+      <a href="#fluct-guide">波动指标</a>
+      <a href="#pair-unpack">配对推断</a>
+      <a href="#step3-result">稳定性与决策</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1>实战一｜研发配方初筛对比（新配方 vs 旧配方）</h1>
+    <p class="kw-subtitle"><strong>核心知识点：</strong>炉内与炉间两级波动 ｜ 5 项波动指标（极差/SD/CV/IQR/SE） ｜ 同炉配对比较与 95% 置信区间 ｜ 自由度 df ｜ 炉位剥离 ｜ 逐炉剔除稳健性 ｜ 单件四项规格核查</p>
+    <p class="subtitle">实战精解：配套原始数据为 <code>data/student_data/03a_case01_formulation_pairing.csv</code>（4 炉 24 根试条，1568 ℃）；建议先尝试向 AI 提出分析思路，再对照下方分步推导与核验结果。</p>
+
+    <h2 id="scenario" class="sub-heading">一、试验背景与待解决的问题</h2>
+    <div class="meta-box">
+      <strong>试验条件</strong>：氧化铝陶瓷配方初筛阶段，将<strong>旧配方</strong>（原表编码 S0）与<strong>新配方</strong>（原表编码 F3）同炉烧结 4 炉（设定 1568 ℃、保温 2 h、升温 5 ℃/min，使用粉商 A 原料）。下一轮试验仅有 1 炉、4 个配方位。<br />
+      <strong>四项规格要求</strong>：抗弯强度 ≥ 400 MPa、相对密度 ≥ 98.0%、线收缩率 16.0%–18.0%、烧结温度 ≤ 1600 ℃。<br />
+      <strong>核心分析问题</strong>：如何利用这 4 炉 24 根试条数据，拆清炉内与炉间两级波动，排除炉间漂移与炉位不平衡的影响，并确认是否应将新配方纳入下一轮试验。
+    </div>
+
+    <h2 id="raw-data" class="sub-heading">二、原始数据（节选自 03_rd_sintering_specimens.csv）</h2>
+    <p class="note-foot">以下为 <code>03a_case01_formulation_pairing.csv</code> 中旧配方（S0）与新配方（F3）的全部 24 条原始记录。</p>
+
+    <div class="tbl-title">表 1　2A 阶段旧配方与新配方原始试条测试记录（共 24 根）</div>
+    <div class="legend-bar">
+      <span class="swatch swatch-peach"></span>极浅橙：旧配方（S0）
+      <span class="swatch swatch-blue"></span>极浅蓝：新配方（F3）
+      　｜　粗横线：不同炉次分隔
+    </div>
+    <div class="table-wrap">
+      <table class="pure-table">
+        <colgroup>
+          <col style="width: 11%;" /><col style="width: 10%;" /><col style="width: 13%;" /><col style="width: 14%;" />
+          <col style="width: 8%;" /><col style="width: 8%;" /><col style="width: 12%;" /><col style="width: 12%;" /><col style="width: 12%;" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>试条号</th><th>炉次</th><th>日期</th><th>炉位</th><th>配方</th><th>状态</th>
+            <th>强度 MPa</th><th>密度 %</th><th>收缩 %</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="tint-peach"><td>SP-0001</td><td>RD-F01</td><td>2026-03-02</td><td>前排(靠门)</td><td>旧配方</td><td>完好</td><td>381.4</td><td>99.04</td><td>17.24</td></tr>
+          <tr class="tint-peach"><td>SP-0002</td><td>RD-F01</td><td>2026-03-02</td><td>后排(靠里)</td><td>旧配方</td><td>完好</td><td>389.0</td><td>99.18</td><td>17.36</td></tr>
+          <tr class="tint-peach"><td>SP-0003</td><td>RD-F01</td><td>2026-03-02</td><td>后排(靠里)</td><td>旧配方</td><td>完好</td><td>390.8</td><td>99.36</td><td>17.13</td></tr>
+          <tr class="tint-blue"><td>SP-0010</td><td>RD-F01</td><td>2026-03-02</td><td>前排(靠门)</td><td>新配方</td><td>完好</td><td>394.2</td><td>99.17</td><td>17.75</td></tr>
+          <tr class="tint-blue"><td>SP-0011</td><td>RD-F01</td><td>2026-03-02</td><td>前排(靠门)</td><td>新配方</td><td>完好</td><td>402.1</td><td>99.17</td><td>17.77</td></tr>
+          <tr class="tint-blue"><td>SP-0012</td><td>RD-F01</td><td>2026-03-02</td><td>后排(靠里)</td><td>新配方</td><td>完好</td><td>399.8</td><td>99.30</td><td>18.00</td></tr>
+          <tr class="tint-peach furnace-sep"><td>SP-0013</td><td>RD-F02</td><td>2026-03-05</td><td>前排(靠门)</td><td>旧配方</td><td>完好</td><td>405.0</td><td>99.06</td><td>17.21</td></tr>
+          <tr class="tint-peach"><td>SP-0014</td><td>RD-F02</td><td>2026-03-05</td><td>后排(靠里)</td><td>旧配方</td><td>完好</td><td>401.5</td><td>99.16</td><td>17.16</td></tr>
+          <tr class="tint-peach"><td>SP-0015</td><td>RD-F02</td><td>2026-03-05</td><td>后排(靠里)</td><td>旧配方</td><td>完好</td><td>398.2</td><td>99.18</td><td>17.38</td></tr>
+          <tr class="tint-blue"><td>SP-0022</td><td>RD-F02</td><td>2026-03-05</td><td>前排(靠门)</td><td>新配方</td><td>完好</td><td>410.4</td><td>99.36</td><td>17.73</td></tr>
+          <tr class="tint-blue"><td>SP-0023</td><td>RD-F02</td><td>2026-03-05</td><td>前排(靠门)</td><td>新配方</td><td>完好</td><td>411.3</td><td>99.17</td><td>17.77</td></tr>
+          <tr class="tint-blue"><td>SP-0024</td><td>RD-F02</td><td>2026-03-05</td><td>后排(靠里)</td><td>新配方</td><td>完好</td><td>404.8</td><td>99.36</td><td>18.07</td></tr>
+          <tr class="tint-peach furnace-sep"><td>SP-0025</td><td>RD-F03</td><td>2026-03-09</td><td>前排(靠门)</td><td>旧配方</td><td>完好</td><td>427.8</td><td>99.06</td><td>17.14</td></tr>
+          <tr class="tint-peach"><td>SP-0026</td><td>RD-F03</td><td>2026-03-09</td><td>后排(靠里)</td><td>旧配方</td><td>完好</td><td>416.5</td><td>99.09</td><td>17.34</td></tr>
+          <tr class="tint-peach"><td>SP-0027</td><td>RD-F03</td><td>2026-03-09</td><td>后排(靠里)</td><td>旧配方</td><td>完好</td><td>418.8</td><td>98.99</td><td>17.29</td></tr>
+          <tr class="tint-blue"><td>SP-0034</td><td>RD-F03</td><td>2026-03-09</td><td>前排(靠门)</td><td>新配方</td><td>完好</td><td>440.1</td><td>99.07</td><td>17.84</td></tr>
+          <tr class="tint-blue"><td>SP-0035</td><td>RD-F03</td><td>2026-03-09</td><td>前排(靠门)</td><td>新配方</td><td>完好</td><td>439.6</td><td>99.16</td><td>17.91</td></tr>
+          <tr class="tint-blue"><td>SP-0036</td><td>RD-F03</td><td>2026-03-09</td><td>后排(靠里)</td><td>新配方</td><td>完好</td><td>430.6</td><td>99.32</td><td>17.95</td></tr>
+          <tr class="tint-peach furnace-sep"><td>SP-0037</td><td>RD-F04</td><td>2026-03-12</td><td>前排(靠门)</td><td>旧配方</td><td>完好</td><td>444.0</td><td>99.07</td><td>16.93</td></tr>
+          <tr class="tint-peach"><td>SP-0038</td><td>RD-F04</td><td>2026-03-12</td><td>后排(靠里)</td><td>旧配方</td><td>完好</td><td>432.4</td><td>99.35</td><td>17.56</td></tr>
+          <tr class="tint-peach"><td>SP-0039</td><td>RD-F04</td><td>2026-03-12</td><td>后排(靠里)</td><td>旧配方</td><td>完好</td><td>432.7</td><td>99.39</td><td>17.37</td></tr>
+          <tr class="tint-blue"><td>SP-0046</td><td>RD-F04</td><td>2026-03-12</td><td>前排(靠门)</td><td>新配方</td><td>完好</td><td>454.0</td><td>99.32</td><td>17.80</td></tr>
+          <tr class="tint-blue"><td>SP-0047</td><td>RD-F04</td><td>2026-03-12</td><td>前排(靠门)</td><td>新配方</td><td>完好</td><td>449.7</td><td>99.22</td><td>17.92</td></tr>
+          <tr class="tint-blue"><td>SP-0048</td><td>RD-F04</td><td>2026-03-12</td><td>后排(靠里)</td><td>新配方</td><td>完好</td><td>446.4</td><td>99.20</td><td>17.81</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-foot">原表另含工艺列：温度（1568.0 ℃）、保温（2.0 h）、升温（5.0 ℃/min）、供应商（P-A）。表内不含原料粉批号和配料批号列。</p>
+
+    <h2 id="step1-result" class="sub-heading">三、第 1 步：两级波动拆解与现场隐患识别</h2>
+
+    <div class="meta-box">
+      <strong>数据边界｜为何本表无法分离强度的纯仪器测量误差</strong><br />
+      抗弯强度属于破坏性测试，每根试条仅测定一次，无法对同一根试条重复测量。本表只能拆出两级真实波动：<br />
+      1. <strong>炉内试条波动</strong>：同炉同配方 3 根试条间的离散，包含制样差异、炉内前后排差异与仪器读数误差。<br />
+      2. <strong>炉间波动</strong>：4 个炉次均值之间的上下漂移。<br />
+      若需单独测量仪器重复性，密度与收缩可对同根完好试条复测，强度需借助均匀标准样块评估。
+    </div>
+
+    <p><strong>发给计算 AI 的第 1 步指令模板</strong>：</p>
+    <div class="meta-box" style="border-left-color: var(--border);">
+      读取 <code>03a_case01_formulation_pairing.csv</code>（含 <code>S0</code> 和 <code>F3</code> 全部 24 条记录）。请用 Python 输出：① 原表行数、筛后行数、缺失值与重复项；② 按炉次和配方统计试条数及前排/后排分布；③ 分别计算强度、密度、收缩的炉内试条标准差与炉间均值标准差；④ 逐炉并列输出三项指标均值，检查强度跨炉上升时密度与收缩是否同步变化。
+    </div>
+
+    <div class="tbl-title">表 2　三项指标的两级波动拆解（Python 实跑）</div>
+    <div class="table-wrap">
+      <table class="pure-table">
+        <colgroup>
+          <col style="width: 18%;" /><col style="width: 12%;" /><col style="width: 12%;" />
+          <col style="width: 13%;" /><col style="width: 13%;" /><col style="width: 32%;" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>指标</th><th>旧配方 炉内 SD</th><th>新配方 炉内 SD</th><th>旧配方 炉间 SD</th><th>新配方 炉间 SD</th>
+            <th class="left-cell">工程判断</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>抗弯强度 (MPa)</strong></td><td>5.38</td><td>4.24</td><td><strong>21.64</strong></td><td><strong>23.88</strong></td><td class="left-cell">炉间波动约为炉内的 4–5 倍</td></tr>
+          <tr><td><strong>相对密度 (%)</strong></td><td>0.13</td><td>0.10</td><td>0.13</td><td>0.08</td><td class="left-cell">4 炉均在 99.0–99.3%，已趋近致密化平台</td></tr>
+          <tr><td><strong>线收缩率 (%)</strong></td><td>0.19</td><td>0.12</td><td>0.05</td><td>0.03</td><td class="left-cell">炉间稳定，但新配方均值接近 18.0% 上限</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tbl-title">表 3　分炉次三指标趋势与炉位分布核查</div>
+    <div class="table-wrap">
+      <table class="pure-table">
+        <thead>
+          <tr>
+            <th>炉次（日期）</th><th>旧配方炉位</th><th>新配方炉位</th>
+            <th>旧配方强度均值</th><th>新配方强度均值</th><th>旧配方收缩均值</th><th>新配方收缩均值</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>RD-F01（03-02）</td><td class="tint-peach">1前 + 2后</td><td class="tint-blue">2前 + 1后</td><td>387.07</td><td>398.70</td><td>17.24%</td><td>17.84%</td></tr>
+          <tr><td>RD-F02（03-05）</td><td class="tint-peach">1前 + 2后</td><td class="tint-blue">2前 + 1后</td><td>401.57</td><td>408.83</td><td>17.25%</td><td>17.86%</td></tr>
+          <tr><td>RD-F03（03-09）</td><td class="tint-peach">1前 + 2后</td><td class="tint-blue">2前 + 1后</td><td>421.03</td><td>436.77</td><td>17.26%</td><td>17.90%</td></tr>
+          <tr><td>RD-F04（03-12）</td><td class="tint-peach">1前 + 2后</td><td class="tint-blue">2前 + 1后</td><td>436.37</td><td>450.03</td><td>17.29%</td><td>17.84%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-foot"><strong>关键观察</strong>：① 4 炉相对密度均超过 99%，收缩稳定在 17.25% 与 17.86% 附近，但强度同步上升约 50 MPa，说明跨炉漂移并非致密度变化所致，需复核气氛、冷却残余应力及磨抛/测试机状态记录；② <strong>炉位不对称</strong>：每炉旧配方为 1 前 2 后、新配方为 2 前 1 后，需做同炉位剥离验证；③ <strong>收缩超限</strong>：新配方在 RD-F02 后排出现单件 18.07%（超过 18.0% 上限），RD-F01 后排达到 18.00%。</p>
+
+    <div id="fluct-guide" class="supp-block">
+      <div class="supp-title">知识补充：衡量波动的 5 个常用指标与选型对照</div>
+      <p>首先区分两类统计问题：评估<strong>单件或单炉之间的离散程度</strong>（极差、SD、CV、IQR），与评估<strong>样本均值或平均差的估计精度</strong>（SE、95% 置信区间），两者不可混用。</p>
+
+      <div class="tbl-title">表 4　衡量波动的 5 个常用指标与适用条件</div>
+      <div class="table-wrap">
+        <table class="pure-table">
+          <colgroup>
+            <col style="width: 19%;" /><col style="width: 24%;" /><col style="width: 30%;" /><col style="width: 27%;" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th>指标</th><th class="left-cell">衡量对象</th><th class="left-cell">适用条件</th><th class="left-cell">使用边界</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>极差</strong><br />最大 − 最小</td><td class="left-cell">样本首尾跨度</td><td class="left-cell">样本极小（单炉 3–5 根）快速查看跨度</td><td class="left-cell">受单个极端值影响显著</td></tr>
+            <tr><td><strong>标准差 SD</strong></td><td class="left-cell"><strong>单件或单炉</strong>的离散程度，带原单位</td><td class="left-cell">分布大致对称、无极端异常，评价工艺一致性</td><td class="left-cell">增加样本量不会缩小工艺真实 SD，仅使其估计更稳定</td></tr>
+            <tr><td><strong>变异系数 CV</strong><br />SD ÷ 均值</td><td class="left-cell">无量纲相对离散百分比</td><td class="left-cell">跨指标或跨量级比较稳定性（如强度与密度）</td><td class="left-cell">均值接近 0 时不可使用</td></tr>
+            <tr><td><strong>四分位距 IQR</strong><br />Q3 − Q1</td><td class="left-cell">中间 50% 数据的跨度</td><td class="left-cell">分布偏态或存在气孔低值时</td><td class="left-cell">仅有 3 根试条时不适用</td></tr>
+            <tr><td><strong>标准误 SE 与<br />95% 置信区间</strong></td><td class="left-cell"><strong>样本均值（或平均差）</strong>与真实水平间的抽样误差范围</td><td class="left-cell">判断平均差幅度及区间是否跨过 0</td><td class="left-cell">不代表单件波动，不能解释为 95% 单件产品合格</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h2 id="pair-unpack" class="sub-heading">四、第 2 步：同炉配对推断与炉位剥离</h2>
+
+    <div class="meta-box" style="border-left-color: var(--border);">
+      <strong>常见误区与方法要点</strong>：若分别计算每炉内部两个配方的 95% 置信区间，单炉内每配方仅 3 根试条且只反映该炉局部状态，无法评估换炉后的稳定性。面对 50 MPa 炉间漂移，正确流程是在每炉内先算单个配对差值，再以 4 个独立炉次的差值构建 95% 置信区间（自由度 df = 3）。
+    </div>
+
+    <div class="supp-block">
+      <div class="supp-title">PBL 四层倒推：配对比较与 95% 置信区间完整推导</div>
+
+      <div style="margin: 10px 0 12px; background: var(--background); border: 1px solid var(--border); padding: 10px;">
+        <svg viewBox="0 0 760 545" style="width:100%; height:auto; display:block;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="配对比较四层倒推逻辑图">
+          <defs>
+            <marker id="arr-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--primary)" />
+            </marker>
+          </defs>
+          <rect x="20" y="10" width="720" height="60" rx="6" fill="var(--tint-peach)" stroke="#b54708" stroke-width="1.8" />
+          <text x="380" y="36" text-anchor="middle" font-size="17" font-weight="700" fill="#b54708">终点问题：新配方强度是否高于旧配方，以及下批复烧是否稳定</text>
+          <text x="380" y="58" text-anchor="middle" font-size="14.5" fill="var(--muted-foreground)">仅有 4 炉样本，仅看平均差 +12.08 MPa 不足以判断抽样波动</text>
+          <line x1="380" y1="70" x2="380" y2="98" stroke="var(--primary)" stroke-width="2" marker-end="url(#arr-d)" />
+          <text x="394" y="89" font-size="14.5" font-weight="700" fill="var(--primary)">倒推第 1 层：直接决策判据</text>
+          <rect x="20" y="102" width="720" height="70" rx="6" fill="var(--tint-green)" stroke="#2e7d32" stroke-width="1.6" />
+          <text x="40" y="130" font-size="16" font-weight="700" fill="#2e7d32">判据：「新 − 旧」配对 95% 置信区间全部大于 0（下限 &gt; 0）</text>
+          <text x="40" y="156" font-size="15" fill="var(--foreground)">区间 = 平均差 ± 半宽 = 12.08 ± 5.75 = [+6.32, +17.83] MPa（全大于 0）</text>
+          <line x1="380" y1="172" x2="380" y2="200" stroke="var(--primary)" stroke-width="2" marker-end="url(#arr-d)" />
+          <text x="394" y="191" font-size="14.5" font-weight="700" fill="var(--primary)">倒推第 2 层：半宽 = t × SE 的构成</text>
+          <rect x="20" y="204" width="350" height="82" rx="6" fill="var(--tint-blue)" stroke="var(--primary)" stroke-width="1.5" />
+          <text x="38" y="232" font-size="15.5" font-weight="700" fill="var(--primary)">A. 标准误 SE（平均差的抽样波动）</text>
+          <text x="38" y="257" font-size="15" fill="var(--foreground)">SE = SD ÷ √n = 3.62 ÷ √4</text>
+          <text x="38" y="278" font-size="15" font-weight="700" fill="var(--foreground)">= 1.81 MPa</text>
+          <rect x="390" y="204" width="350" height="82" rx="6" fill="var(--tint-blue)" stroke="var(--primary)" stroke-width="1.5" />
+          <text x="408" y="232" font-size="15.5" font-weight="700" fill="var(--primary)">B. 小样本 t 临界值（自动查表）</text>
+          <text x="408" y="257" font-size="15" fill="var(--foreground)">大样本约 1.96；4 炉自由度 df = 3</text>
+          <text x="408" y="278" font-size="15" font-weight="700" fill="var(--foreground)">t = 3.182（核对 df = 3 即可）</text>
+          <line x1="195" y1="286" x2="195" y2="314" stroke="var(--primary)" stroke-width="2" marker-end="url(#arr-d)" />
+          <line x1="565" y1="286" x2="565" y2="314" stroke="var(--primary)" stroke-width="2" marker-end="url(#arr-d)" />
+          <text x="380" y="306" text-anchor="middle" font-size="14.5" font-weight="700" fill="var(--primary)">倒推第 3 层：SD 与自由度 df 的计算</text>
+          <rect x="20" y="318" width="720" height="78" rx="6" fill="var(--tint-yellow)" stroke="#9a6700" stroke-width="1.6" />
+          <text x="40" y="346" font-size="15.5" font-weight="700" fill="#9a6700">自由度 df = n − 1 = 3（4 个偏离之和恒为 0，仅 3 个独立）</text>
+          <text x="40" y="374" font-size="15" fill="var(--foreground)">差值样本标准差 SD = √(39.23 ÷ 3) = 3.62 MPa（详见下方式 (1-2)）</text>
+          <line x1="380" y1="396" x2="380" y2="424" stroke="var(--primary)" stroke-width="2" marker-end="url(#arr-d)" />
+          <text x="394" y="415" font-size="14.5" font-weight="700" fill="var(--primary)">倒推第 4 层：构建 4 个独立单炉差值</text>
+          <rect x="20" y="428" width="720" height="96" rx="6" fill="var(--tint-blue)" stroke="var(--primary)" stroke-width="1.8" />
+          <text x="40" y="456" font-size="15.5" font-weight="700" fill="var(--primary)">同炉配对相减：抵消 50 MPa 的炉间系统漂移</text>
+          <text x="40" y="483" font-size="15" fill="var(--foreground)">单炉差值 dᵢ = 新配方炉均 − 旧配方炉均 → [+11.63, +7.27, +15.73, +13.67] MPa</text>
+          <text x="40" y="509" font-size="14" fill="var(--muted-foreground)">4 炉平均差 d̄ = +12.08 MPa（同炉位剥离后：仅前排 +10.63，仅后排 +10.41 MPa）</text>
+        </svg>
+      </div>
+
+      <p><strong>第一步：同炉配对相减，计算单炉差值与平均差</strong></p>
+      <div class="eq-row">
+        <div class="eq-main">
+          <math display="block">
+            <mtable columnalign="left">
+              <mtr>
+                <mtd>
+                  <msub><mi>d</mi><mi>i</mi></msub><mo>=</mo><msub><mover><mi>y</mi><mo>¯</mo></mover><mrow><mtext>新</mtext><mo>,</mo><mi>i</mi></mrow></msub><mo>−</mo><msub><mover><mi>y</mi><mo>¯</mo></mover><mrow><mtext>旧</mtext><mo>,</mo><mi>i</mi></mrow></msub>
+                  <mspace width="1.2em"/><mo>(</mo><mi>i</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo>)</mo>
+                </mtd>
+              </mtr>
+              <mtr>
+                <mtd>
+                  <mover><mi>d</mi><mo>¯</mo></mover><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>d</mi><mi>i</mi></msub>
+                  <mo>=</mo><mfrac><mrow><mn>11.63</mn><mo>+</mo><mn>7.27</mn><mo>+</mo><mn>15.73</mn><mo>+</mo><mn>13.67</mn></mrow><mn>4</mn></mfrac><mo>=</mo><mn>+12.08</mn><mtext> MPa</mtext>
+                </mtd>
+              </mtr>
+            </mtable>
+          </math>
+        </div>
+        <div class="eq-num">(1-1)</div>
+      </div>
+      <p class="eq-desc">式中：dᵢ 为第 i 炉内新配方炉均与旧配方炉均之差（MPa），同炉相减可抵消 50 MPa 的炉间系统漂移；d̄ 为 n = 4 个独立炉次差值的平均差（MPa）。</p>
+
+      <p><strong>第二步：确定自由度并计算差值样本标准差</strong></p>
+      <div class="eq-row">
+        <div class="eq-main">
+          <math display="block">
+            <mtable columnalign="left">
+              <mtr>
+                <mtd>
+                  <mi>df</mi><mo>=</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>=</mo><mn>4</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>3</mn>
+                </mtd>
+              </mtr>
+              <mtr>
+                <mtd>
+                  <mi>SD</mi><mo>=</mo><msqrt><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msup><mrow><mo>(</mo><msub><mi>d</mi><mi>i</mi></msub><mo>−</mo><mover><mi>d</mi><mo>¯</mo></mover><mo>)</mo></mrow><mn>2</mn></msup></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac></msqrt>
+                  <mo>=</mo><msqrt><mfrac><mn>39.23</mn><mn>3</mn></mfrac></msqrt><mo>=</mo><mn>3.62</mn><mtext> MPa</mtext>
+                </mtd>
+              </mtr>
+            </mtable>
+          </math>
+        </div>
+        <div class="eq-num">(1-2)</div>
+      </div>
+      <p class="eq-desc">式中：df 为自由度（4 个偏离值 −0.44、−4.81、+3.66、+1.59 之和恒为 0，仅有 3 个独立值）；SD 为 4 个单炉差值的样本标准差（MPa），衡量各炉改善幅度的离散程度。</p>
+
+      <p><strong>第三步：计算标准误、半宽与配对 95% 置信区间</strong></p>
+      <div class="eq-row">
+        <div class="eq-main">
+          <math display="block">
+            <mtable columnalign="left">
+              <mtr>
+                <mtd>
+                  <mi>SE</mi><mo>=</mo><mfrac><mi>SD</mi><msqrt><mi>n</mi></msqrt></mfrac><mo>=</mo><mfrac><mn>3.62</mn><msqrt><mn>4</mn></msqrt></mfrac><mo>=</mo><mn>1.81</mn><mtext> MPa</mtext>
+                  <mo>,</mo><mspace width="1.2em"/>
+                  <mtext>半宽</mtext><mo>=</mo><msub><mi>t</mi><mrow><mn>0.025</mn><mo>,</mo><mspace width="0.15em"/><mi>df</mi><mo>=</mo><mn>3</mn></mrow></msub><mo>×</mo><mi>SE</mi><mo>=</mo><mn>3.182</mn><mo>×</mo><mn>1.81</mn><mo>=</mo><mn>5.75</mn><mtext> MPa</mtext>
+                </mtd>
+              </mtr>
+              <mtr>
+                <mtd>
+                  <mtext>95% CI</mtext><mo>=</mo><mo>[</mo><mover><mi>d</mi><mo>¯</mo></mover><mo>−</mo><mtext>半宽</mtext><mo>,</mo><mspace width="0.4em"/><mover><mi>d</mi><mo>¯</mo></mover><mo>+</mo><mtext>半宽</mtext><mo>]</mo><mo>=</mo><mo>[</mo><mn>+6.32</mn><mo>,</mo><mspace width="0.4em"/><mn>+17.83</mn><mo>]</mo><mtext> MPa</mtext>
+                </mtd>
+              </mtr>
+            </mtable>
+          </math>
+        </div>
+        <div class="eq-num">(1-3)</div>
+      </div>
+      <p class="eq-desc" style="margin-bottom: 0;">式中：SE 为平均差的标准误（MPa）；t_{0.025, df=3} = 3.182 为双侧 95% 置信水平、自由度 3 的 t 分布临界值；95% CI 全部大于 0（下限 +6.32 MPa &gt; 0），表明在当前试验条件下新配方强度高于旧配方。若不配对直接比较两配方 4 炉均值，50 MPa 炉间漂移未被抵消，区间会扩大至 [−27.35, +51.50] MPa（跨过 0，无法区分差异）。</p>
+    </div>
+
+    <div class="tbl-title">表 5　新配方与旧配方分炉配对差值及同炉位剥离结果（Python 实跑）</div>
+    <div class="table-wrap">
+      <table class="pure-table">
+        <thead>
+          <tr>
+            <th>炉次</th><th>旧配方均值 MPa</th><th>新配方均值 MPa</th>
+            <th>单炉差值 dᵢ（新 − 旧）</th><th>仅前排（新 − 旧）</th><th>仅后排（新 − 旧）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>RD-F01</td><td>387.07</td><td>398.70</td><td><strong>+11.63</strong></td><td>+16.75</td><td>+9.90</td></tr>
+          <tr><td>RD-F02</td><td>401.57</td><td>408.83</td><td><strong>+7.27</strong></td><td>+5.85</td><td>+4.95</td></tr>
+          <tr><td>RD-F03</td><td>421.03</td><td>436.77</td><td><strong>+15.73</strong></td><td>+12.05</td><td>+12.95</td></tr>
+          <tr><td>RD-F04</td><td>436.37</td><td>450.03</td><td><strong>+13.67</strong></td><td>+7.85</td><td>+13.85</td></tr>
+          <tr><td><strong>4 炉平均（d̄）</strong></td><td><strong>411.51</strong></td><td><strong>423.58</strong></td><td><strong>+12.08</strong></td><td><strong>+10.63</strong></td><td><strong>+10.41</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-foot"><strong>核查要点</strong>：① 第 1 炉手核：旧配方 = (381.4 + 389.0 + 390.8) ÷ 3 = 387.07，新配方 = (394.2 + 402.1 + 399.8) ÷ 3 = 398.70，差值 = +11.63 MPa；② 炉位剥离后，仅前排平均差 +10.63 MPa、仅后排 +10.41 MPa，说明 +12.08 MPa 中约 1.5 MPa 来自炉位不对称，扣除后新配方仍高约 10.5 MPa；③ 审核 AI 输出时须核对自由度 df = 3（以 4 炉差值为单位，而非 12 根试条）。</p>
+
+    <h2 id="step3-result" class="sub-heading">五、第 3 步：稳健性核查、单件规格核对与最终决策</h2>
+
+    <div class="meta-box">
+      <strong>决策前 3 项必须核查的风险</strong><br />
+      1. <strong>单一炉次依赖核查</strong>：每次剔除 1 整炉、用剩余 3 炉重算平均差（共 4 次），检验改善是否仅由个别炉次拉动。<br />
+      2. <strong>单件四项规格核对</strong>：按客户端单件验收标准逐根检查四项规格，防止炉均值合格掩盖单件超限。<br />
+      3. <strong>推广边界核查</strong>：检查表内是否包含多个独立原料粉批与配料批，明确结论适用范围。
+    </div>
+
+    <div class="tbl-title">表 6　逐炉剔除稳定性检查与单件四项规格通过明细（Python 实跑）</div>
+    <div class="table-wrap">
+      <table class="pure-table">
+        <colgroup>
+          <col style="width: 18%;" /><col style="width: 18%;" /><col style="width: 24%;" /><col style="width: 40%;" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>剔除的炉次</th><th>剩 3 炉平均差</th><th>稳定性判断</th>
+            <th class="left-cell">单件四项规格未通过明细（各 12 根）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>剔除 RD-F01</td><td><strong>+12.22 MPa</strong></td>
+            <td rowspan="4">4 次结果均在 +10.86 至 +13.68 MPa 之间，非单一炉次主导</td>
+            <td class="left-cell" rowspan="2"><strong>旧配方通过 8 / 12</strong>：<br />SP-0001 (381.4)、SP-0002 (389.0)、SP-0003 (390.8) 在 RD-F01 强度 &lt; 400；SP-0015 (398.2) 在 RD-F02 强度 &lt; 400。</td>
+          </tr>
+          <tr><td>剔除 RD-F02</td><td><strong>+13.68 MPa</strong></td></tr>
+          <tr>
+            <td>剔除 RD-F03</td><td><strong>+10.86 MPa</strong></td>
+            <td class="left-cell" rowspan="2"><strong>新配方通过 9 / 12</strong>：<br />SP-0010 (394.2)、SP-0012 (399.8) 在 RD-F01 强度 &lt; 400；<strong>SP-0024 在 RD-F02 后排收缩 = 18.07% &gt; 18.0% 超限</strong>（且 SP-0012 达到 18.00%）。</td>
+          </tr>
+          <tr><td>剔除 RD-F04</td><td><strong>+11.54 MPa</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="meta-box" style="border-left-color: #2e7d32;">
+      <strong>实战一最终决策</strong><br />
+      1. <strong>已确认事实</strong>：在 1568 ℃、2 h、粉商 A 原料下，新配方（F3）强度高于旧配方约 10.5–12.1 MPa，且 4 炉方向一致；但新配方线收缩率均值达 17.86%，后排单件已超 18.0% 上限（18.07%），尺寸余量不足。<br />
+      2. <strong>主要不确定来源</strong>：炉间漂移约 50 MPa（需核查气氛与制样记录）、两配方炉位不对称、缺少独立原料粉批与配料批信息。<br />
+      3. <strong>下一炉安排</strong>：在 1568 ℃ 条件下不优先将收缩接近上限的 F3 作为主力；若继续评估 F3，下一轮应降低烧结温度或调整生坯密度使收缩回落至 17.0% 附近，并执行前后排对称布位、换用新原料粉批、保留旧配方同炉对照。<br />
+      4. <strong>调整决定的条件</strong>：降温后若收缩稳定落在 16.5%–17.5% 且新粉批同炉强度持续高于 400 MPa，则可重新纳入主力候选。
+    </div>
+    <div style="margin-top:28px; padding-top:14px; border-top:1px solid var(--border); display:flex; flex-wrap:wrap; gap:16px; font-size:14px;"><span><a href="../../index.html">← 返回课程首页</a></span><span><a href="../handbook.html">速查手册与 8 项自检</a></span><span><a href="case02_supplier_qc.html">下一实战：实战二｜供应商造粒评估</a></span></div>
+  </div>
+</body>
+</html>

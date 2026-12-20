@@ -1,0 +1,58 @@
+{
+  "granulation_defects": [
+    {
+      "Record_ID": "GR-034",
+      "type": "hollow_granule_true_defect",
+      "scenario_note": "情境设定：后续SEM复检确认为空心团聚真缺陷，非录入错误",
+      "value_pctTD": 53.6
+    },
+    {
+      "Record_ID": "GR-045",
+      "type": "missing_bulk_density",
+      "scenario_note": "情境假设：夜班漏记松装密度（表内无完整班次字段，MAR仅作情境假设）"
+    }
+  ],
+  "sintering_defects": [
+    {
+      "Specimen_Row_ID": "SP-0180",
+      "Furnace_ID": "RD-F15",
+      "type": "internal_large_pore_true_defect",
+      "scenario_note": "情境设定：断口SEM确认内部大气孔真缺陷（主分析必须保留，条件敏感性分析按此明确编号单列）",
+      "value_MPa": 290.0
+    }
+  ],
+  "mp_incidents": [
+    {
+      "Furnace_ID": "MP-112",
+      "Run_Order": 112,
+      "Raw_Powder_Lot_ID": "MP-LOT-12",
+      "D50_um": 0.82,
+      "DewPoint_C": -18.2,
+      "scenario_note": "情境设定：粗粉+高露点双因素同时越出前111炉历史范围（事后归因不能拆开两者交互，须做05b 2x2对照验证）"
+    },
+    {
+      "Furnace_ID": "MP-113",
+      "Run_Order": 113,
+      "Raw_Powder_Lot_ID": "MP-LOT-12",
+      "D50_um": 0.81,
+      "DewPoint_C": -18.2,
+      "scenario_note": "情境设定：粗粉+高露点双因素同时越出前111炉历史范围（事后归因不能拆开两者交互，须做05b 2x2对照验证）"
+    },
+    {
+      "Furnace_ID": "MP-114",
+      "Run_Order": 114,
+      "Raw_Powder_Lot_ID": "MP-LOT-12",
+      "D50_um": 0.812,
+      "DewPoint_C": -18.7,
+      "scenario_note": "情境设定：粗粉+高露点双因素同时越出前111炉历史范围（事后归因不能拆开两者交互，须做05b 2x2对照验证）"
+    },
+    {
+      "Furnace_ID": "MP-115",
+      "Run_Order": 115,
+      "Raw_Powder_Lot_ID": "MP-LOT-12",
+      "D50_um": 0.833,
+      "DewPoint_C": -18.6,
+      "scenario_note": "情境设定：粗粉+高露点双因素同时越出前111炉历史范围（事后归因不能拆开两者交互，须做05b 2x2对照验证）"
+    }
+  ]
+}

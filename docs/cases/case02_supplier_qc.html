@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>实战二｜粉体造粒供应商三级汇总与批次评估</title>
+  <style>
+    :root {
+      --background: #ffffff;
+      --foreground: #1f2328;
+      --muted-foreground: #59636e;
+      --primary: #1d5b96;
+      --border: #d0d7de;
+      --tint-peach: #FDF3EC;
+      --tint-blue: #EFF6FC;
+      --tint-green: #F1F8EC;
+      --tint-yellow: #FFFAEB;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0d1117;
+        --foreground: #e6edf3;
+        --muted-foreground: #8b949e;
+        --primary: #58a6ff;
+        --border: #30363d;
+        --tint-peach: rgba(251, 229, 214, 0.08);
+        --tint-blue: rgba(222, 235, 247, 0.08);
+        --tint-green: rgba(226, 240, 217, 0.08);
+        --tint-yellow: rgba(255, 242, 204, 0.08);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0 0 56px;
+      background: var(--background);
+      color: color-mix(in srgb, var(--foreground) 90%, transparent);
+      font-family: "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16.5px;
+      line-height: 1.8;
+      letter-spacing: 0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--background);
+      border-bottom: 1px solid var(--border);
+      padding: 9px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .nav-title { font-weight: 700; color: var(--foreground); font-size: 15.5px; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 14.5px; }
+    .nav-links a { color: var(--primary); text-decoration: none; }
+    .nav-links a:hover { text-decoration: underline; }
+    .container { max-width: 920px; margin: 0 auto; padding: 20px 20px 0; }
+    h1 { margin: 0 0 6px; font-size: 23px; color: var(--foreground); }
+    .kw-subtitle {
+      margin: 4px 0 8px;
+      padding: 6px 12px;
+      border-left: 3px solid var(--primary);
+      background: color-mix(in srgb, var(--primary) 7%, transparent);
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--foreground);
+    }
+    .subtitle { margin: 0 0 14px; font-size: 14.8px; color: var(--muted-foreground); }
+    h2.sub-heading {
+      margin: 22px 0 8px;
+      padding-left: 10px;
+      border-left: 3px solid var(--primary);
+      font-size: 18px;
+      color: var(--foreground);
+    }
+    p { margin: 0 0 8px; }
+    .meta-box {
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--primary);
+      padding: 11px 15px;
+      margin: 10px 0 12px;
+      font-size: 15.5px;
+    }
+    .supp-block {
+      margin: 14px 0;
+      padding: 13px 16px;
+      border: 1px dashed var(--border);
+      border-left: 4px solid #b57c00;
+      background: var(--tint-yellow);
+      font-size: 15.5px;
+    }
+    .supp-title {
+      margin: 0 0 8px;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--foreground);
+    }
+    .tbl-title {
+      text-align: center;
+      font-weight: 700;
+      color: var(--foreground);
+      font-size: 15px;
+      margin: 12px 0 6px;
+    }
+    .legend-bar {
+      font-size: 14px;
+      color: var(--muted-foreground);
+      text-align: center;
+      margin: -2px 0 8px;
+    }
+    .swatch {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border: 1px solid var(--border);
+      vertical-align: -2px;
+      margin: 0 4px 0 10px;
+    }
+    .swatch-peach { background: var(--tint-peach); }
+    .swatch-blue  { background: var(--tint-blue); }
+    .swatch-green { background: var(--tint-green); }
+    .table-wrap { margin-bottom: 12px; }
+    table.pure-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 14.2px;
+      line-height: 1.5;
+      background: var(--background);
+    }
+    table.pure-table th,
+    table.pure-table td {
+      border: 1px solid var(--border);
+      padding: 5px 4px;
+      text-align: center;
+      vertical-align: middle;
+      background: transparent;
+      font-weight: 400;
+      word-break: break-word;
+    }
+    table.pure-table thead th {
+      font-weight: 700;
+      color: var(--foreground);
+      border-bottom: 1.5px solid var(--foreground);
+    }
+    table.pure-table td.left-cell,
+    table.pure-table th.left-cell { text-align: left; }
+    table.pure-table tr.tint-peach td { background: var(--tint-peach); }
+    table.pure-table tr.tint-blue td  { background: var(--tint-blue); }
+    table.pure-table tr.tint-green td { background: var(--tint-green); }
+    table.pure-table tr.group-sep td { border-top: 2px solid var(--foreground); }
+    .note-foot {
+      font-size: 14px;
+      color: var(--muted-foreground);
+      margin-top: -4px;
+      margin-bottom: 12px;
+    }
+    math {
+      font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif;
+      font-size: 1.02em;
+      line-height: 1.65;
+      color: var(--foreground);
+    }
+    .eq-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 8px 0 5px;
+      padding: 10px 14px;
+      background: var(--background);
+      border: 1px solid var(--border);
+    }
+    .eq-main {
+      flex: 1;
+      min-width: 0;
+      text-align: center;
+      overflow: visible;
+      padding: 2px 0;
+    }
+    .eq-num {
+      flex: 0 0 auto;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--muted-foreground);
+      padding-left: 6px;
+    }
+    .eq-desc {
+      margin: 0 0 11px;
+      font-size: 14.5px;
+      line-height: 1.72;
+      color: var(--muted-foreground);
+    }
+
+    .course-bar {
+      background: color-mix(in srgb, var(--primary) 6%, var(--background));
+      border-bottom: 1px solid var(--border);
+      padding: 6px 16px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .course-bar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 12px;
+    }
+    .course-bar a {
+      color: var(--primary);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .course-bar a:hover {
+      text-decoration: underline;
+    }
+    .course-bar a.active-doc {
+      color: var(--foreground);
+      font-weight: 700;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 1px;
+    }
+    .course-bar .bar-sep {
+      color: var(--border);
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="course-bar" aria-label="课程文件快速切换">
+    <div class="course-bar-inner">
+      <a href="../../index.html" data-doc-key="home">首页</a> <span class="bar-sep">|</span> <a href="../../all_in_one_reader.html" data-doc-key="aio">合集单页版</a> <span class="bar-sep">|</span> <a href="../../docs/handbook.html" data-doc-key="hb">速查手册</a> <span class="bar-sep">|</span> <a href="../../docs/textbook.html" data-doc-key="tb">全书 9 章精讲</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case01_formulation_pairing.html" data-doc-key="s1">实战一·配方</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case02_supplier_qc.html" data-doc-key="s2" class="active-doc">实战二·造粒</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case03a_orthogonal_doe.html" data-doc-key="s3a">实战三上·正交</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case03b_splitplot_anova.html" data-doc-key="s3b">实战三下·裂区</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case04_process_window.html" data-doc-key="s4">实战四·窗口</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case05_trial_ml_audit.html" data-doc-key="s5">实战五·试产</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case06_bayesian_opt.html" data-doc-key="s6">实战六·优化</a>
+    </div>
+  </div>
+  <nav class="sticky-nav">
+    <div class="nav-title">实战二｜粉体造粒供应商评估</div>
+    <div class="nav-links">
+      <a href="../../index.html">← 首页</a>
+      <a href="../handbook.html">速查手册</a>
+      <a href="../textbook.html">知识精讲</a>
+      <a href="#scenario">试验情景</a>
+      <a href="#raw-data">原始数据</a>
+      <a href="#pbl-nest">三级汇总</a>
+      <a href="#py-results">实跑结果</a>
+      <a href="#ci-wider-range">区间宽度</a>
+      <a href="#final-decision">最终决策</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1>实战二｜三家氧化铝粉体供应商造粒评估</h1>
+    <p class="kw-subtitle"><strong>核心知识点：</strong>测次—袋—批三级汇总 ｜ 伪重复（Pseudoreplication） ｜ 缺失与左删失处理 ｜ 异常值敏感性分析 ｜ 测点/袋/批等权口径 ｜ SD 与 SE 分离 ｜ 小样本 t 临界值与区间宽度</p>
+    <p class="subtitle">实战精解：配套原始数据为 <code>data/student_data/01_granulation_batches.csv</code>（筛选 <code>1B_Supplier_Lot_QC</code>）；建议先尝试写出分析指令交给 AI 运行，再对照下方三级汇总与伪重复对比。</p>
+
+    <h2 id="scenario" class="sub-heading">一、试验情景与待解决的问题</h2>
+    <div class="meta-box">
+      <strong>试验条件</strong>：从三家氧化铝粉体供应商（<strong>粉商 A、粉商 B、粉商 C</strong>）中选定主供和备选。采用统一喷雾造粒参数（固含量 55%、PVA 1.5%、PEG 1.0%、进风 200 ℃），对每家粉商各取 <strong>3 个独立原料批</strong>，每批抽 <strong>2 袋</strong>，每袋重复测定 <strong>2 次</strong>（共 36 条记录）。<br />
+      <strong>选型目标</strong>：要求干坯相对密度稳定在 <strong>≥ 56.5% TD</strong>、批次间波动小且 200 目筛余低；同时评估报价低于粉商 A 的粉商 B 能否作为备选或替代。
+    </div>
+
+    <h2 id="raw-data" class="sub-heading">二、原始数据（节选自 01_granulation_batches.csv）</h2>
+    <p class="note-foot">原文件共 51 行（前 15 行为正交初筛与复验，后 36 行为本次 <code>1B_Supplier_Lot_QC</code> 供应商评估全记录）。</p>
+
+    <div class="tbl-title">表 1　三家粉商造粒批次检测原始记录（共 36 行）</div>
+    <div class="legend-bar">
+      <span class="swatch swatch-peach"></span>极浅橙：粉商 A（P-A）
+      <span class="swatch swatch-blue"></span>极浅蓝：粉商 B（P-B）
+      <span class="swatch swatch-green"></span>极浅绿：粉商 C（P-C）
+    </div>
+    <div class="table-wrap">
+      <table class="pure-table">
+        <colgroup>
+          <col style="width: 10%;" /><col style="width: 9%;" /><col style="width: 8%;" /><col style="width: 8%;" />
+          <col style="width: 7%;" /><col style="width: 11%;" /><col style="width: 11%;" /><col style="width: 12%;" />
+          <col style="width: 10%;" /><col style="width: 14%;" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>编号</th><th>粉商</th><th>批次</th><th>袋号</th><th>测次</th>
+            <th>造粒粒径 μm</th><th>松装密度 g/cm³</th><th>干坯密度 %TD</th><th>200目筛余 %</th><th>记录状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="tint-peach"><td>GR-016</td><td>粉商 A</td><td>第1批</td><td>1号袋</td><td>1</td><td>61.5</td><td>1.082</td><td>57.76</td><td>0.14</td><td>正常</td></tr>
+          <tr class="tint-peach"><td>GR-017</td><td>粉商 A</td><td>第1批</td><td>1号袋</td><td>2</td><td>61.7</td><td>1.084</td><td>57.59</td><td>0.15</td><td>正常</td></tr>
+          <tr class="tint-peach"><td>GR-018</td><td>粉商 A</td><td>第1批</td><td>2号袋</td><td>1</td><td>61.5</td><td>1.090</td><td>57.68</td><td>0.16</td><td>正常</td></tr>
+          <tr class="tint-peach"><td>GR-019</td><td>粉商 A</td><td>第1批</td><td>2号袋</td><td>2</td><td>63.5</td><td>1.092</td><td>57.73</td><td>0.13</td><td>正常</td></tr>
+          <tr class="tint-peach"><td>GR-020</td><td>粉商 A</td><td>第2批</td><td>1号袋</td><td>1</td><td>62.6</td><td>1.077</td><td>57.21</td><td>0.15</td><td>正常</td></tr>
+          <tr class="tint-peach"><td>GR-021</td><td>粉商 A</td><td>第2批</td><td>1号袋</td><td>2</td><td>62.1</td><td>1.085</td><td>57.14</td><td>0.11</td><td>正常</td></tr>
+          <tr class="tint-peach"><td>GR-022</td><td>粉商 A</td><td>第2批</td><td>2号袋</td><td>1</td><td>61.8</td><td>1.069</td><td>57.01</td><td>0.19</td><td>正常</td></tr>
+          <tr class="tint-peach"><td>GR-023</td><td>粉商 A</td><td>第2批</td><td>2号袋</td><td>2</td><td>61.4</td><td>1.076</td><td>57.03</td><td>0.16</td><td>正常</td></tr>
+          <tr class="tint-peach"><td>GR-024</td><td>粉商 A</td><td>第3批</td><td>1号袋</td><td>1</td><td>62.2</td><td>1.070</td><td>57.75</td><td>&lt;0.10</td><td>左删失_低于检出限</td></tr>
+          <tr class="tint-peach"><td>GR-025</td><td>粉商 A</td><td>第3批</td><td>1号袋</td><td>2</td><td>62.2</td><td>1.080</td><td>57.79</td><td>0.15</td><td>正常</td></tr>
+          <tr class="tint-peach"><td>GR-026</td><td>粉商 A</td><td>第3批</td><td>2号袋</td><td>1</td><td>60.6</td><td>1.088</td><td>57.59</td><td>0.14</td><td>正常</td></tr>
+          <tr class="tint-peach"><td>GR-027</td><td>粉商 A</td><td>第3批</td><td>2号袋</td><td>2</td><td>60.8</td><td>1.096</td><td>57.79</td><td>0.15</td><td>正常</td></tr>
+
+          <tr class="tint-blue group-sep"><td>GR-028</td><td>粉商 B</td><td>第1批</td><td>1号袋</td><td>1</td><td>63.0</td><td>1.052</td><td>56.89</td><td>0.13</td><td>正常</td></tr>
+          <tr class="tint-blue"><td>GR-029</td><td>粉商 B</td><td>第1批</td><td>1号袋</td><td>2</td><td>63.2</td><td>1.049</td><td>57.00</td><td>0.16</td><td>正常</td></tr>
+          <tr class="tint-blue"><td>GR-030</td><td>粉商 B</td><td>第1批</td><td>2号袋</td><td>1</td><td>62.8</td><td>1.058</td><td>56.89</td><td>0.11</td><td>正常</td></tr>
+          <tr class="tint-blue"><td>GR-031</td><td>粉商 B</td><td>第1批</td><td>2号袋</td><td>2</td><td>62.0</td><td>1.050</td><td>57.08</td><td>0.17</td><td>正常</td></tr>
+          <tr class="tint-blue"><td>GR-032</td><td>粉商 B</td><td>第2批</td><td>1号袋</td><td>1</td><td>64.6</td><td>1.052</td><td>56.59</td><td>0.13</td><td>正常</td></tr>
+          <tr class="tint-blue"><td>GR-033</td><td>粉商 B</td><td>第2批</td><td>1号袋</td><td>2</td><td>62.4</td><td>1.044</td><td>56.62</td><td>0.13</td><td>正常</td></tr>
+          <tr class="tint-blue"><td>GR-034</td><td>粉商 B</td><td>第2批</td><td>2号袋</td><td>1</td><td>62.5</td><td>1.087</td><td>53.60</td><td>0.10</td><td>正常</td></tr>
+          <tr class="tint-blue"><td>GR-035</td><td>粉商 B</td><td>第2批</td><td>2号袋</td><td>2</td><td>63.4</td><td>1.063</td><td>56.85</td><td>0.08</td><td>正常</td></tr>
+          <tr class="tint-blue"><td>GR-036</td><td>粉商 B</td><td>第3批</td><td>1号袋</td><td>1</td><td>63.1</td><td>1.065</td><td>57.09</td><td>0.15</td><td>正常</td></tr>
+          <tr class="tint-blue"><td>GR-037</td><td>粉商 B</td><td>第3批</td><td>1号袋</td><td>2</td><td>63.9</td><td>1.063</td><td>57.01</td><td>0.18</td><td>正常</td></tr>
+          <tr class="tint-blue"><td>GR-038</td><td>粉商 B</td><td>第3批</td><td>2号袋</td><td>1</td><td>63.2</td><td>1.050</td><td>57.24</td><td>0.15</td><td>正常</td></tr>
+          <tr class="tint-blue"><td>GR-039</td><td>粉商 B</td><td>第3批</td><td>2号袋</td><td>2</td><td>62.6</td><td>1.063</td><td>57.01</td><td>0.09</td><td>正常</td></tr>
+
+          <tr class="tint-green group-sep"><td>GR-040</td><td>粉商 C</td><td>第1批</td><td>1号袋</td><td>1</td><td>64.4</td><td>1.029</td><td>55.91</td><td>0.13</td><td>正常</td></tr>
+          <tr class="tint-green"><td>GR-041</td><td>粉商 C</td><td>第1批</td><td>1号袋</td><td>2</td><td>65.2</td><td>1.057</td><td>55.87</td><td>0.17</td><td>正常</td></tr>
+          <tr class="tint-green"><td>GR-042</td><td>粉商 C</td><td>第1批</td><td>2号袋</td><td>1</td><td>63.6</td><td>1.036</td><td>56.02</td><td>0.11</td><td>正常</td></tr>
+          <tr class="tint-green"><td>GR-043</td><td>粉商 C</td><td>第1批</td><td>2号袋</td><td>2</td><td>66.2</td><td>1.033</td><td>56.15</td><td>0.15</td><td>正常</td></tr>
+          <tr class="tint-green"><td>GR-044</td><td>粉商 C</td><td>第2批</td><td>1号袋</td><td>1</td><td>64.2</td><td>1.027</td><td>56.23</td><td>0.13</td><td>正常</td></tr>
+          <tr class="tint-green"><td>GR-045</td><td>粉商 C</td><td>第2批</td><td>1号袋</td><td>2</td><td>65.7</td><td></td><td>56.42</td><td>0.14</td><td>缺失_未记录</td></tr>
+          <tr class="tint-green"><td>GR-046</td><td>粉商 C</td><td>第2批</td><td>2号袋</td><td>1</td><td>63.7</td><td>1.041</td><td>56.47</td><td>0.16</td><td>正常</td></tr>
+          <tr class="tint-green"><td>GR-047</td><td>粉商 C</td><td>第2批</td><td>2号袋</td><td>2</td><td>64.3</td><td>1.023</td><td>56.39</td><td>0.14</td><td>正常</td></tr>
+          <tr class="tint-green"><td>GR-048</td><td>粉商 C</td><td>第3批</td><td>1号袋</td><td>1</td><td>66.1</td><td>1.032</td><td>56.04</td><td>0.15</td><td>正常</td></tr>
+          <tr class="tint-green"><td>GR-049</td><td>粉商 C</td><td>第3批</td><td>1号袋</td><td>2</td><td>64.6</td><td>1.008</td><td>56.20</td><td>0.12</td><td>正常</td></tr>
+          <tr class="tint-green"><td>GR-050</td><td>粉商 C</td><td>第3批</td><td>2号袋</td><td>1</td><td>64.7</td><td>1.030</td><td>56.36</td><td>0.15</td><td>正常</td></tr>
+          <tr class="tint-green"><td>GR-051</td><td>粉商 C</td><td>第3批</td><td>2号袋</td><td>2</td><td>65.8</td><td>1.029</td><td>56.30</td><td>0.17</td><td>正常</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-foot">注：干坯密度为不含粘结剂干坯骨架相对密度（%TD）；全部 36 行均采用统一喷雾造粒参数。</p>
+
+    <h2 id="pbl-nest" class="sub-heading">三、分析指令规范与三级汇总逻辑</h2>
+
+    <div class="meta-box" style="border-left-color: var(--border);">
+      <strong>常见指令漏项警示</strong>：若仅要求 AI 计算「3 个厂家 4 个指标的平均值、极值、标准差、95% CI 并做比较」，由于缺少「测次 → 袋 → 批」层级约束与特殊格处理要求，程序按 12 行直接计算会引发伪重复，并使粉商 A 与粉商 B 的比较结论反转。<br />
+      <strong>标准参考指令（可复用模板）</strong>：读取 <code>01_granulation_batches.csv</code>，只筛选 <code>1B_Supplier_Lot_QC</code>（核对 51 → 36 行）。① 列出全部缺失、含 <code>&lt;</code> 符号和离群低值的记录编号，不得擅自删除或填补为 0；② 严格按<strong>测次 → 袋均值 → 批均值</strong>三级汇总，以每家 <strong>3 个独立原料批（n = 3, df = 2）</strong>计算 4 项指标的均值、批极值、批间 SD 与 95% CI；③ 对粉商 B 的 <code>GR-034</code> 做保留与按编号排除两组敏感性分析，并比较测点等权、袋等权、批等权差异；对粉商 A 的 <code>&lt;0.10</code> 按 0.00 / 0.05 / 0.10 做上下界试算；④ 计算三家干坯密度两两差值的 95% CI（按 3 批 <code>df = 4</code>），并对照 12 行伪重复（<code>df = 21/22</code>）结果。
+    </div>
+
+    <div class="supp-block">
+      <div class="supp-title">PBL 倒推：三级汇总依据与 3 类特殊记录的标准处理</div>
+      <p><strong>终点问题</strong>：后续采购新批次原料时，各供应商的干坯密度水平和批次波动如何，粉商 B 与粉商 A 之间的差异是否可靠。</p>
+      <p><strong>1. 独立试验单位（n = 3 批）</strong>：待评估对象是未来来料的独立原料批次，因此每家独立样本量为 n = 3 批。同袋重复测 2 次属于测量重复，同批抽 2 袋仍属同一批原料；若将 12 行视作独立样本计算 95% CI，属于伪重复（Pseudoreplication），会人为压缩标准误并使区间虚窄。</p>
+      <p><strong>2. 3 类特殊记录处理规范</strong>：<br />
+      • <strong>空白缺失（<code>GR-045</code> 松装密度）</strong>：不填补为 0、不删除整行（该行其余指标有效），该袋松装密度按余下 1 次实测（1.027）计算袋均值。<br />
+      • <strong>左删失（<code>GR-024</code> 筛余 <code>&lt;0.10</code>）</strong>：不删除也不固定填 0，分别代入下界 0.00、中值 0.05、上界 0.10 重算，检验结论是否变化。<br />
+      • <strong>异常低值（<code>GR-034</code> 干坯 <code>53.60</code>）</strong>：查明原因前不得删除，同时汇报「保留」与「按编号排除」两组敏感性分析结果。</p>
+    </div>
+
+    <h2 id="py-results" class="sub-heading">四、Python 实跑结果（3 批正确算法 vs 12 行伪重复错算）</h2>
+
+    <div class="tbl-title">表 2　三家粉商 4 项指标汇总（按 3 个独立原料批计算，n = 3, df = 2）</div>
+    <div class="table-wrap">
+      <table class="pure-table">
+        <colgroup>
+          <col style="width: 19%;" /><col style="width: 17%;" /><col style="width: 14%;" />
+          <col style="width: 17%;" /><col style="width: 12%;" /><col style="width: 21%;" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>指标</th><th>粉商（口径）</th><th>3 批均值</th><th>3 批极值范围</th><th>批间 SD</th><th>3 批 95% CI</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="tint-peach"><td rowspan="4"><strong>干坯密度<br />(%TD)</strong><br />目标 ≥ 56.5</td><td>粉商 A（全 3 批）</td><td><strong>57.506</strong></td><td>57.10 – 57.73</td><td>0.354</td><td>[56.63, 58.39]</td></tr>
+          <tr class="tint-blue"><td>粉商 B（含 GR-034）</td><td><strong>56.656</strong></td><td>55.92 – 57.09</td><td><strong>0.644</strong></td><td><strong>[55.06, 58.26]</strong></td></tr>
+          <tr class="tint-blue"><td>粉商 B（排 GR-034）</td><td><strong>56.927</strong></td><td>56.73 – 57.09</td><td>0.183</td><td>[56.47, 57.38]</td></tr>
+          <tr class="tint-green"><td>粉商 C（全 3 批）</td><td><strong>56.197</strong></td><td>55.99 – 56.38</td><td>0.197</td><td>[55.71, 56.69]</td></tr>
+
+          <tr class="tint-peach group-sep"><td rowspan="3"><strong>造粒粒径<br />(μm)</strong></td><td>粉商 A</td><td>61.83</td><td>61.45 – 62.05</td><td>0.327</td><td>[61.01, 62.64]</td></tr>
+          <tr class="tint-blue"><td>粉商 B</td><td>63.06</td><td>62.75 – 63.23</td><td>0.267</td><td>[62.39, 63.72]</td></tr>
+          <tr class="tint-green"><td>粉商 C</td><td>64.88</td><td>64.48 – 65.30</td><td>0.413</td><td>[63.85, 65.90]</td></tr>
+
+          <tr class="tint-peach group-sep"><td rowspan="3"><strong>松装密度<br />(g/cm³)</strong></td><td>粉商 A</td><td>1.082</td><td>1.077 – 1.087</td><td>0.005</td><td>[1.069, 1.095]</td></tr>
+          <tr class="tint-blue"><td>粉商 B</td><td>1.058</td><td>1.052 – 1.062</td><td>0.005</td><td>[1.046, 1.070]</td></tr>
+          <tr class="tint-green"><td>粉商 C（GR-045 空）</td><td>1.031</td><td>1.025 – 1.039</td><td>0.007</td><td>[1.013, 1.049]</td></tr>
+
+          <tr class="tint-peach group-sep"><td rowspan="3"><strong>200目筛余<br />(%)</strong></td><td>粉商 A（&lt;0.10 上下界）</td><td>0.136–0.144</td><td>0.11 – 0.16</td><td>0.009–0.023</td><td>[0.079, 0.192] 内</td></tr>
+          <tr class="tint-blue"><td>粉商 B</td><td>0.132</td><td>0.11 – 0.15</td><td>0.019</td><td>[0.085, 0.178]</td></tr>
+          <tr class="tint-green"><td>粉商 C</td><td>0.143</td><td>0.14 – 0.15</td><td>0.004</td><td>[0.134, 0.153]</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-foot"><strong>口径核对</strong>：粉商 B 排除 <code>GR-034</code> 后余 11 次实测——按 11 次测点等权均值为 56.934%，按 6 袋等权（或 3 批等权）均值为 56.927%，差值 0.007% 源于少测 1 次的 2 号袋在测点等权中权重降至 1/11。筛余 <code>&lt;0.10</code> 无论代入 0.00、0.05 或 0.10，粉商 A 均值均在 0.136–0.144%，三家无实质差异。</p>
+
+    <div class="tbl-title">表 3　干坯密度两两差值 95% CI：3 批正确计算 vs 12 行伪重复错算</div>
+    <div class="table-wrap">
+      <table class="pure-table">
+        <colgroup>
+          <col style="width: 24%;" /><col style="width: 12%;" /><col style="width: 22%;" /><col style="width: 22%;" /><col style="width: 20%;" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>对比组合</th><th>均值差</th><th>正确：按 3 批算<br />(df = 4)</th><th>错算：12 行当独立<br />(df = 21/22)</th><th>结论是否反转</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>粉商 A − 粉商 B（含 53.60）</strong></td><td>+0.850</td><td><strong>[−0.329, +2.029]</strong><br />（跨过 0）</td><td>[+0.234, +1.466]<br />（未跨 0）</td><td><strong>反转（错算误判存在显著差异）</strong></td></tr>
+          <tr><td><strong>粉商 A − 粉商 B（排 53.60）</strong></td><td>+0.579</td><td><strong>[−0.060, +1.218]</strong><br />（微跨 0）</td><td>[+0.344, +0.801]<br />（未跨 0）</td><td><strong>反转（仅 3 批尚不足以确认差异）</strong></td></tr>
+          <tr><td><strong>粉商 A − 粉商 C</strong></td><td>+1.309</td><td><strong>[+0.660, +1.958]</strong><br />（全 &gt; 0）</td><td>[+1.087, +1.532]<br />（全 &gt; 0）</td><td>一致：A 高于 C</td></tr>
+          <tr><td><strong>粉商 B（排 53.60）− 粉商 C</strong></td><td>+0.730</td><td><strong>[+0.299, +1.161]</strong><br />（全 &gt; 0）</td><td>[+0.564, +0.910]<br />（全 &gt; 0）</td><td>一致：排除低值后 B 高于 C</td></tr>
+          <tr><td><strong>粉商 B（含 53.60）− 粉商 C</strong></td><td>+0.459</td><td><strong>[−0.621, +1.539]</strong><br />（跨过 0）</td><td>[−0.140, +1.058]<br />（跨过 0）</td><td>一致：含低值时 B 与 C 无显著差距</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="ci-wider-range" class="sub-heading">五、手核推导、SD 与 SE 辨析及小样本区间宽度</h2>
+
+    <div class="supp-block">
+      <div class="supp-title">1. 从表 1 手核粉商 B 第 2 批均值（55.915%）</div>
+      <p>选取粉商 B 第 2 批的 4 条记录（<code>GR-032</code> 至 <code>GR-035</code>），按「先袋内平均、再批内平均」两步核算：</p>
+      <div class="eq-row">
+        <div class="eq-main">
+          <math display="block">
+            <mtable columnalign="left">
+              <mtr>
+                <mtd>
+                  <msub><mover><mi>x</mi><mo>¯</mo></mover><mtext>袋1</mtext></msub><mo>=</mo><mfrac><mrow><mn>56.59</mn><mo>+</mo><mn>56.62</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>56.605</mn><mo>%</mo>
+                  <mo>,</mo><mspace width="1.4em"/>
+                  <msub><mover><mi>x</mi><mo>¯</mo></mover><mtext>袋2</mtext></msub><mo>=</mo><mfrac><mrow><mn>53.60</mn><mo>+</mo><mn>56.85</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>55.225</mn><mo>%</mo>
+                </mtd>
+              </mtr>
+              <mtr>
+                <mtd>
+                  <msub><mover><mi>x</mi><mo>¯</mo></mover><mtext>批2</mtext></msub><mo>=</mo><mfrac><mrow><msub><mover><mi>x</mi><mo>¯</mo></mover><mtext>袋1</mtext></msub><mo>+</mo><msub><mover><mi>x</mi><mo>¯</mo></mover><mtext>袋2</mtext></msub></mrow><mn>2</mn></mfrac><mo>=</mo><mfrac><mrow><mn>56.605</mn><mo>+</mo><mn>55.225</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>55.915</mn><mo>%</mo>
+                </mtd>
+              </mtr>
+            </mtable>
+          </math>
+        </div>
+        <div class="eq-num">(2-1)</div>
+      </div>
+      <p class="eq-desc" style="margin-bottom: 0;">式中：x̄_袋1、x̄_袋2 分别为第 1、2 号袋的 2 次复测均值（%TD）；x̄_批2 为该独立原料批的批均值（%TD）。排除 GR-034 后，袋 2 仅剩 56.85%，袋等权下批 2 均值为 (56.605 + 56.85) ÷ 2 = 56.7275%，3 批总均值 56.927%。</p>
+    </div>
+
+    <div class="supp-block">
+      <div class="supp-title">2. 区分工艺真实波动（SD）与均值估计精度（SE），以及 n = 3 区间宽于极值的原因</div>
+      <p>首先明确两项指标的分工：衡量工艺或批次本身的离散程度用 <strong>SD</strong>（增加测试批数不会降低工艺真实 SD）；衡量样本均值估计精度用 <strong>SE</strong>（随独立批数 n 增大而减小）：</p>
+      <div class="eq-row">
+        <div class="eq-main">
+          <math display="block">
+            <mrow>
+              <mi>SE</mi><mo>=</mo><mfrac><mi>SD</mi><msqrt><mi>n</mi></msqrt></mfrac>
+            </mrow>
+          </math>
+        </div>
+        <div class="eq-num">(2-2)</div>
+      </div>
+      <p class="eq-desc">式中：SE 为样本均值标准误；SD 为独立批间标准差；n 为独立原料批数。防范利用样本量粉饰精度需核查三项：① 分母 n 必须是独立批次，禁止将同袋复测充当批数；② 同时核查 SD 与单件合格率；③ 同时核查均值差幅度是否具备工程价值。</p>
+
+      <p>粉商 C 的 3 批实测极值为 55.99%–56.38%，而 95% 置信区间宽达 [55.71%, 56.69%]，原因在于独立批数仅 n = 3（df = 2），t 临界值由大样本的 1.96 增大至 4.303：</p>
+      <div class="eq-row">
+        <div class="eq-main">
+          <math display="block">
+            <mrow>
+              <mtext>半宽</mtext><mo>=</mo><msub><mi>t</mi><mrow><mn>0.025</mn><mo>,</mo><mspace width="0.15em"/><mi>df</mi><mo>=</mo><mn>2</mn></mrow></msub><mo>×</mo><mfrac><mi>SD</mi><msqrt><mn>3</mn></msqrt></mfrac>
+              <mo>=</mo><mn>4.303</mn><mo>×</mo><mfrac><mn>0.197</mn><mn>1.732</mn></mfrac><mo>=</mo><mn>0.489</mn><mo>%</mo>
+            </mrow>
+          </math>
+        </div>
+        <div class="eq-num">(2-3)</div>
+      </div>
+      <p class="eq-desc" style="margin-bottom: 0;">式中：t_{0.025, df=2} = 4.303 为双侧 95%、自由度 2 的 t 临界值；SD = 0.197% 为粉商 C 批间标准差。半宽（0.489%）超过 3 批极值距均值的最大偏差（0.21%）。因此 3 批仅适合作初筛识别大差距，若需收窄区间做出明确界定，至少应补测至 5–6 个独立批（n = 6 时 t 降至 2.571，半宽缩减一半以上）。</p>
+    </div>
+
+    <div class="meta-box" style="border-left-color: #b54708;">
+      <strong>现场复查反馈</strong><br />
+      核查工艺与检验记录确认录入无误、压片工艺正常；对 <code>GR-034</code>（粉商 B 第 2 批 2 号袋）留样做 SEM 复检，确认为造粒空心团聚真实缺陷，而非测量或录入错误。
+    </div>
+
+    <h2 id="final-decision" class="sub-heading">六、最终决策与方案对照</h2>
+    <div class="meta-box" style="border-left-color: #2e7d32;">
+      <strong>1. 主供与暂停替代结论</strong>：选定<strong>粉商 A 为本项目主供</strong>；在粉商 B 未根除空心团聚缺陷前，不得替代粉商 A（排除 <code>GR-034</code> 的敏感性分析仅反映整改后的潜在水平，不代表当前已达标）。<br />
+      <strong>2. 粉商 C 定位（工程应用补充）</strong>：粉商 C 虽干坯密度（56.20%）低于 56.5% 目标，但批间 SD 仅 0.197%、稳定性好，可留作低档或经济型产品备选。<br />
+      <strong>3. 粉商 B 后续验证路径</strong>：粉商 B 排除单次缺陷后干坯密度达 56.93%（SD = 0.183%）且报价更低，整改目标为进入粉商 A 的降本备选池。整改完成后须连续验收 <strong>3–5 个独立新批</strong>，并安排同炉烧结验证，核对干坯密度低约 0.6% 时烧成线收缩率是否突破 18.0% 上限。
+    </div>
+    <div style="margin-top:28px; padding-top:14px; border-top:1px solid var(--border); display:flex; flex-wrap:wrap; gap:16px; font-size:14px;"><span><a href="../../index.html">← 返回课程首页</a></span><span><a href="../handbook.html">速查手册与 8 项自检</a></span><span><a href="case01_formulation_pairing.html">上一实战：实战一｜配方初筛对比</a></span><span><a href="case03a_orthogonal_doe.html">下一实战：实战三（上）｜正交初筛</a></span></div>
+  </div>
+</body>
+</html>
