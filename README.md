@@ -22,31 +22,31 @@
 <table>
   <thead>
     <tr>
-      <th width="12%" align="center"><sub>推进阶段</sub></th>
-      <th width="47%" align="left"><sub>自上而下：9 章 37 节知识框架</sub></th>
-      <th width="41%" align="left"><sub>自下而上：6 项氧化铝陶瓷研发实例</sub></th>
+      <th width="12%" align="center">推进阶段</th>
+      <th width="45%" align="left">自上而下：9 章 37 节知识框架</th>
+      <th width="43%" align="left">自下而上：6 项氧化铝陶瓷研发实例</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td align="center"><sub><strong>01</strong><br>理解数据</sub></td>
-      <td><sub><strong><a href="https://xavierwlhr.github.io/materials-data-analysis-course/docs/textbook.html#ch-1">第 1 章 数据分析全景（4 节）</a></strong>：比较基准、解释与预测、结论四层审核<br><strong><a href="https://xavierwlhr.github.io/materials-data-analysis-course/docs/textbook.html#ch-2">第 2 章 数据的产生（4 节）</a></strong>：变量层次、独立试验单位、测量误差与可比性<br><strong><a href="https://xavierwlhr.github.io/materials-data-analysis-course/docs/textbook.html#ch-3">第 3 章 探索性分析（5 节）</a></strong>：分布离散度、数据整理、缺失与异常值处理</sub></td>
-      <td><sub><strong><a href="https://xavierwlhr.github.io/materials-data-analysis-course/docs/cases/case01_formulation_pairing.html">实例一 配方初筛</a></strong>：同炉对比抵消炉间漂移，分清炉次与试条<br><strong><a href="https://xavierwlhr.github.io/materials-data-analysis-course/docs/cases/case02_supplier_qc.html">实例二 粉体评估</a></strong>：按测次、袋、批三级汇总，避免伪重复</sub></td>
+      <td align="center"><strong>01</strong><br>理解数据</td>
+      <td><strong><a href="https://xavierwlhr.github.io/materials-data-analysis-course/docs/textbook.html#ch-1">第 1 章 数据分析全景（4 节）</a></strong>：比较基准、解释与预测的区别、结论四层审核法<br><strong><a href="https://xavierwlhr.github.io/materials-data-analysis-course/docs/textbook.html#ch-2">第 2 章 数据的产生（4 节）</a></strong>：变量层次、独立试验单位、测量误差与批次可比性<br><strong><a href="https://xavierwlhr.github.io/materials-data-analysis-course/docs/textbook.html#ch-3">第 3 章 探索性分析（5 节）</a></strong>：分布与离散度、数据整理、缺失与异常值处理</td>
+      <td><strong><a href="https://xavierwlhr.github.io/materials-data-analysis-course/docs/cases/case01_formulation_pairing.html">实例一 配方初筛</a></strong>：新旧配方同炉烧结，用同炉差值抵消炉间漂移，分清炉次与试条<br><strong><a href="https://xavierwlhr.github.io/materials-data-analysis-course/docs/cases/case02_supplier_qc.html">实例二 粉体评估</a></strong>：评估三家粉体供应商，按批汇总避免把重复测量当成独立样本</td>
     </tr>
     <tr>
-      <td align="center"><sub><strong>02</strong><br>分析差异</sub></td>
-      <td><sub><strong><a href="https://xavierwlhr.github.io/materials-data-analysis-course/docs/textbook.html#ch-4">第 4 章 统计推断（4 节）</a></strong>：标准差与标准误、95% 置信区间、检验与配对<br><strong><a href="https://xavierwlhr.github.io/materials-data-analysis-course/docs/textbook.html#ch-5">第 5 章 因素效应与回归（4 节）</a></strong>：主效应与交互作用、方差分析、回归与中介</sub></td>
-      <td><sub><strong>实例一、二深化</strong>：估计 95% 置信区间，核查单根试条规格<br><strong>衔接实例三</strong>：通过双因素分析拆分主效应与交互作用</sub></td>
+      <td align="center"><strong>02</strong><br>分析差异</td>
+      <td><strong><a href="https://xavierwlhr.github.io/materials-data-analysis-course/docs/textbook.html#ch-4">第 4 章 统计推断（4 节）</a></strong>：标准差与标准误的区别、95% 置信区间、假设检验与配对比较<br><strong><a href="https://xavierwlhr.github.io/materials-data-analysis-course/docs/textbook.html#ch-5">第 5 章 因素效应与回归（4 节）</a></strong>：主效应与交互作用、方差分析、线性回归与中介变量</td>
+      <td><strong>实例一、二深化</strong>：计算配对与批次 95% 置信区间，同步核查单根试条四项规格<br><strong>衔接实例三</strong>：通过双因素分析拆解主效应与交互作用，建立方差分析误差层级</td>
     </tr>
     <tr>
-      <td align="center"><sub><strong>03</strong><br>试验与窗口</sub></td>
-      <td><sub><strong><a href="https://xavierwlhr.github.io/materials-data-analysis-course/docs/textbook.html#ch-6">第 6 章 试验设计（4 节）</a></strong>：区组对照、正交设计、混料设计与裂区设计<br><strong><a href="https://xavierwlhr.github.io/materials-data-analysis-course/docs/textbook.html#ch-7">第 7 章 工艺窗口（4 节）</a></strong>：二次响应面、多指标可行域与独立确认试验</sub></td>
-      <td><sub><strong><a href="https://xavierwlhr.github.io/materials-data-analysis-course/docs/cases/case03a_orthogonal_doe.html">实例三（上） 造粒正交</a></strong>：9 锅正交选主要因素并检验交互作用<br><strong><a href="https://xavierwlhr.github.io/materials-data-analysis-course/docs/cases/case03b_splitplot_anova.html">实例三（下） 烧结裂区</a></strong>：按炉间与炉内两级误差检验温度和配方<br><strong><a href="https://xavierwlhr.github.io/materials-data-analysis-course/docs/cases/case04_process_window.html">实例四 工艺窗口</a></strong>：用二次响应面划定窗口并更换原料批确认</sub></td>
+      <td align="center"><strong>03</strong><br>试验与窗口</td>
+      <td><strong><a href="https://xavierwlhr.github.io/materials-data-analysis-course/docs/textbook.html#ch-6">第 6 章 试验设计（4 节）</a></strong>：对照与区组、正交设计、混料设计与裂区设计<br><strong><a href="https://xavierwlhr.github.io/materials-data-analysis-course/docs/textbook.html#ch-7">第 7 章 工艺窗口（4 节）</a></strong>：二次响应面法、多指标可行域叠加与独立确认试验</td>
+      <td><strong><a href="https://xavierwlhr.github.io/materials-data-analysis-course/docs/cases/case03a_orthogonal_doe.html">实例三（上） 造粒正交</a></strong>：用正交试验筛选喷雾造粒主要因素，再补做对照检验交互作用<br><strong><a href="https://xavierwlhr.github.io/materials-data-analysis-course/docs/cases/case03b_splitplot_anova.html">实例三（下） 烧结裂区</a></strong>：按炉间与炉内两级误差分别检验烧结温度和配方，锁定主力配方<br><strong><a href="https://xavierwlhr.github.io/materials-data-analysis-course/docs/cases/case04_process_window.html">实例四 工艺窗口</a></strong>：用二次响应面划定多指标烧结工艺窗口，并更换新原料批确认</td>
     </tr>
     <tr>
-      <td align="center"><sub><strong>04</strong><br>预测与优化</sub></td>
-      <td><sub><strong><a href="https://xavierwlhr.github.io/materials-data-analysis-course/docs/textbook.html#ch-8">第 8 章 预测模型与验证（4 节）</a></strong>：线性回归、树模型、高斯过程与分组切分验证<br><strong><a href="https://xavierwlhr.github.io/materials-data-analysis-course/docs/textbook.html#ch-9">第 9 章 序贯与贝叶斯优化（4 节）</a></strong>：序贯试验、贝叶斯更新、约束优化与主动学习</sub></td>
-      <td><sub><strong><a href="https://xavierwlhr.github.io/materials-data-analysis-course/docs/cases/case05_trial_ml_audit.html">实例五 试产模型与排查</a></strong>：按炉次时间验收模型，对照排查强度下降<br><strong><a href="https://xavierwlhr.github.io/materials-data-analysis-course/docs/cases/case06_bayesian_opt.html">实例六 贝叶斯优化</a></strong>：4 点起步优化配方，主动学习测降温下界</sub></td>
+      <td align="center"><strong>04</strong><br>预测与优化</td>
+      <td><strong><a href="https://xavierwlhr.github.io/materials-data-analysis-course/docs/textbook.html#ch-8">第 8 章 预测模型与验证（4 节）</a></strong>：线性回归、树模型、高斯过程回归、按炉次与时间切分验证<br><strong><a href="https://xavierwlhr.github.io/materials-data-analysis-course/docs/textbook.html#ch-9">第 9 章 序贯与贝叶斯优化（4 节）</a></strong>：序贯试验、贝叶斯更新、带约束批量优化与主动学习</td>
+      <td><strong><a href="https://xavierwlhr.github.io/materials-data-analysis-course/docs/cases/case05_trial_ml_audit.html">实例五 试产模型与排查</a></strong>：按炉次和时间切分验收预警模型，通过对照试验查明强度下降原因<br><strong><a href="https://xavierwlhr.github.io/materials-data-analysis-course/docs/cases/case06_bayesian_opt.html">实例六 贝叶斯优化</a></strong>：在少量初始试验基础上优化配方，再通过主动学习探测降温下界</td>
     </tr>
   </tbody>
 </table>
