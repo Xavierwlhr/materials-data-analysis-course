@@ -44,7 +44,7 @@
       line-height: 1.6;
     }
     .course-bar-inner {
-      max-width: 960px;
+      max-width: 1020px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -65,7 +65,7 @@
     }
     .course-bar .bar-sep { color: var(--border); user-select: none; }
     .page-wrap {
-      max-width: 960px;
+      max-width: 1020px;
       margin: 0 auto;
       padding: 28px 20px 0;
     }
@@ -130,25 +130,18 @@
       font-size: 14.5px;
     }
     .start-box p:last-child { margin-bottom: 0; }
-    .tbl-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--foreground);
-      margin: 14px 0 6px;
-      text-align: center;
-    }
-    .table-wrap { width: 100%; overflow-x: auto; margin: 0 0 18px; }
+    .table-wrap { width: 100%; overflow-x: auto; margin: 0 0 14px; }
     table.pure-table {
       width: 100%;
       border-collapse: collapse;
       font-size: 13.8px;
-      line-height: 1.65;
+      line-height: 1.75;
       background: transparent;
     }
     table.pure-table th,
     table.pure-table td {
       border: 1px solid var(--border);
-      padding: 8px 10px;
+      padding: 10px 12px;
       text-align: left;
       vertical-align: top;
       background: transparent;
@@ -157,31 +150,42 @@
       font-weight: 700;
       color: var(--foreground);
       border-bottom: 1.5px solid var(--foreground);
-      text-align: center;
     }
-    table.pure-table td.center-cell { text-align: center; white-space: nowrap; }
+    table.pure-table td.stage-cell {
+      text-align: center;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+    .stage-num {
+      display: inline-block;
+      padding: 1px 7px;
+      margin-bottom: 4px;
+      border: 1px solid var(--primary);
+      border-radius: 3px;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+    .stage-name {
+      display: block;
+      font-weight: 700;
+      color: var(--foreground);
+      font-size: 14px;
+    }
+    .cell-item { margin: 0 0 8px 0; }
+    .cell-item:last-child { margin-bottom: 0; }
     table.pure-table a { color: var(--primary); text-decoration: none; font-weight: 700; }
     table.pure-table a:hover { text-decoration: underline; }
-    .case-card {
-      border: 1px solid var(--border);
+    .path-bar {
       border-left: 3px solid var(--primary);
-      border-radius: 3px;
-      padding: 12px 16px;
-      margin: 0 0 12px 0;
+      padding: 6px 14px;
+      margin: 0 0 18px;
+      font-size: 13.8px;
+      line-height: 1.75;
     }
-    .case-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-    .case-head h3 { font-size: 15.5px; margin: 0; }
-    .case-head a { color: var(--primary); text-decoration: none; font-size: 14px; font-weight: 700; }
-    .case-head a:hover { text-decoration: underline; }
-    .case-card p { font-size: 14px; margin: 0 0 6px 0; }
-    .case-card p:last-child { margin-bottom: 0; }
+    .path-bar p { margin: 0 0 4px 0; }
+    .path-bar p:last-child { margin-bottom: 0; }
     code {
       font-family: Consolas, "Courier New", monospace;
       font-size: 13px;
@@ -207,7 +211,7 @@
 
   <main class="page-wrap">
     <h1 class="hero-title">材料研发中的数据处理与分析</h1>
-    <p class="hero-sub">面向材料与工艺研发工程师、材料专业研究生的开源课程：包含 4 阶段 9 章教材、6 个氧化铝陶瓷研发仿真实例、方法选型与 AI 自检手册。</p>
+    <p class="hero-sub">面向材料与工艺研发工程师、材料专业研究生的开源课程：包含 4 阶段 9 章 37 节教材、6 项氧化铝陶瓷研发仿真实例、方法选型与 AI 自检手册。</p>
 
     <div class="synthetic-notice"><strong>数据声明：</strong>本课程配套的全部案例数据（含配方比例、供应商检测数据、烧结曲线与 120 炉试产记录）均为<strong>虚构编造的仿真教学数据</strong>，并非真实实验室或工厂实测结果，不可用于指导实际配方或生产工艺。教材正文中除文末明确标注文献出处 [1]–[3] 的少数举例数值外，其余示例数据同样均为教学虚构设定。</div>
 
@@ -219,142 +223,77 @@
 
     <h2 id="start" class="sub-heading">一、怎么开始学</h2>
     <div class="start-box">
-      <p><strong>直接阅读</strong>：先学习知识点或先阅读实例均可。点击上方「合集单页版」可在单窗口左侧目录自由切换全部 9 章教材、速查手册与 6 个实例。</p>
+      <p><strong>直接阅读</strong>：先学习知识点或先阅读实例均可。点击上方「合集单页版」可在单窗口左侧目录自由切换全部 9 章教材、速查手册与 6 项实例。</p>
       <p><strong>配合 AI 边学边问</strong>：使用支持打开本地文件夹的 AI 工具（Cursor、Claude Code、Codex、Antigravity 等）打开本课程目录后，直接输入「讲第 2.2 节」或「开始实战一」即可；使用网页聊天 AI（ChatGPT、Claude、Gemini、DeepSeek、Kimi 等）时，将根目录 <code>AI_TUTOR_PROMPT.md</code> 全文发给 AI 后提问并按提示上传对应数据即可。</p>
     </div>
 
-    <h2 id="framework" class="sub-heading">二、知识框架（4 阶段 9 章）</h2>
-    <div class="tbl-title">表 1　课程知识框架与对应工程问题</div>
+    <h2 id="framework" class="sub-heading">二、课程架构：4 阶段 9 章 37 节知识框架 × 6 项氧化铝陶瓷研发实例</h2>
     <div class="table-wrap">
       <table class="pure-table">
         <colgroup>
-          <col style="width: 15%;" /><col style="width: 21%;" /><col style="width: 36%;" /><col style="width: 28%;" />
+          <col style="width: 13%;" /><col style="width: 46%;" /><col style="width: 41%;" />
         </colgroup>
         <thead>
           <tr>
-            <th>阶段</th>
-            <th>章节</th>
-            <th>核心知识点</th>
-            <th>解决什么问题</th>
+            <th style="text-align: center;">推进阶段</th>
+            <th>自上而下：9 章 37 节知识框架</th>
+            <th>自下而上：6 项氧化铝陶瓷研发实例</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td rowspan="3" class="center-cell"><strong>第一阶段</strong><br />理解数据</td>
-            <td><a href="docs/textbook.html#ch-1">第 1 章 数据分析全景</a></td>
-            <td>比较对象、条件效应与边际效应、解释与预测的区别、四层审核法</td>
-            <td>先定清要比较什么，避免分析方向出错</td>
+            <td class="stage-cell"><span class="stage-num">01</span><span class="stage-name">理解数据</span></td>
+            <td>
+              <p class="cell-item"><a href="docs/textbook.html#ch-1">第 1 章 数据分析全景（4 节）</a>：比较对象与基准、条件效应与边际效应、解释与预测的区别、结论四层审核法，先定清问题方向再分析。</p>
+              <p class="cell-item"><a href="docs/textbook.html#ch-2">第 2 章 数据的产生（4 节）</a>：变量层次、试验单位与独立重复、测量误差、批次可比性与公共参照，分清独立炉次与同炉多根试条。</p>
+              <p class="cell-item"><a href="docs/textbook.html#ch-3">第 3 章 探索性分析（5 节）</a>：分布形态与离散程度、明细表与矩阵整理、分组比较，规范处理空白缺失、低于检出限数据与异常低值。</p>
+            </td>
+            <td>
+              <p class="cell-item"><a href="docs/cases/case01_formulation_pairing.html">实例一｜新旧配方同炉对比</a>：两配方在 4 炉中同炉烧结且炉间波动达 50 MPa；先同炉作差抵消炉间漂移，再区分炉次与单根试条两个层次。</p>
+              <p class="cell-item"><a href="docs/cases/case02_supplier_qc.html">实例二｜粉体供应商来料评估</a>：三家供应商各抽 3 批、每批 2 袋、每袋测 2 次，含缺失与低于检出限数据；按「测次 → 袋均值 → 批均值」三级汇总，避免把 12 行重复测量当成独立批次。</p>
+            </td>
           </tr>
           <tr>
-            <td><a href="docs/textbook.html#ch-2">第 2 章 数据的产生</a></td>
-            <td>变量层次、试验单位与独立重复、测量误差、批次可比性与公共参照</td>
-            <td>分清独立炉次与同炉多根试条，避免把重复测量当成独立样本</td>
+            <td class="stage-cell"><span class="stage-num">02</span><span class="stage-name">分析差异</span></td>
+            <td>
+              <p class="cell-item"><a href="docs/textbook.html#ch-4">第 4 章 统计推断（4 节）</a>：抽样分布、标准差（SD）与标准误（SE）的区别、95% 置信区间、假设检验与效应量、同炉配对比较，判断差异是真实效果还是随机波动。</p>
+              <p class="cell-item"><a href="docs/textbook.html#ch-5">第 5 章 因素效应与回归（4 节）</a>：主效应与交互作用、方差分析、线性回归与残差诊断、混杂因素与中介变量，避免把烧结后的中间结果放入原因方程。</p>
+            </td>
+            <td>
+              <p class="cell-item"><strong>实例一、二深化</strong>：以独立炉差和独立批次计算 95% 置信区间并辨析 SD 与 SE；同步剥离炉膛前后排温差，核查单根试条四项规格，防止整炉平均值达标掩盖单根线收缩率超标。</p>
+              <p class="cell-item"><strong>衔接实例三</strong>：通过双因素分析拆解主效应与交互作用，建立方差分析的误差层级概念。</p>
+            </td>
           </tr>
           <tr>
-            <td><a href="docs/textbook.html#ch-3">第 3 章 探索性分析</a></td>
-            <td>分布形态与离散度、明细表与矩阵整理、分组比较、缺失与异常值敏感性分析</td>
-            <td>建模之前理顺数据结构，规范处理缺失、删失与异常低值</td>
+            <td class="stage-cell"><span class="stage-num">03</span><span class="stage-name">试验与窗口</span></td>
+            <td>
+              <p class="cell-item"><a href="docs/textbook.html#ch-6">第 6 章 试验设计（4 节）</a>：对照、区组与随机化、全析因与正交设计、混料设计、裂区设计，用较少炉次安排试验并按正确误差层级检验整炉与炉内因素。</p>
+              <p class="cell-item"><a href="docs/textbook.html#ch-7">第 7 章 工艺窗口（4 节）</a>：二次响应面法、多指标可行域叠加、稳健设计、保守工艺边界与独立确认试验，寻找多项性能同时达标且对炉内温差不敏感的工艺窗口。</p>
+            </td>
+            <td>
+              <p class="cell-item"><a href="docs/cases/case03a_orthogonal_doe.html">实例三（上）｜喷雾造粒正交试验</a>：4 参数各 3 档共 81 种组合，先用 9 锅正交试验筛选主要因素（饱和设计误差自由度为 0 时不计算 p 值），再补做 2×2 试验定量拆分负交互作用。</p>
+              <p class="cell-item"><a href="docs/cases/case03b_splitplot_anova.html">实例三（下）｜烧结裂区方差分析</a>：每炉设定 1 个温度、炉内同摆 4 个配方；整炉温度用同温度炉间误差检验，炉内配方用炉内残差检验，锁定主力配方。</p>
+              <p class="cell-item"><a href="docs/cases/case04_process_window.html">实例四｜划定烧结工艺窗口</a>：做 11 炉二次响应面试验，严格分开烧结前可控参数与烧结后性能，用带 95% 预测区间的多指标叠加图划定窗口，并设计覆盖中心重复、更换新原料批次与上下边界的 4 炉确认试验。</p>
+            </td>
           </tr>
           <tr>
-            <td rowspan="2" class="center-cell"><strong>第二阶段</strong><br />分析差异</td>
-            <td><a href="docs/textbook.html#ch-4">第 4 章 统计推断</a></td>
-            <td>抽样分布、标准差与标准误的区别、置信区间、假设检验与效应量、同炉配对比较</td>
-            <td>判断配方或工艺差异是真实效果还是随机波动，抵消炉间漂移</td>
-          </tr>
-          <tr>
-            <td><a href="docs/textbook.html#ch-5">第 5 章 因素效应与回归</a></td>
-            <td>主效应与交互作用、方差分析、线性回归与残差诊断、混杂因素与中介变量</td>
-            <td>拆开多因素影响，避免把烧结后的中间结果放入原因方程</td>
-          </tr>
-          <tr>
-            <td rowspan="2" class="center-cell"><strong>第三阶段</strong><br />试验设计与优化</td>
-            <td><a href="docs/textbook.html#ch-6">第 6 章 试验设计</a></td>
-            <td>对照、区组与随机化、全析因与正交设计、混料设计、裂区设计</td>
-            <td>用较少炉次安排对照试验，并按正确误差层级检验整炉与炉内因素</td>
-          </tr>
-          <tr>
-            <td><a href="docs/textbook.html#ch-7">第 7 章 工艺窗口</a></td>
-            <td>二次响应面法、多目标可行域叠加、稳健设计、保守工艺边界与独立确认试验</td>
-            <td>找到多项性能同时达标、且对炉内温差不敏感的烧结温度与时间窗口</td>
-          </tr>
-          <tr>
-            <td rowspan="2" class="center-cell"><strong>第四阶段</strong><br />预测与序贯优化</td>
-            <td><a href="docs/textbook.html#ch-8">第 8 章 预测模型与验证</a></td>
-            <td>线性回归、树模型、高斯过程回归、按炉次与时间切分验证、模型解释与外推风险</td>
-            <td>验收 AI 给出的预测模型，识破数据泄漏与历史未见工况下的外推失效</td>
-          </tr>
-          <tr>
-            <td><a href="docs/textbook.html#ch-9">第 9 章 序贯与贝叶斯优化</a></td>
-            <td>序贯试验设计、贝叶斯定理与更新、带约束批量优化、主动学习探测可行域边界</td>
-            <td>仅凭极少初始试验点边烧边选下一炉，并用最少炉次测清降温边界</td>
+            <td class="stage-cell"><span class="stage-num">04</span><span class="stage-name">预测与优化</span></td>
+            <td>
+              <p class="cell-item"><a href="docs/textbook.html#ch-8">第 8 章 预测模型与验证（4 节）</a>：线性回归、决策树与集成模型、高斯过程回归、按炉次与时间顺序切分验证、模型解释与外推风险，识破数据泄漏与未见工况下的外推失效。</p>
+              <p class="cell-item"><a href="docs/textbook.html#ch-9">第 9 章 序贯与贝叶斯优化（4 节）</a>：序贯试验设计、贝叶斯定理与后验更新、带约束批量优化、主动学习探测可行域边界，用极少初始试验点边做边选下一炉。</p>
+            </td>
+            <td>
+              <p class="cell-item"><a href="docs/cases/case05_trial_ml_audit.html">实例五｜120 炉试产预警模型与异常排查</a>：对比随机切分造成的同炉数据泄漏、整炉留出与按生产顺序前向时间切分，结合基线对比与参数越界人工核查验收模型；明确树模型解释仅缩小排查范围，通过 2×2 裂区对照试验查实连续 4 炉抗弯强度大幅下降的根本原因。</p>
+              <p class="cell-item"><a href="docs/cases/case06_bayesian_opt.html">实例六｜小样本约束贝叶斯优化</a>：175 个候选组合仅从 4 个初始点起步、每轮受限于 2 炉 4 组，结合高斯过程回归、带约束期望改进（cEI）与防过烧约束迭代寻优；达标后切换为主动学习分步探测降温下界，最后进行独立重复烧结确认。</p>
+            </td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <h2 id="cases" class="sub-heading">三、6 个氧化铝陶瓷研发实例</h2>
-
-    <div class="case-card">
-      <div class="case-head">
-        <h3>实例一：新旧配方同炉对比与单件规格核查</h3>
-        <a href="docs/cases/case01_formulation_pairing.html">查看完整分析 →</a>
-      </div>
-      <p><strong>场景：</strong>新旧两个配方在 4 炉中同炉烧结，炉间波动高达 50 MPa，需要判断新配方抗弯强度是否确实更高，以及能否进入下一轮。</p>
-      <p><strong>方法与重点：</strong>先在每炉内部相减抵消炉间漂移，再以 4 个独立炉差计算配对 95% 置信区间；同步剥离炉膛前后排温差，并核查单根试条的四项规格，避免整炉均值达标掩盖单根线收缩率超标。</p>
-    </div>
-
-    <div class="case-card">
-      <div class="case-head">
-        <h3>实例二：三家氧化铝粉体供应商来料评估</h3>
-        <a href="docs/cases/case02_supplier_qc.html">查看完整分析 →</a>
-      </div>
-      <p><strong>场景：</strong>三家粉体供应商各抽取 3 批原料、每批 2 袋、每袋测 2 次，表中夹杂空白缺失、低于检出限（&lt;0.10）和单点异常低值，需要选定主要供应商与备选供应商。</p>
-      <p><strong>方法与重点：</strong>严格按「测次 → 袋均值 → 批均值」三级汇总，以每家 3 个独立批次计算置信区间；展示把 12 行测量值直接当独立样本会如何反转供应商结论，并辨析标准差（SD）与标准误（SE）。</p>
-    </div>
-
-    <div class="case-card">
-      <div class="case-head">
-        <h3>实例三（上）：喷雾造粒正交初筛与 2×2 交互拆分</h3>
-        <a href="docs/cases/case03a_orthogonal_doe.html">查看完整分析 →</a>
-      </div>
-      <p><strong>场景：</strong>喷雾造粒有 4 个参数、各 3 档（共 81 种组合），先用 9 锅正交试验筛选主要因素，再对前两名主要因素补做 2×2 试验定量拆分交互作用。</p>
-      <p><strong>方法与重点：</strong>识别饱和正交表误差自由度为 0 时不得计算 p 值与置信区间，核对理论最优组合是否实测，并通过 2×2 试验测出负交互效应。</p>
-    </div>
-
-    <div class="case-card">
-      <div class="case-head">
-        <h3>实例三（下）：烧结「温度 × 配方」裂区方差分析</h3>
-        <a href="docs/cases/case03b_splitplot_anova.html">查看完整分析 →</a>
-      </div>
-      <p><strong>场景：</strong>每炉只能设定 1 个烧结温度，炉内同时摆放 4 个配方（裂区结构），需要分别检验温度、配方与交互效应，锁定主力配方。</p>
-      <p><strong>方法与重点：</strong>区分两级误差分母——整炉温度用同温度炉间误差检验，炉内配方用炉内残差检验，避免误用小误差分母导致整炉因素 F 值偏高。</p>
-    </div>
-
-    <div class="case-card">
-      <div class="case-head">
-        <h3>实例四：锁定主力配方后确定烧结工艺窗口</h3>
-        <a href="docs/cases/case04_process_window.html">查看完整分析 →</a>
-      </div>
-      <p><strong>场景：</strong>对主力配方在 1515–1595 ℃ 和保温 1–3 h 范围内做 11 炉响应面试验（另附 1 炉历史过烧开裂记录），需要确定强度、密度、收缩率同时达标的窗口并设计 4 炉独立确认试验。</p>
-      <p><strong>方法与重点：</strong>将烧结前可控参数与烧结后性能严格分开，避免把烧结后相对密度放进强度方程导致系数符号反转；用二次响应面与双纵轴多指标叠加图（含 95% 预测带）划定保守窗口，并设计覆盖中心重复、换新原料批与上下边界的独立确认炉。</p>
-    </div>
-
-    <div class="case-card">
-      <div class="case-head">
-        <h3>实例五：120 炉试产预警模型验收与连续 4 炉强度下降排查</h3>
-        <a href="docs/cases/case05_trial_ml_audit.html">查看完整分析 →</a>
-      </div>
-      <p><strong>场景：</strong>试产台账共 120 炉（360 根试条），需要建立出炉后、测试强度前的预警模型，同时查明后期连续 4 炉抗弯强度大幅下降的根本原因。</p>
-      <p><strong>方法与重点：</strong>对比按 360 行随机切分造成的同炉数据泄漏、整炉留出与按生产顺序前向时间切分，结合基线对比与输入越界人工核查决定能否上线；明确决策树路径分解与 SHAP 仅用于缩小排查范围，最后通过 2×2 裂区对照试验定量拆解粗粉与高露点的负交互作用。</p>
-    </div>
-
-    <div class="case-card">
-      <div class="case-head">
-        <h3>实例六：仅 4 个点起步的约束贝叶斯优化与降温边界验证</h3>
-        <a href="docs/cases/case06_bayesian_opt.html">查看完整分析 →</a>
-      </div>
-      <p><strong>场景：</strong>同时调节烧结温度、MgO 与 SiO₂ 含量（175 个候选组合），每轮最多烧 2 炉、共 4 个组合，首轮仅 4 个实测点，需要先找到高强度达标配方，再验证能否进一步降低烧结温度。</p>
-      <p><strong>方法与重点：</strong>从贝叶斯定理出发推导高斯过程回归（GPR）的后验均值与标准差，结合带约束期望改进（cEI）和批量虚拟填充选点，加入防过烧约束并在实测后清除虚拟点；达标后切换为主动学习分步探测降温下界，最后进行独立重复烧结确认。</p>
+    <div class="path-bar">
+      <p><strong>学习路径：</strong>自上而下（先建知识框架打基础）｜自下而上（从实际研发问题反查章节）｜按自身进度自由安排</p>
+      <p><strong>使用方式：</strong>浏览器在线或离线打开网页（含单页合集版、8 项 AI 自检清单与 31 张核心概念卡）｜配网页聊天 AI 互动｜配代码型 AI 本地复算</p>
     </div>
 
     <p class="foot-note">
