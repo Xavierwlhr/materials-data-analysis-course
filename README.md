@@ -10,7 +10,7 @@
 
 先学知识点，或先从具体实例入手都可以。
 
-1. **直接看网页**：点击在线访问 [课程主页](https://xavierwlhr.github.io/materials-data-analysis-course/) 或 [单页合集版](https://xavierwlhr.github.io/materials-data-analysis-course/all_in_one_reader.html)（左侧目录一键切换全部 9 章教材、速查手册与 6 项实例）；也可以点此 [一键下载整套课程 ZIP](https://github.com/Xavierwlhr/materials-data-analysis-course/archive/refs/heads/main.zip)（或点击仓库文件列表右上角绿色按钮 **`<> Code` → `Download ZIP`**），解压后离线双击打开 [`all_in_one_reader.html`](./all_in_one_reader.html) 或 [`index.html`](./index.html)。
+1. **直接阅读 HTML 版本**：点击在线打开 [课程主页](https://xavierwlhr.github.io/materials-data-analysis-course/) 或 [单页合集版](https://xavierwlhr.github.io/materials-data-analysis-course/all_in_one_reader.html)（左侧目录一键切换全部 9 章教材、速查手册与 6 项实例）；也可以点此 [一键下载整套课程 ZIP](https://github.com/Xavierwlhr/materials-data-analysis-course/archive/refs/heads/main.zip)（或点击仓库文件列表右上角绿色按钮 **`<> Code` → `Download ZIP`**），解压后用浏览器离线双击打开本地 [`all_in_one_reader.html`](./all_in_one_reader.html) 或 [`index.html`](./index.html)。
 2. **配合 AI 边学边问（还原实际互动方式）**：
    - **支持打开本地文件夹的 AI（如 Cursor、Claude Code、Codex、Antigravity 等）**：用工具打开本课程文件夹，工具会自动读取 `AGENTS.md` 中的教学规则与数据目录，直接输入「讲第 2.2 节」或「开始实战一」即可。
    - **网页聊天 AI（如 ChatGPT、Claude、Gemini、DeepSeek、Kimi 等）**：将 [`AI_TUTOR_PROMPT.md`](./AI_TUTOR_PROMPT.md) 全文复制发给 AI 后直接提问；练习具体案例时，按 AI 提示上传 `data/student_data/` 中的对应数据表即可。
@@ -78,7 +78,7 @@
 </table>
 
 > **学习路径**：自上而下（先建知识框架打基础）｜自下而上（从实际研发问题反查章节）｜按自身进度自由安排  
-> **使用方式**：浏览器在线或离线打开网页（含单页合集版、[方法选型与 AI 8 项自检清单、31 张核心概念卡](https://xavierwlhr.github.io/materials-data-analysis-course/docs/handbook.html)）｜配网页聊天 AI 互动｜配代码型 AI 本地复算
+> **使用方式**：浏览器在线或离线打开 HTML 版本（含单页合集版、[方法选型与 AI 8 项自检清单、31 张核心概念卡](https://xavierwlhr.github.io/materials-data-analysis-course/docs/handbook.html)）｜配网页聊天 AI 互动｜配代码型 AI 本地复算
 
 ---
 
