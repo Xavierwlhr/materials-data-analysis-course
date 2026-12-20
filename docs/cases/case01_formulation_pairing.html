@@ -227,12 +227,24 @@
       color: var(--border);
       user-select: none;
     }
+
+    .synthetic-notice {
+      margin: 10px 0 16px;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-left: 3px solid #b54708;
+      border-radius: 3px;
+      font-size: 13.8px;
+      line-height: 1.7;
+      color: var(--foreground);
+      background: color-mix(in srgb, #b54708 7%, var(--background));
+    }
   </style>
 </head>
 <body>
   <div class="course-bar" aria-label="课程文件快速切换">
     <div class="course-bar-inner">
-      <a href="../../index.html" data-doc-key="home">首页</a> <span class="bar-sep">|</span> <a href="../../all_in_one_reader.html" data-doc-key="aio">合集单页版</a> <span class="bar-sep">|</span> <a href="../../docs/handbook.html" data-doc-key="hb">速查手册</a> <span class="bar-sep">|</span> <a href="../../docs/textbook.html" data-doc-key="tb">全书 9 章精讲</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case01_formulation_pairing.html" data-doc-key="s1" class="active-doc">实战一·配方</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case02_supplier_qc.html" data-doc-key="s2">实战二·造粒</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case03a_orthogonal_doe.html" data-doc-key="s3a">实战三上·正交</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case03b_splitplot_anova.html" data-doc-key="s3b">实战三下·裂区</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case04_process_window.html" data-doc-key="s4">实战四·窗口</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case05_trial_ml_audit.html" data-doc-key="s5">实战五·试产</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case06_bayesian_opt.html" data-doc-key="s6">实战六·优化</a>
+      <a href="../../index.html" data-doc-key="home">首页</a> <span class="bar-sep">|</span> <a href="../../all_in_one_reader.html" data-doc-key="aio">合集单页版</a> <span class="bar-sep">|</span> <a href="../../docs/handbook.html" data-doc-key="hb">速查手册</a> <span class="bar-sep">|</span> <a href="../../docs/textbook.html" data-doc-key="tb">全书 9 章精讲</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case01_formulation_pairing.html" data-doc-key="s1" class="active-doc">实战一·配方</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case02_supplier_qc.html" data-doc-key="s2">实战二·造粒</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case03a_orthogonal_doe.html" data-doc-key="s3a">实战三（上）·正交</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case03b_splitplot_anova.html" data-doc-key="s3b">实战三（下）·裂区</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case04_process_window.html" data-doc-key="s4">实战四·窗口</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case05_trial_ml_audit.html" data-doc-key="s5">实战五·试产</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case06_bayesian_opt.html" data-doc-key="s6">实战六·优化</a>
     </div>
   </div>
   <nav class="sticky-nav">
@@ -252,17 +264,19 @@
   <div class="container">
     <h1>实战一｜研发配方初筛对比（新配方 vs 旧配方）</h1>
     <p class="kw-subtitle"><strong>核心知识点：</strong>炉内与炉间两级波动 ｜ 5 项波动指标（极差/SD/CV/IQR/SE） ｜ 同炉配对比较与 95% 置信区间 ｜ 自由度 df ｜ 炉位剥离 ｜ 逐炉剔除稳健性 ｜ 单件四项规格核查</p>
-    <p class="subtitle">实战精解：配套原始数据为 <code>data/student_data/03a_case01_formulation_pairing.csv</code>（4 炉 24 根试条，1568 ℃）；建议先尝试向 AI 提出分析思路，再对照下方分步推导与核验结果。</p>
+    <p class="subtitle">案例解析：配套原始数据为 <code>data/student_data/03_rd_sintering_specimens.csv</code>（筛选 <code>2A_Block_Paired</code>）；建议先尝试向 AI 提出分析思路，再对照下方分步推导与核验结果。</p>
+    <div class="synthetic-notice"><strong>数据声明：</strong>本实战中的全部配方配比、供应商数据、工艺参数、烧结曲线与测试数值均为<strong>虚构编造的仿真教学数据</strong>（由脚本按教学模型生成），并非真实实验室或工厂实测结果，仅用于数据分析方法训练，不可用于指导实际材料配方或生产工艺。</div>
+
 
     <h2 id="scenario" class="sub-heading">一、试验背景与待解决的问题</h2>
     <div class="meta-box">
-      <strong>试验条件</strong>：氧化铝陶瓷配方初筛阶段，将<strong>旧配方</strong>（原表编码 S0）与<strong>新配方</strong>（原表编码 F3）同炉烧结 4 炉（设定 1568 ℃、保温 2 h、升温 5 ℃/min，使用粉商 A 原料）。下一轮试验仅有 1 炉、4 个配方位。<br />
+      <strong>试验条件</strong>：氧化铝陶瓷配方初筛阶段，将<strong>旧配方</strong>（原表编码 S0）与<strong>新配方</strong>（原表编码 F3）同炉烧结 4 炉（设定 1568 ℃、保温 2 h、升温 5 ℃/min，使用粉体供应商 A 原料）。下一轮试验仅有 1 炉、4 个配方试验位。<br />
       <strong>四项规格要求</strong>：抗弯强度 ≥ 400 MPa、相对密度 ≥ 98.0%、线收缩率 16.0%–18.0%、烧结温度 ≤ 1600 ℃。<br />
-      <strong>核心分析问题</strong>：如何利用这 4 炉 24 根试条数据，拆清炉内与炉间两级波动，排除炉间漂移与炉位不平衡的影响，并确认是否应将新配方纳入下一轮试验。
+      <strong>核心分析问题</strong>：如何利用这 4 炉 24 根试条数据，分别量化炉内与炉间两级波动，排除炉间漂移与炉位不平衡的影响，并确认是否应将新配方纳入下一轮试验。
     </div>
 
     <h2 id="raw-data" class="sub-heading">二、原始数据（节选自 03_rd_sintering_specimens.csv）</h2>
-    <p class="note-foot">以下为 <code>03a_case01_formulation_pairing.csv</code> 中旧配方（S0）与新配方（F3）的全部 24 条原始记录。</p>
+    <p class="note-foot">原文件共 182 行（含多个研发阶段）；以下为 2A_Block_Paired 阶段中旧配方与新配方的全部 24 条原始记录。</p>
 
     <div class="tbl-title">表 1　2A 阶段旧配方与新配方原始试条测试记录（共 24 根）</div>
     <div class="legend-bar">
@@ -324,10 +338,10 @@
 
     <p><strong>发给计算 AI 的第 1 步指令模板</strong>：</p>
     <div class="meta-box" style="border-left-color: var(--border);">
-      读取 <code>03a_case01_formulation_pairing.csv</code>（含 <code>S0</code> 和 <code>F3</code> 全部 24 条记录）。请用 Python 输出：① 原表行数、筛后行数、缺失值与重复项；② 按炉次和配方统计试条数及前排/后排分布；③ 分别计算强度、密度、收缩的炉内试条标准差与炉间均值标准差；④ 逐炉并列输出三项指标均值，检查强度跨炉上升时密度与收缩是否同步变化。
+      读取 <code>03_rd_sintering_specimens.csv</code>，只筛选 <code>2A_Block_Paired</code> 中的 <code>S0</code> 和 <code>F3</code>。请用 Python 输出：① 原表行数、筛选后的行数、缺失值与重复项；② 按炉次和配方统计试条数及前排/后排分布；③ 分别计算强度、密度、收缩的炉内试条标准差与炉间均值标准差；④ 逐炉并列输出三项指标均值，检查强度跨炉上升时密度与收缩是否同步变化。
     </div>
 
-    <div class="tbl-title">表 2　三项指标的两级波动拆解（Python 实跑）</div>
+    <div class="tbl-title">表 2　三项指标的两级波动拆解（Python 实际计算结果）</div>
     <div class="table-wrap">
       <table class="pure-table">
         <colgroup>
@@ -358,14 +372,14 @@
           </tr>
         </thead>
         <tbody>
-          <tr><td>RD-F01（03-02）</td><td class="tint-peach">1前 + 2后</td><td class="tint-blue">2前 + 1后</td><td>387.07</td><td>398.70</td><td>17.24%</td><td>17.84%</td></tr>
-          <tr><td>RD-F02（03-05）</td><td class="tint-peach">1前 + 2后</td><td class="tint-blue">2前 + 1后</td><td>401.57</td><td>408.83</td><td>17.25%</td><td>17.86%</td></tr>
-          <tr><td>RD-F03（03-09）</td><td class="tint-peach">1前 + 2后</td><td class="tint-blue">2前 + 1后</td><td>421.03</td><td>436.77</td><td>17.26%</td><td>17.90%</td></tr>
-          <tr><td>RD-F04（03-12）</td><td class="tint-peach">1前 + 2后</td><td class="tint-blue">2前 + 1后</td><td>436.37</td><td>450.03</td><td>17.29%</td><td>17.84%</td></tr>
+          <tr><td>RD-F01（03-02）</td><td class="tint-peach">1 根前排 + 2 根后排</td><td class="tint-blue">2 根前排 + 1 根后排</td><td>387.07</td><td>398.70</td><td>17.24%</td><td>17.84%</td></tr>
+          <tr><td>RD-F02（03-05）</td><td class="tint-peach">1 根前排 + 2 根后排</td><td class="tint-blue">2 根前排 + 1 根后排</td><td>401.57</td><td>408.83</td><td>17.25%</td><td>17.86%</td></tr>
+          <tr><td>RD-F03（03-09）</td><td class="tint-peach">1 根前排 + 2 根后排</td><td class="tint-blue">2 根前排 + 1 根后排</td><td>421.03</td><td>436.77</td><td>17.26%</td><td>17.90%</td></tr>
+          <tr><td>RD-F04（03-12）</td><td class="tint-peach">1 根前排 + 2 根后排</td><td class="tint-blue">2 根前排 + 1 根后排</td><td>436.37</td><td>450.03</td><td>17.29%</td><td>17.84%</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="note-foot"><strong>关键观察</strong>：① 4 炉相对密度均超过 99%，收缩稳定在 17.25% 与 17.86% 附近，但强度同步上升约 50 MPa，说明跨炉漂移并非致密度变化所致，需复核气氛、冷却残余应力及磨抛/测试机状态记录；② <strong>炉位不对称</strong>：每炉旧配方为 1 前 2 后、新配方为 2 前 1 后，需做同炉位剥离验证；③ <strong>收缩超限</strong>：新配方在 RD-F02 后排出现单件 18.07%（超过 18.0% 上限），RD-F01 后排达到 18.00%。</p>
+    <p class="note-foot"><strong>关键观察</strong>：① 4 炉相对密度均超过 99%，收缩稳定在 17.25% 与 17.86% 附近，但强度同步上升约 50 MPa，说明跨炉漂移并非致密度变化所致，需复核气氛、冷却残余应力及磨抛/测试机状态记录；② <strong>炉位不对称</strong>：每炉旧配方为 1 根前排与 2 根后排、新配方为 2 根前排与 1 根后排，需做同炉位剥离验证；③ <strong>收缩超限</strong>：新配方在 RD-F02 后排出现单件 18.07%（超过 18.0% 上限），RD-F01 后排达到 18.00%。</p>
 
     <div id="fluct-guide" class="supp-block">
       <div class="supp-title">知识补充：衡量波动的 5 个常用指标与选型对照</div>
@@ -410,7 +424,7 @@
             </marker>
           </defs>
           <rect x="20" y="10" width="720" height="60" rx="6" fill="var(--tint-peach)" stroke="#b54708" stroke-width="1.8" />
-          <text x="380" y="36" text-anchor="middle" font-size="17" font-weight="700" fill="#b54708">终点问题：新配方强度是否高于旧配方，以及下批复烧是否稳定</text>
+          <text x="380" y="36" text-anchor="middle" font-size="17" font-weight="700" fill="#b54708">终点问题：新配方强度是否高于旧配方，以及下一批次重复烧结是否稳定</text>
           <text x="380" y="58" text-anchor="middle" font-size="14.5" fill="var(--muted-foreground)">仅有 4 炉样本，仅看平均差 +12.08 MPa 不足以判断抽样波动</text>
           <line x1="380" y1="70" x2="380" y2="98" stroke="var(--primary)" stroke-width="2" marker-end="url(#arr-d)" />
           <text x="394" y="89" font-size="14.5" font-weight="700" fill="var(--primary)">倒推第 1 层：直接决策判据</text>
@@ -437,7 +451,7 @@
           <text x="394" y="415" font-size="14.5" font-weight="700" fill="var(--primary)">倒推第 4 层：构建 4 个独立单炉差值</text>
           <rect x="20" y="428" width="720" height="96" rx="6" fill="var(--tint-blue)" stroke="var(--primary)" stroke-width="1.8" />
           <text x="40" y="456" font-size="15.5" font-weight="700" fill="var(--primary)">同炉配对相减：抵消 50 MPa 的炉间系统漂移</text>
-          <text x="40" y="483" font-size="15" fill="var(--foreground)">单炉差值 dᵢ = 新配方炉均 − 旧配方炉均 → [+11.63, +7.27, +15.73, +13.67] MPa</text>
+          <text x="40" y="483" font-size="15" fill="var(--foreground)">单炉差值 dᵢ = 新配方炉均值 − 旧配方炉均值 → [+11.63, +7.27, +15.73, +13.67] MPa</text>
           <text x="40" y="509" font-size="14" fill="var(--muted-foreground)">4 炉平均差 d̄ = +12.08 MPa（同炉位剥离后：仅前排 +10.63，仅后排 +10.41 MPa）</text>
         </svg>
       </div>
@@ -464,7 +478,7 @@
         </div>
         <div class="eq-num">(1-1)</div>
       </div>
-      <p class="eq-desc">式中：dᵢ 为第 i 炉内新配方炉均与旧配方炉均之差（MPa），同炉相减可抵消 50 MPa 的炉间系统漂移；d̄ 为 n = 4 个独立炉次差值的平均差（MPa）。</p>
+      <p class="eq-desc">式中：dᵢ 为第 i 炉内新配方炉均值与旧配方炉均值之差（MPa），同炉相减可抵消 50 MPa 的炉间系统漂移；d̄ 为 n = 4 个独立炉次差值的平均差（MPa）。</p>
 
       <p><strong>第二步：确定自由度并计算差值样本标准差</strong></p>
       <div class="eq-row">
@@ -514,7 +528,7 @@
       <p class="eq-desc" style="margin-bottom: 0;">式中：SE 为平均差的标准误（MPa）；t_{0.025, df=3} = 3.182 为双侧 95% 置信水平、自由度 3 的 t 分布临界值；95% CI 全部大于 0（下限 +6.32 MPa &gt; 0），表明在当前试验条件下新配方强度高于旧配方。若不配对直接比较两配方 4 炉均值，50 MPa 炉间漂移未被抵消，区间会扩大至 [−27.35, +51.50] MPa（跨过 0，无法区分差异）。</p>
     </div>
 
-    <div class="tbl-title">表 5　新配方与旧配方分炉配对差值及同炉位剥离结果（Python 实跑）</div>
+    <div class="tbl-title">表 5　新配方与旧配方分炉配对差值及同炉位剥离结果（Python 实际计算结果）</div>
     <div class="table-wrap">
       <table class="pure-table">
         <thead>
@@ -532,18 +546,18 @@
         </tbody>
       </table>
     </div>
-    <p class="note-foot"><strong>核查要点</strong>：① 第 1 炉手核：旧配方 = (381.4 + 389.0 + 390.8) ÷ 3 = 387.07，新配方 = (394.2 + 402.1 + 399.8) ÷ 3 = 398.70，差值 = +11.63 MPa；② 炉位剥离后，仅前排平均差 +10.63 MPa、仅后排 +10.41 MPa，说明 +12.08 MPa 中约 1.5 MPa 来自炉位不对称，扣除后新配方仍高约 10.5 MPa；③ 审核 AI 输出时须核对自由度 df = 3（以 4 炉差值为单位，而非 12 根试条）。</p>
+    <p class="note-foot"><strong>核查要点</strong>：① 第 1 炉手工复核：旧配方 = (381.4 + 389.0 + 390.8) ÷ 3 = 387.07，新配方 = (394.2 + 402.1 + 399.8) ÷ 3 = 398.70，差值 = +11.63 MPa；② 炉位剥离后，仅前排平均差 +10.63 MPa、仅后排 +10.41 MPa，说明 +12.08 MPa 中约 1.5 MPa 来自炉位不对称，扣除后新配方仍高约 10.5 MPa；③ 审核 AI 输出时须核对自由度 df = 3（以 4 炉差值为单位，而非 12 根试条）。</p>
 
     <h2 id="step3-result" class="sub-heading">五、第 3 步：稳健性核查、单件规格核对与最终决策</h2>
 
     <div class="meta-box">
       <strong>决策前 3 项必须核查的风险</strong><br />
-      1. <strong>单一炉次依赖核查</strong>：每次剔除 1 整炉、用剩余 3 炉重算平均差（共 4 次），检验改善是否仅由个别炉次拉动。<br />
-      2. <strong>单件四项规格核对</strong>：按客户端单件验收标准逐根检查四项规格，防止炉均值合格掩盖单件超限。<br />
+      1. <strong>单一炉次依赖核查</strong>：每次剔除 1 整炉、用剩余 3 炉重算平均差（共 4 次），检验改善是否仅由个别炉次主导。<br />
+      2. <strong>单件四项规格核对</strong>：按客户端单件验收标准逐根检查四项规格，防止单炉均值达标掩盖单件超限。<br />
       3. <strong>推广边界核查</strong>：检查表内是否包含多个独立原料粉批与配料批，明确结论适用范围。
     </div>
 
-    <div class="tbl-title">表 6　逐炉剔除稳定性检查与单件四项规格通过明细（Python 实跑）</div>
+    <div class="tbl-title">表 6　逐炉剔除稳定性检查与单件四项规格通过明细（Python 实际计算结果）</div>
     <div class="table-wrap">
       <table class="pure-table">
         <colgroup>
@@ -551,7 +565,7 @@
         </colgroup>
         <thead>
           <tr>
-            <th>剔除的炉次</th><th>剩 3 炉平均差</th><th>稳定性判断</th>
+            <th>剔除的炉次</th><th>剩余 3 炉平均差值</th><th>稳定性判断</th>
             <th class="left-cell">单件四项规格未通过明细（各 12 根）</th>
           </tr>
         </thead>
@@ -573,10 +587,10 @@
 
     <div class="meta-box" style="border-left-color: #2e7d32;">
       <strong>实战一最终决策</strong><br />
-      1. <strong>已确认事实</strong>：在 1568 ℃、2 h、粉商 A 原料下，新配方（F3）强度高于旧配方约 10.5–12.1 MPa，且 4 炉方向一致；但新配方线收缩率均值达 17.86%，后排单件已超 18.0% 上限（18.07%），尺寸余量不足。<br />
+      1. <strong>已确认事实</strong>：在 1568 ℃、2 h、粉体供应商 A 原料下，新配方（F3）强度高于旧配方约 10.5–12.1 MPa，且 4 炉方向一致；但新配方线收缩率均值达 17.86%，后排单件已超 18.0% 上限（18.07%），尺寸余量不足。<br />
       2. <strong>主要不确定来源</strong>：炉间漂移约 50 MPa（需核查气氛与制样记录）、两配方炉位不对称、缺少独立原料粉批与配料批信息。<br />
-      3. <strong>下一炉安排</strong>：在 1568 ℃ 条件下不优先将收缩接近上限的 F3 作为主力；若继续评估 F3，下一轮应降低烧结温度或调整生坯密度使收缩回落至 17.0% 附近，并执行前后排对称布位、换用新原料粉批、保留旧配方同炉对照。<br />
-      4. <strong>调整决定的条件</strong>：降温后若收缩稳定落在 16.5%–17.5% 且新粉批同炉强度持续高于 400 MPa，则可重新纳入主力候选。
+      3. <strong>下一炉安排</strong>：在 1568 ℃ 条件下不优先将收缩接近上限的 F3 作为主力；若继续评估 F3，下一轮应降低烧结温度或调整生坯密度使收缩回落至 17.0% 附近，并执行前后排对称摆放、换用新原料粉批、保留旧配方同炉对照。<br />
+      4. <strong>调整决定的条件</strong>：降温后若收缩稳定落在 16.5%–17.5% 且新原料粉体批次同炉强度持续高于 400 MPa，则可重新纳入主力候选。
     </div>
     <div style="margin-top:28px; padding-top:14px; border-top:1px solid var(--border); display:flex; flex-wrap:wrap; gap:16px; font-size:14px;"><span><a href="../../index.html">← 返回课程首页</a></span><span><a href="../handbook.html">速查手册与 8 项自检</a></span><span><a href="case02_supplier_qc.html">下一实战：实战二｜供应商造粒评估</a></span></div>
   </div>

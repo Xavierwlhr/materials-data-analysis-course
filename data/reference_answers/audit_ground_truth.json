@@ -7,7 +7,6 @@
       "01_granulation_batches.csv",
       "02_formulations_master.csv",
       "03_rd_sintering_specimens.csv",
-      "03a_case01_formulation_pairing.csv",
       "04_bo_round1_config.json",
       "04_bo_round1_visible.csv",
       "05_trial_production_120runs.csv",

@@ -632,12 +632,24 @@
       color: var(--border);
       user-select: none;
     }
+
+    .synthetic-notice {
+      margin: 10px 0 16px;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-left: 3px solid #b54708;
+      border-radius: 3px;
+      font-size: 13.8px;
+      line-height: 1.7;
+      color: var(--foreground);
+      background: color-mix(in srgb, #b54708 7%, var(--background));
+    }
   </style>
 </head>
 <body>
   <div class="course-bar" aria-label="课程文件快速切换">
     <div class="course-bar-inner">
-      <a href="../index.html" data-doc-key="home">首页</a> <span class="bar-sep">|</span> <a href="../all_in_one_reader.html" data-doc-key="aio">合集单页版</a> <span class="bar-sep">|</span> <a href="../docs/handbook.html" data-doc-key="hb">速查手册</a> <span class="bar-sep">|</span> <a href="../docs/textbook.html" data-doc-key="tb" class="active-doc">全书 9 章精讲</a> <span class="bar-sep">|</span> <a href="../docs/cases/case01_formulation_pairing.html" data-doc-key="s1">实战一·配方</a> <span class="bar-sep">|</span> <a href="../docs/cases/case02_supplier_qc.html" data-doc-key="s2">实战二·造粒</a> <span class="bar-sep">|</span> <a href="../docs/cases/case03a_orthogonal_doe.html" data-doc-key="s3a">实战三上·正交</a> <span class="bar-sep">|</span> <a href="../docs/cases/case03b_splitplot_anova.html" data-doc-key="s3b">实战三下·裂区</a> <span class="bar-sep">|</span> <a href="../docs/cases/case04_process_window.html" data-doc-key="s4">实战四·窗口</a> <span class="bar-sep">|</span> <a href="../docs/cases/case05_trial_ml_audit.html" data-doc-key="s5">实战五·试产</a> <span class="bar-sep">|</span> <a href="../docs/cases/case06_bayesian_opt.html" data-doc-key="s6">实战六·优化</a>
+      <a href="../index.html" data-doc-key="home">首页</a> <span class="bar-sep">|</span> <a href="../all_in_one_reader.html" data-doc-key="aio">合集单页版</a> <span class="bar-sep">|</span> <a href="../docs/handbook.html" data-doc-key="hb">速查手册</a> <span class="bar-sep">|</span> <a href="../docs/textbook.html" data-doc-key="tb" class="active-doc">全书 9 章精讲</a> <span class="bar-sep">|</span> <a href="../docs/cases/case01_formulation_pairing.html" data-doc-key="s1">实战一·配方</a> <span class="bar-sep">|</span> <a href="../docs/cases/case02_supplier_qc.html" data-doc-key="s2">实战二·造粒</a> <span class="bar-sep">|</span> <a href="../docs/cases/case03a_orthogonal_doe.html" data-doc-key="s3a">实战三（上）·正交</a> <span class="bar-sep">|</span> <a href="../docs/cases/case03b_splitplot_anova.html" data-doc-key="s3b">实战三（下）·裂区</a> <span class="bar-sep">|</span> <a href="../docs/cases/case04_process_window.html" data-doc-key="s4">实战四·窗口</a> <span class="bar-sep">|</span> <a href="../docs/cases/case05_trial_ml_audit.html" data-doc-key="s5">实战五·试产</a> <span class="bar-sep">|</span> <a href="../docs/cases/case06_bayesian_opt.html" data-doc-key="s6">实战六·优化</a>
     </div>
   </div>
 
@@ -665,6 +677,8 @@
     <header class="book-header">
       <div class="book-title">材料研发中的数据处理与分析</div>
       <p class="book-subtitle">全书 4 阶段 9 章 37 节完整精讲与图解（点击目录直达对应小节，点击顶部“↑ 全书地图”随时返回）</p>
+      <div class="synthetic-notice"><strong>数据声明：</strong>本书配套 6 大实战全部数据，以及正文中除文末「文献与数据注」明确标注出处 [1]–[3] 的少数文献举例数值外，其余全部示例数据、配方编号与图表曲线均为<strong>虚构编造的教学设定</strong>，仅用于演示数据分析与统计方法，不代表真实材料实测性能，不可用于指导实际配方或工艺生产。</div>
+
     </header>
 
     <section id="toc" class="toc-box" aria-label="目录与进度地图">
@@ -767,21 +781,21 @@
         <a href="#sec-4-3">t 统计量与 p 值方向（4.3）</a>
         <a href="#sec-5-2">ANOVA 与 F 值原理（5.2）</a>
         <a href="#sec-5-3">决定系数 R² 与调整 R²（5.3）</a>
-        <a href="#sec-5-4">回归选变量：控上游不控中介（5.4）</a>
+        <a href="#sec-5-4">回归变量选择：控制上游混杂、不控制中介变量（5.4）</a>
         <a href="#sec-6-1">试验设计三支柱（6.1）</a>
         <a href="#sec-6-2">正交表混叠与两步法（6.2）</a>
         <a href="#sec-6-3">极限顶点与无截距混料模型（6.3）</a>
-        <a href="#sec-6-4">裂区两把误差尺（6.4）</a>
+        <a href="#sec-6-4">裂区设计的两层误差基准（6.4）</a>
         <a href="#sec-7-1">响应面轴向星点 CCF/CCD（7.1）</a>
         <a href="#sec-7-2">可行域、帕累托前沿与满意度函数（7.2）</a>
         <a href="#sec-7-3">稳健设计（7.3）</a>
         <a href="#sec-7-4">保守工艺边界与独立确认试验（7.4）</a>
-        <a href="#sec-8-1">树模型的用途与硬伤（8.1）</a>
+        <a href="#sec-8-1">树模型的适用场景与主要局限（8.1）</a>
         <a href="#sec-8-2">高斯过程回归与核函数（8.2）</a>
         <a href="#sec-8-4">SHAP 与 PDP 的正确用法（8.4）</a>
         <a href="#sec-9-1">序贯试验与拉丁超立方 LHS（9.1）</a>
         <a href="#sec-9-2">贝叶斯更新与贝叶斯优化（9.2）</a>
-        <a href="#sec-9-3">批量优化、虚拟填充与括峰法（9.3）</a>
+        <a href="#sec-9-3">批量优化、虚拟填充与一维区间缩减法（9.3）</a>
         <a href="#sec-9-4">主动学习与可行域估计（9.4）</a>
       </div>
     </section>
@@ -953,7 +967,7 @@
         <details class="answer-toggle">
           <summary>查看参考思路</summary>
           <div class="answer-body">
-            <p>2 炉 6 个配方的样本量与独立炉次太少。直接建立复杂预测模型会把炉次波动和测量误差当成配方规律，也没有多余炉次用来检验模型准不准。</p>
+            <p>2 炉 6 个配方的样本量与独立炉次太少。直接建立复杂预测模型会把炉次波动和测量误差当成配方规律，也没有多余炉次用来检验模型预测准确度。</p>
             <p style="margin-bottom:0;">应退回<strong>第一阶段</strong>核查批次、炉温与炉位结构（第 2 章），通过分组图观察趋势与离散程度（第 3 章），再按<strong>第三阶段</strong>的分轮试验安排下一炉对照（第 6 章）。</p>
           </div>
         </details>
@@ -971,8 +985,8 @@
       <div class="lesson-recap">
         <div class="lesson-recap-head">本节核心要点（1.2）</div>
         <p><strong>1. 条件效应 vs 边际效应：</strong>课堂例题中 1500 ℃（4 炉，差 +20 MPa）与 1600 ℃（1 炉，差 −10 MPa），等权平均算得 +5 MPa、按炉数加权算得 +14 MPa（边际效应），但产线在 1600 ℃ 时须直接看 1600 ℃ 的<strong>条件效应 −10 MPa</strong>。</p>
-        <p><strong>2. 成分数据与完全共线性：</strong>Al₂O₃ + MgO + SiO₂ = 100% 时不能“其余不变单加 1%”（会超 100%），软件触发完全共线性，必须报<strong>成分替代效应</strong>。</p>
-        <p><strong>3. 辛普森悖论：</strong>1500 ℃ 与 1550 ℃ 同温都是 B 高 +0.5 个百分点，但 B 在低温炉数占 80%、A 在高温占 80%，温度差造成的 −1.2 盖过配方 +0.5，总均值反转为 −0.7；现实中须警惕粉批、压机、炉体等隐性分组混杂。</p>
+        <p><strong>2. 成分数据与完全共线性：</strong>Al₂O₃ + MgO + SiO₂ = 100% 时不能在其余组分不变的前提下单独增加 1%（会超 100%），软件触发完全共线性，必须报<strong>成分替代效应</strong>。</p>
+        <p><strong>3. 辛普森悖论：</strong>1500 ℃ 与 1550 ℃ 同一温度下均为配方 B 高出 0.5 个百分点，但 B 在低温炉数占 80%、A 在高温占 80%，温度差异造成的 −1.2 偏移量超过了配方差值 +0.5，总均值反转为 −0.7；现实中须警惕粉批、压机、炉体等隐性分组混杂。</p>
       </div>
 
       <p>在烧结研发中，同温度、同炉次对比配方是直觉。但把整张试验表交给统计分析时，分析工具通常不会询问“要按哪一种方式比”，而是直接给出一个汇总数值。如果事前没有说清比谁和谁、固定什么条件、各条件各占多大比例，同一张表会算出截然不同的结果，甚至得出相反结论。</p>
@@ -1027,7 +1041,7 @@
         <li><strong>边际效应</strong>：把多个温度下的差值按各自所占比重合并成一个平均数，用来回答“跨所有温度综合来看，平均多收缩多少”。</li>
       </ul>
 
-      <p>用表 1-2 算两种不同的边际效应，就能看出为什么不能随手套用“平均数”：</p>
+      <p>用表 1-2 算两种不同的边际效应，就能看出为什么不能不加区分地套用“平均数”：</p>
 
       <ol class="clean-list">
         <li><strong>三个温度等权平均</strong>：把 1400、1500、1600 ℃ 当作同样重要，每个温度各占 1/3 比重，把三行差值相加再除以 3，得到 (0.31 + 0.54 + 1.12) ÷ 3 ≈ <strong>+0.66 个百分点</strong>。很多统计工具在不指定目标温度时，默认报出的就是这类按表格行数均分的平均数。</li>
@@ -1056,11 +1070,11 @@
 
       <h2 class="sub-heading">四、混杂与辛普森悖论：跨条件汇总可能偏离幅度或反转方向</h2>
 
-      <p>上面的氧化铝试验是预先排好的，每个温度下都有 M4 和 M8，配方与温度互不干扰。这种情况下把不同温度合并求平均，只会出现<strong>幅度偏移</strong>——三个温度下都是 M8 高于 M4，方向没有变，只是数值从 +1.12 被拉低成 +0.66。</p>
+      <p>上面的氧化铝试验是预先排好的，每个温度下都有 M4 和 M8，配方与温度互不干扰。这种情况下把不同温度合并求平均，只会出现<strong>幅度偏移</strong>——三个温度下都是 M8 高于 M4，方向没有变，只是数值由 +1.12 偏移至 +0.66。</p>
 
-      <p>但在企业积累的历史记录中，配方和工艺往往不是独立变化的。例如遇到促进致密化的助烧剂，试验时为防过烧，常会顺手把烧结温度调低 50 ℃。这样“换配方”和“降温度”在数据表里绑在了一起，统计学把两个因素缠在一起、拆不清各自作用的现象称为<strong>混杂</strong>。</p>
+      <p>但在企业积累的历史记录中，配方和工艺往往不是独立变化的。例如遇到促进致密化的助烧剂，试验时为防过烧，常同时将烧结温度降低 50 ℃。这样“更换配方”与“降低温度”在数据表中同步变化；统计学将两个因素相互关联、难以拆分各自作用的现象称为<strong>混杂</strong>。</p>
 
-      <p>混杂会引发<strong>辛普森悖论</strong>：<strong>在每一个单独温度下，新配方都优于老配方；但把全部历史记录合在一起算总平均时，新配方反而显得比老配方差</strong>。看下面这组简化数据（教学设例），一眼就能看出反转是怎么发生的：</p>
+      <p>混杂会引发<strong>辛普森悖论</strong>：<strong>在每一个单独温度下，新配方都优于老配方；但把全部历史记录合在一起算总平均时，新配方反而显得比老配方差</strong>。看下面这组简化数据（教学设例），可直观看出方向反转的产生原因：</p>
 
       <div class="tbl-title">表 1-3　辛普森悖论示例：分组比较与合并汇总方向相反（教学设例）</div>
       <div class="table-wrap">
@@ -1103,7 +1117,7 @@
       </div>
       <p class="meta-note">合并算式：配方 A = (2 × 96.0% + 8 × 98.0%) ÷ 10 = 97.6%；配方 B = (8 × 96.5% + 2 × 98.5%) ÷ 10 = 96.9%。</p>
 
-      <p>方向反转的根本数量关系是：<strong>各组样本构成差异带来的偏移，超过了组内本身的配方差值</strong>。在表 1-3 中，同温度下配方 B 的改善幅度是 <strong>+0.5 个百分点</strong>，但两配方在 1500 ℃ 与 1550 ℃ 的炉数分布不同，造成的温度偏移达到 <strong>−1.2 个百分点</strong>；两者叠加后，合并差值变成 +0.5 − 1.2 = <strong>−0.7 个百分点</strong>，优劣顺序被拉反。即便两组样本占比没有像本例这样完全反过来，只要“分布差异带来的偏移”大于“组内配方差值”，同样会发生反转。</p>
+      <p>方向反转的根本数量关系是：<strong>各组样本构成差异带来的偏移，超过了组内本身的配方差值</strong>。在表 1-3 中，同温度下配方 B 的改善幅度是 <strong>+0.5 个百分点</strong>，但两配方在 1500 ℃ 与 1550 ℃ 的炉数分布不同，造成的温度偏移达到 <strong>−1.2 个百分点</strong>；两者叠加后，合并差值变成 +0.5 − 1.2 = <strong>−0.7 个百分点</strong>，优劣顺序发生反转。即便两组样本占比没有像本例这样完全反过来，只要“分布差异带来的偏移”大于“组内配方差值”，同样会发生反转。</p>
 
       <p>本节展示辛普森悖论的成因；后面还会分两步深入展开：<strong>第 3.3 节（分组比较与交叉表）</strong>讲如何在拿到历史表时用分组拆解快速查出这类反转，<strong>第 5.4 节（混杂因素与因果推断）</strong>系统讲多因素交织时如何排查混杂并判断应按哪一层结论决策。</p>
 
@@ -1124,7 +1138,7 @@
         <details class="answer-toggle">
           <summary>查看参考思路</summary>
           <div class="answer-body">
-            <p><strong>（1）</strong>这是<strong>辛普森悖论</strong>：两批粉体本身的生坯强度存在差距，且粘结剂 A、B 在两批粉体中的样本占比不均，分布差异带来的偏移压过了组内 +0.3 MPa 的粘结剂差值。题目未给出粗粉与细粉各自的实测强度，因此只能推断粘结剂 B 更多集中在强度偏低的那一批粉体里、粘结剂 A 更多集中在强度偏高的那一批里（具体哪批强度更高，须查看两批粉体各自的强度记录）。判断粘结剂效果应采用同粉体批次下的条件效应（+0.3 MPa）。</p>
+            <p><strong>（1）</strong>这是<strong>辛普森悖论</strong>：两批粉体本身的生坯强度存在差距，且粘结剂 A、B 在两批粉体中的样本占比不均，分布差异带来的偏移超过了组内 +0.3 MPa 的粘结剂差值。题目未给出粗粉与细粉各自的实测强度，因此只能推断粘结剂 B 更多集中在强度偏低的那一批粉体里、粘结剂 A 更多集中在强度偏高的那一批里（具体哪批强度更高，须查看两批粉体各自的强度记录）。判断粘结剂效果应采用同粉体批次下的条件效应（+0.3 MPa）。</p>
             <p style="margin-bottom:0;"><strong>（2）</strong>还需要同一粉体批次下、多次独立配料与压制的<strong>重复试验记录</strong>。缺少独立重复数据，就不知道波动幅度有多大，无法判断 +0.3 MPa 是否超出随机波动范围。</p>
           </div>
         </details>
@@ -1141,14 +1155,14 @@
 
       <div class="lesson-recap">
         <div class="lesson-recap-head">本节核心要点（1.3–1.4）</div>
-        <p><strong>1. 数据泄漏：</strong>烧结前筛配方绝不能把“烧后线收缩率”塞进输入特征。</p>
-        <p><strong>2. 过拟合与验证集（例题 vs 考题）：</strong>12 炉拆成 9 炉<strong>训练集</strong>（例题）+ 3 炉盖住答案的<strong>验证集</strong>（新考题）。训练集误差仅 2 MPa（甚至 0 MPa）而验证集误差飙到 35 MPa，就是死背随机波动的<strong>过拟合</strong>，不能用于选下一炉。</p>
-        <p><strong>3. 相关不等于因果 + 外推风险：</strong>1600 ℃ 数据不能硬推 1700 ℃（防过烧拐点）。</p>
+        <p><strong>1. 数据泄漏：</strong>烧结前筛配方严禁将“烧结后线收缩率”纳入输入特征。</p>
+        <p><strong>2. 过拟合与验证集：</strong>将 12 炉划分为 9 炉<strong>训练集</strong>与 3 炉独立留出的<strong>验证集</strong>。训练集误差仅 2 MPa（甚至 0 MPa）而验证集误差升至 35 MPa，即属于过度拟合随机波动的<strong>过拟合</strong>，不能用于选下一炉。</p>
+        <p><strong>3. 相关不等于因果 + 外推风险：</strong>1600 ℃ 以内的数据不可直接外推至 1700 ℃（防过烧拐点）。</p>
       </div>
 
       <p>上一节（1.2）比较的是已经烧过的温度（1400、1500、1600 ℃）。一旦问题变成“改烧没测过的 1550 ℃，线收缩率大概是多少”，分析任务的性质就变了——从<strong>解释</strong>跨到了<strong>预测</strong>。</p>
 
-      <p>解释和预测的目标、做法与检验标准各不相同。混用两者，会拿“旧数据贴合很紧”去赌新炉次结果，或拿“两个指标同步变化”去误调工艺参数。</p>
+      <p>解释和预测的目标、做法与检验标准各不相同。混用两者，会拿“旧数据贴合很紧”推断新炉次的未知结果，或拿“两个指标同步变化”去误调工艺参数。</p>
 
       <h2 class="sub-heading">一、未测条件的估算：内插弯曲偏差与外推风险</h2>
 
@@ -1279,13 +1293,13 @@
         <li><strong>外推</strong>：估算超出实测范围<strong>外部</strong>的点（如 1650 ℃）。超出 1600 ℃ 后，材料可能出现过烧或液相挥发，原有变化规律可能中断。外推通常风险更高，实际误差大小取决于模型形态与材料在区间外的变化规律（第 8.4 节展开）。</li>
       </ul>
 
-      <h2 class="sub-heading">二、两种错位：预测准不等于解释对，旧数据误差为零反倒猜不准新点</h2>
+      <h2 class="sub-heading">二、两种错位：预测准不等于解释对，训练集误差为零反而导致新条件预测失准</h2>
 
       <p>解释回答“哪个因素起了作用、作用有多大”，预测回答“未测的新条件下结果大概是多少”。两者常出现两类错位：</p>
 
-      <p><strong>错位一：预测准，但不能当作工艺解释；且用于预测的指标必须在预测时刻可得。</strong>历史数据中，烧后线收缩率与抗弯强度同步变化，用线收缩率估算同批试件的抗弯强度误差较小。但这不说明“收缩导致了高强度”，两者共同受烧结温度和致密化程度驱动，因此调结果指标不能代替调源头工艺（第 5.4 节展开）。同时，做预测前还须核对<strong>时间条件</strong>：若任务是烧结完成后快速估算强度，烧后收缩率已经测得，可以作为输入；若任务是烧结前推荐新配方，烧后收缩率当时尚不可得，把它放进模型会造成信息泄漏（拿未来结果猜未来，第 8.3 节展开）。</p>
+      <p><strong>错位一：预测准，但不能当作工艺解释；且用于预测的指标必须在预测时刻可得。</strong>历史数据中，烧结后线收缩率与抗弯强度同步变化，用线收缩率估算同批试件的抗弯强度误差较小。但这不说明“收缩导致了高强度”，两者共同受烧结温度和致密化程度驱动，因此调结果指标不能代替调源头工艺（第 5.4 节展开）。同时，做预测前还须核对<strong>时间条件</strong>：若任务是烧结完成后快速估算强度，烧后收缩率已经测得，可以作为输入；若任务是烧结前推荐新配方，烧后收缩率当时尚不可得，把它放进模型会造成信息泄漏（将预测时刻尚未获得的后续结果用作输入变量，第 8.3 节展开）。</p>
 
-      <p><strong>错位二：旧数据误差为零，不代表预测新点一定准（过拟合）。</strong>看图 1-2：4 炉旧数据带着炉次波动，虚线硬穿过全部 4 个旧点（旧点误差为 0），把随机波动当成规律背了下来。训练误差为零本身不足以直接断定过拟合，单个新炉次预测失准也可能来自该炉异常；但在图 1-2 所示的这类情形里，只要用多组未参与拟合的独立验证数据核对，就会暴露出<strong>过拟合</strong>——旧数据贴合极紧、独立验证误差总体偏大。</p>
+      <p><strong>错位二：旧数据误差为零，不代表预测新点一定准（过拟合）。</strong>看图 1-2：4 炉旧数据带着炉次波动，虚线强行穿过全部 4 个已有数据点（训练误差为 0），将随机波动拟合为确定规律。训练误差为零本身不足以直接断定过拟合，单个新炉次预测失准也可能来自该炉异常；但在图 1-2 所示的这类情形里，只要用多组未参与拟合的独立验证数据核对，就会暴露出<strong>过拟合</strong>——旧数据贴合极紧、独立验证误差总体偏大。</p>
 
       <div class="tbl-title">图 1-2　平滑趋势与过拟合对比示意（教学设例）</div>
       <div class="fig-box">
@@ -1375,7 +1389,7 @@
             </tr>
             <tr>
               <td>易犯错误</td>
-              <td>混杂因素未拆开，把别的原因算到目标因素头上</td>
+              <td>混杂因素未拆开，将其他因素的作用错误归因于目标因素</td>
               <td>过拟合旧数据，或把趋势外推到实测范围之外</td>
             </tr>
             <tr>
@@ -1397,14 +1411,14 @@
       <ul class="clean-list">
         <li><strong>先区分任务目标</strong>：明确当前是要定位起作用的工艺因素（解释），还是要估算未测条件下的性能数值（预测）。</li>
         <li><strong>核对目标点位置与趋势形态</strong>：估算未测点时，判断属于内插还是外推；内插跨度大且曲线弯曲时，不能直接取两点算术平均。</li>
-        <li><strong>用新数据验预测，用对照验解释</strong>：预测准度须由多组未参与拟合的独立验证数据检验，且输入变量在预测时刻必须可得；同步变化的关联指标不能当作工艺调节的因果依据。</li>
+        <li><strong>用新数据验预测，用对照验解释</strong>：预测准确度须由多组未参与拟合的独立验证数据检验，且输入变量在预测时刻必须可得；同步变化的关联指标不能当作工艺调节的因果依据。</li>
       </ul>
 
       <h2 class="sub-heading">练习（1.3）</h2>
 
       <div class="quiz-box">
         <p><strong>情境（教学设例）：</strong>实验室整理了 15 批氧化铝陶瓷的试验记录（成型压力范围 80–150 MPa），发现生坯体积密度与烧结后的抗弯强度同步上升。据此画出的拟合曲线在已有 15 批数据上的平均误差仅为 3 MPa。团队据此提出两项打算：（甲）保持其余工艺不变，用这条曲线根据生坯密度提前预估新批次的烧结强度；（乙）为提高强度，将成型压力从 150 MPa 提高到 250 MPa，并按原曲线推算强度会同步上升。</p>
-        <p style="margin-bottom:0;"><strong>问题：</strong>（1）打算（甲）和打算（乙）分别涉及解释还是预测？各有什么统计风险？（2）要判断打算（甲）准不准，应该怎样检验？</p>
+        <p style="margin-bottom:0;"><strong>问题：</strong>（1）打算（甲）和打算（乙）分别涉及解释还是预测？各有什么统计风险？（2）要检验方案（甲）的预测准确度，应该怎样检验？</p>
 
         <details class="answer-toggle">
           <summary>查看参考思路</summary>
@@ -1451,12 +1465,12 @@
 
           <!-- 行 1：研发问题 -->
           <rect x="11" y="84" width="154" height="62" rx="3" fill="var(--background)" stroke="var(--border)" stroke-width="1.2" />
-          <text x="88" y="108" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--foreground)">摸清数据全貌</text>
+          <text x="88" y="108" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--foreground)">概览数据特征</text>
           <text x="88" y="130" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">分布、趋势与可比性</text>
 
           <rect x="179" y="84" width="154" height="62" rx="3" fill="var(--background)" stroke="var(--border)" stroke-width="1.2" />
           <text x="256" y="108" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--foreground)">判断因素作用</text>
-          <text x="256" y="130" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">解释差异与拆因素</text>
+          <text x="256" y="130" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">解释差异与拆分因素</text>
 
           <rect x="347" y="84" width="154" height="62" rx="3" fill="var(--background)" stroke="var(--border)" stroke-width="1.2" />
           <text x="424" y="108" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--foreground)">安排下一炉试验</text>
@@ -1545,7 +1559,7 @@
           </thead>
           <tbody>
             <tr>
-              <td>1 炉同烧 4 个配方（各 3 件试样），看配比变化方向</td>
+              <td>单炉同时烧结 4 个配方（各 3 件试样），看配比变化方向</td>
               <td>按配方分组看均值与离散，据此定下一炉对照（第 2–3、6 章）</td>
               <td>缺少独立温度与炉次覆盖时，直接拟合模型预测其他温度</td>
             </tr>
@@ -1555,9 +1569,9 @@
               <td>单凭 2 炉就宣称把温度效应与炉次波动分开，或把同炉试样波动当炉间波动</td>
             </tr>
             <tr>
-              <td>多温多配方历史记录（具备足够独立炉次与覆盖范围），找双指标合格区间</td>
+              <td>多温度、多配方历史记录（具备足够独立炉次与覆盖范围），找双指标合格区间</td>
               <td>先排查混杂，再建带误差区间的预测模型并用留出炉次验证（第 7–9 章）</td>
-              <td>拿建模数据的拟合误差当预测准度，或外推至实测温区外</td>
+              <td>拿建模数据的拟合误差当预测准确度，或外推至实测温区外</td>
             </tr>
           </tbody>
         </table>
@@ -1603,7 +1617,7 @@
             <tr>
               <td>M8 比 M4 平均仅高 0.66 个百分点</td>
               <td>第二层：比较基准</td>
-              <td>未交代 8 炉在各温度下的分布与加权方式，也未给目标温度下的分组差值；若配方差异随温度扩大（如 1.2 节中 1600 ℃ 为 1.12 个百分点），按跨温均值留模具余量会增加尺寸偏离风险</td>
+              <td>未交代 8 炉在各温度下的分布与加权方式，也未给目标温度下的分组差值；若配方差异随温度扩大（如 1.2 节中 1600 ℃ 为 1.12 个百分点），按跨温度均值预留模具收缩余量会增加尺寸偏离风险</td>
             </tr>
             <tr>
               <td>8 炉数据上拟合误差仅 0.05 个百分点</td>
@@ -1632,7 +1646,7 @@
           <div class="answer-body">
             <p><strong>首要漏洞（预测目标偷换）：</strong>结论（2）中建立的模型预测对象是中位粒径 <strong>D50</strong>，结论（3）却直接拿该模型推算<strong>松装密度</strong>。即使固含量仍在 45%–55% 原范围内，D50 模型也不具备预测松装密度的能力，必须针对松装密度另建模型或实测验证。</p>
             <p><strong>第一层（数据来源与重复）：</strong>报告未交代 12 批记录是否来自同一批基础氧化铝粉体，也未说明是否包含重复检测同一批粉体的记录（第 2 章专门展开数据产生与独立重复核查）。</p>
-            <p><strong>第二层（比较基准与混杂）：</strong>未按固含量和雾化压力分组，直接合并 12 批求总均值。若新旧粘结剂在不同固含量下的批次占比不均，既可能拉偏幅度，也可能出现辛普森悖论。</p>
+            <p><strong>第二层（比较基准与混杂）：</strong>未按固含量和雾化压力分组，直接合并 12 批求总均值。若新旧粘结剂在不同固含量下的批次占比不均，既可能导致估计幅度偏移，也可能出现辛普森悖论。</p>
             <p><strong>第三层（验证方式）：</strong>只报了全部 12 批旧数据上的拟合误差（小于 1 μm），未留出新批次检验，无法排除过拟合。</p>
             <p style="margin-bottom:0;"><strong>第四层（结论边界与工程约束）：</strong>实测固含量范围仅 45%–55%，65% 属于外推。固含量提高至 65% 后，浆料粘度可能骤增，引发雾化不良甚至堵枪，原有规律失效；同时结论只看松装密度，未核查粒径分布、流动性与含水率等约束，因此不能直接投料。</p>
           </div>
@@ -1664,7 +1678,7 @@
         <p><strong>嵌套结构：</strong>L1 炉里 2 根试条各自切 3 个断面测气孔率，下层断面隶属于所在试条，不能跨试条配对。</p>
       </div>
 
-      <p>试验记录导出成电子表格后，往往是一张平整的二维表：每一行代表一条读数，每一列代表一个字段。直接把表丢进统计工具，容易把不同性质的字段混作一谈，也容易丢失行与行之间的物理归属。</p>
+      <p>试验记录导出成电子表格后，往往是一张平整的二维表：每一行代表一条读数，每一列代表一个字段。直接将数据表导入统计软件，容易把不同性质的字段混作一谈，也容易丢失行与行之间的物理归属。</p>
 
       <h2 class="sub-heading">一、变量的角色与四类测量尺度</h2>
 
@@ -1849,12 +1863,12 @@
 
       <div class="nav-strip">
         <div><strong>位置：</strong>第一阶段 理解数据 → 第 2 章 数据的产生 → 2.2</div>
-        <div><strong>目标：</strong>区分试验单位、观测单位与测量次数，识别伪重复与多阶段参照配方重复引用，防止虚高样本量。</div>
+        <div><strong>目标：</strong>区分试验单位、观测单位与测量次数，识别伪重复与多阶段参照配方重复引用，防止高估有效样本量。</div>
       </div>
 
       <div class="lesson-recap">
         <div class="lesson-recap-head">本节核心要点（2.2）</div>
-        <p><strong>唯一铁法则：因素加在谁身上，谁才是试验单位。</strong>比较 1500 ℃ vs 1600 ℃ 时，温度加在整炉上：1 炉 6 根试条 = 1 个试验单位（6 根只是观测单位）；分 3 炉独立烧、每炉 2 根 = <strong>3 个试验单位</strong>。同炉多放试条能把单炉均值测得更稳，但替代不了炉间波动。</p>
+        <p><strong>核心判定原则：某因素独立施加于哪一层实物对象，该对象即为其试验单位。</strong>比较 1500 ℃ vs 1600 ℃ 时，温度加在整炉上：1 炉 6 根试条 = 1 个试验单位（6 根只是观测单位）；分 3 炉独立烧、每炉 2 根 = <strong>3 个试验单位</strong>。同炉多放试条能把单炉均值测得更稳，但替代不了炉间波动。</p>
       </div>
 
       <p>1.2 节提到，判断差值是不是随机波动需要独立重复。材料试验里最易算错的是<strong>“到底有几次独立重复”</strong>——把一炉切出的 6 根试条或同一试片测出的 6 个读数算成 6 次重复，会低估误差、把炉次波动误判为工艺改进。</p>
@@ -1979,7 +1993,7 @@
 
       <p>多阶段筛选试验中还有一类易被忽略的重复计数问题。例如在一项氧化铝造粒研究中（PVA 作粘结剂、PEG 作润滑剂），第一阶段先比较固含量，随后再筛选润滑剂 PEG 分子量与 PEG/PVA 配比。原始记录写明各样品结果取三次试验的平均值，但不同阶段结果表中同一参照配方（50% 固含量、PEG400、0.5/1.5% PEG/PVA）反复出现且数值完全相同<sup>[2]</sup>。</p>
 
-      <p>合并多张阶段表分析时，必须区分两件事：<strong>原试验背后做了几次独立重复</strong>，与<strong>同一组汇总结果在不同阶段表里被重复列出了几次</strong>。没有新增独立制样记录时，重复引用的参照行不能再计为新的独立试验，否则会人为压小该配方的波动估计。</p>
+      <p>合并多张阶段表分析时，必须区分两件事：<strong>原试验背后做了几次独立重复</strong>，与<strong>同一组汇总结果在不同阶段表里被重复列出了几次</strong>。没有新增独立制样记录时，重复引用的参照行不能再计为新的独立试验，否则会人为低估该配方的波动幅度。</p>
 
       <p><span class="key-claim">数样本量前先确认：每多出的一条记录，是否独立经历了要检验的那个工艺环节，还是同一批试验的子样本或跨表重复引用。</span></p>
 
@@ -2063,7 +2077,7 @@
           <circle cx="566" cy="84" r="4.5" fill="var(--error)" />
           <circle cx="572" cy="84" r="4.5" fill="var(--error)" />
           <line x1="464" y1="64" x2="556" y2="64" stroke="var(--error)" stroke-width="1.4" />
-          <text x="510" y="59" text-anchor="middle" font-size="12" fill="var(--error)">多测求平均消不掉</text>
+          <text x="510" y="59" text-anchor="middle" font-size="12" fill="var(--error)">增加测量次数求平均无法消除</text>
 
           <!-- 左下：正确度高 · 精密度低 -->
           <rect x="14" y="146" width="308" height="122" rx="3" fill="var(--background)" stroke="var(--border)" stroke-width="1.3" />
@@ -2088,7 +2102,7 @@
           <circle cx="548" cy="218" r="4.5" fill="var(--muted-foreground)" />
           <circle cx="576" cy="218" r="4.5" fill="var(--muted-foreground)" />
           <circle cx="602" cy="218" r="4.5" fill="var(--muted-foreground)" />
-          <text x="546" y="256" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">先校准修正，再控波动</text>
+          <text x="546" y="256" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">先校准修正，再控制随机波动</text>
         </svg>
       </div>
 
@@ -2102,7 +2116,7 @@
         <li><strong>若是系统偏差</strong>：且只落在其中一组上（例如两组在不同台未校准设备上测），增加重复次数无法消除，必须先校准或统一测试条件。</li>
       </ul>
 
-      <p><span class="key-claim">评价检测够不够用，须同时看清误差属于随机波动还是系统偏差、指标口径是单次波动还是均值波动，以及增加重复与改进检测哪一种代价更低。</span></p>
+      <p><span class="key-claim">评估检测能力是否满足要求，须同时看清误差属于随机波动还是系统偏差、指标口径是单次波动还是均值波动，以及增加重复与改进检测哪一种代价更低。</span></p>
 
       <h2 class="sub-heading">练习（2.3）</h2>
 
@@ -2114,7 +2128,7 @@
           <summary>查看参考思路</summary>
           <div class="answer-body">
             <p><strong>（1）</strong>同一份分散液连测 5 次集中在 2.10–2.14 μm，只说明<strong>该份分散液内的短期读数重复性较好（短期随机误差小）</strong>，不能反映整袋粉的取样与分散差异。标准微球偏高 0.25 μm 提示仪器存在系统偏移风险，但<strong>不能直接断定氧化铝粉也恰好固定偏高 0.25 μm</strong>——因为氧化铝颗粒形貌非球形、分散超声条件与光学折射率参数设置都会影响激光粒度读数。</p>
-            <p style="margin-bottom:0;"><strong>（2）</strong>把同一分散液连测加到 20 次，只能压小本就很小的短期读数波动，修不了顶部舀粉造成的<strong>抽样代表性偏差</strong>，也修不了仪器偏移与分散/光学参数偏差。应优先做两步：① 对整袋粉体多点取样缩分混匀并规范分散制样；② 对仪器做校准调整，同时核对氧化铝测试所用的光学参数与分散条件。</p>
+            <p style="margin-bottom:0;"><strong>（2）</strong>把同一分散液连测加到 20 次，只能进一步缩小原本已较小的短期读数波动，修不了顶部舀粉造成的<strong>抽样代表性偏差</strong>，也修不了仪器偏移与分散/光学参数偏差。应优先做两步：① 对整袋粉体多点取样缩分混匀并规范分散制样；② 对仪器做校准调整，同时核对氧化铝测试所用的光学参数与分散条件。</p>
           </div>
         </details>
       </div>
@@ -2130,7 +2144,7 @@
 
       <div class="lesson-recap">
         <div class="lesson-recap-head">本节核心要点（2.4）</div>
-        <p><strong>12 坑位 2 炉排法：</strong>第 1 炉放 S0 + N1–N5，第 2 炉放 S0 + N6–N9 + <strong>复制第 1 炉的 N1 填满坑位 6</strong>（形成 S0、N1 两个跨炉共同配方）。若炉温偏高时 S0 涨 +5、N1 暴涨 +20，说明 N1 对波动更敏感（存在<strong>配方 × 炉次交互</strong>），不能直接靠“减 S0”跨炉统一排名，应把两炉前几名放进第 3 炉同炉决赛。</p>
+        <p><strong>2 炉 12 个炉位的试验安排：</strong>第 1 炉放 S0 + N1–N5，第 2 炉放 S0 + N6–N9 + <strong>复制第 1 炉的 N1 填入第 6 个炉位</strong>（形成 S0、N1 两个跨炉共同配方）。若炉温偏高时 S0 涨 +5、N1 骤增 20 MPa，说明 N1 对波动更敏感（存在<strong>配方 × 炉次交互</strong>），不能直接靠“减 S0”跨炉统一排名，应把两炉前几名放进第 3 炉同炉对比复验。</p>
       </div>
 
       <p>研发周期常跨越数月。期间基础粉体换批、球磨介质磨损、加热元件老化或季节湿度变化，都会使性能基线随时间移动，称为<strong>批次效应</strong>或<strong>时间漂移</strong>。</p>
@@ -2251,12 +2265,12 @@
       <p>即使扣除了同炉参照 S0，N1 − S0 仍然从 +10 MPa 变成 +25 MPa，多出 <strong>15 MPa</strong> 的残留偏差。因此跨炉使用公共参照须遵守三条规则：</p>
 
       <ol class="clean-list">
-        <li><strong>先核对参照本身稳不稳</strong>：若跨炉参照 S0 变化微弱，说明炉间波动小，直接对比风险低；若 S0 跳变较大，先排查炉温、粉批或检测异常，而不是直接依赖作差强行合并。</li>
+        <li><strong>先核查参照配方自身是否稳定</strong>：若跨炉参照 S0 变化微弱，说明炉间波动小，直接对比风险低；若 S0 跳变较大，先排查炉温、粉批或检测异常，而不是直接依赖作差强行合并。</li>
         <li><strong>炉位允许时放 2 个跨炉共同配方</strong>：仅放 1 个参照 S0，只能看出基线动了没有，看不出不同配方的变化幅度是否一致。若在两炉间同时保留 2 个共同配方（如 S0 与一个候选配方），就能对比它们各自跨炉的变化幅度；两者涨幅接近，作差校正才更有把握；若一高一低相差悬殊，说明存在敏感度差异（第 5.1 节与第 6.1 节继续展开）。</li>
         <li><strong>重要排序仍需同炉复验</strong>：经跨炉作差筛出的前几名候选配方，最终仍应放进同一炉、同批次配料复烧确认。</li>
       </ol>
 
-      <p><span class="key-claim">公共参照能扣除各配方共有的同幅度偏移，但无法消除“不同配方对温度或批次敏感度不同”带来的差异性偏移；用双共同配方核查与同炉复验才能兜住这一边界。</span></p>
+      <p><span class="key-claim">公共参照能扣除各配方共有的同幅度偏移，但无法消除“不同配方对温度或批次敏感度不同”带来的差异性偏移；用双共同配方核查与同炉复验才能控制这一偏差风险。</span></p>
 
       <h2 class="sub-heading">练习（2.4）</h2>
 
@@ -2296,8 +2310,8 @@
 
       <div class="lesson-recap">
         <div class="lesson-recap-head">本节核心要点（3.1）</div>
-        <p><strong>1. 低尾风险：</strong>甲批（328–342，均值 335、中位数 335）与乙批（<strong>260</strong>、348–360，均值 335、中位数 352），底线 ≥ 300 MPa 必须选甲批——单看均值分不出，单看中位数反而藏住砸穿底线的 260。</p>
-        <p><strong>2. 箱线图（Boxplot）：</strong>把排好序的数据压缩成<strong>五数概括</strong>（最小值、下四分位数 Q1、中位数 Q2、上四分位数 Q3、最大值）；盒子包住正中间 50% 的数据，盒高 IQR = Q3 − Q1，超出正常须线（常取 1.5 × IQR）的点单画成离群圆点。<strong>小样本铁律（n ≤ 10，尤其 3–6 个点）：直接画全部原始散点</strong>，不单画箱线图。</p>
+        <p><strong>1. 低强度尾部风险：</strong>甲批（328–342，均值 335、中位数 335）与乙批（<strong>260</strong>、348–360，均值 335、中位数 352），规格下限 ≥ 300 MPa 必须选甲批——单看均值分不出，单看中位数反而掩盖了远低于规格下限的 260 MPa 试样。</p>
+        <p><strong>2. 箱线图（Boxplot）：</strong>把排好序的数据压缩成<strong>五数概括</strong>（最小值、下四分位数 Q1、中位数 Q2、上四分位数 Q3、最大值）；箱体涵盖正中间 50% 的数据，盒高 IQR = Q3 − Q1，超出正常须线（常取 1.5 × IQR）的点单画成离群圆点。<strong>小样本作图原则（n ≤ 10，尤其 3–6 个点）：直接画全部原始散点</strong>，不单画箱线图。</p>
         <p><strong>3. 标准差 SD 与变异系数 CV（Coefficient of Variation）：</strong>SD 衡量各点离均值的典型偏离（四步：各点减均值 → 平方消正负 → 除以 n−1 得方差 → 开根号还原单位，如 340、350、360 的 SD = 10.0 MPa；Excel 用 STDEV.S）。跨量纲比波动用 <strong>CV = SD ÷ 均值</strong>（均值接近 0 时失效）。</p>
       </div>
 
@@ -2327,7 +2341,7 @@
           <line x1="352" y1="74" x2="352" y2="158" stroke="var(--primary)" stroke-width="1.5" />
           <line x1="326" y1="104" x2="326" y2="158" stroke="var(--error)" stroke-width="1.5" stroke-dasharray="4,3" />
           <text x="358" y="68" font-size="11.5" fill="var(--primary)">中位数</text>
-          <text x="320" y="106" text-anchor="end" font-size="11.5" fill="var(--error)">均值被拉低</text>
+          <text x="320" y="106" text-anchor="end" font-size="11.5" fill="var(--error)">均值向下偏移</text>
           <text x="330" y="180" text-anchor="middle" font-size="12" fill="var(--error)">均值 &lt; 中位数 &lt; 峰值</text>
           <text x="330" y="200" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">须同时看中位数与尾端</text>
 
@@ -2343,7 +2357,7 @@
       </div>
 
       <ul class="clean-list">
-        <li><strong>偏态分布</strong>：陶瓷试样的断裂取决于危险缺陷的尺寸、位置、方向与局部应力（表面加工缺陷与内部气孔都可能主导）。陶瓷强度分布并不固定为左偏（具体形态与缺陷群体及分布参数有关），但在出现少数低强尾端缺陷时，分布向左拖尾；粉体粒径遇到少数大团聚颗粒时则向右拖尾。偏态数据中，<strong>均值会被长尾端少数点拉偏</strong>，而排序取正中间的<strong>中位数</strong>不易受少数极端点干扰；同时工程上仍须盯住低强尾端风险。</li>
+        <li><strong>偏态分布</strong>：陶瓷试样的断裂取决于危险缺陷的尺寸、位置、方向与局部应力（表面加工缺陷与内部气孔都可能主导）。陶瓷强度分布并不固定为左偏（具体形态与缺陷群体及分布参数有关），但在出现少数低强度尾部缺陷时，分布向左拖尾；粉体粒径遇到少数大团聚颗粒时则向右拖尾。偏态数据中，<strong>均值会因长尾端少数极端值而产生偏移</strong>，而排序取正中间的<strong>中位数</strong>不易受少数极端点干扰；同时工程上仍须盯住低强尾端风险。</li>
         <li><strong>双峰分布</strong>：出现两个峰往往提示混进了两个不同子群体（如两批粉体、炉内冷热两区或两台压机）。此时均值的位置随两个子群体的样本占比、间距与离散程度移动（两群数量相当时可能落在两峰谷底），无法代表任一子群体，应先按伴随记录拆分。</li>
       </ul>
 
@@ -2402,8 +2416,8 @@
         <details class="answer-toggle">
           <summary>查看参考思路</summary>
           <div class="answer-body">
-            <p><strong>（1）</strong>其余 5 根完好试条集中在 335–355 MPa，但 190 MPa 这一个低值把算术均值拉低了 26 MPa（从 346 拉到 320）；中位数由中间两数（342 与 348）决定，不受单一低值拉动。</p>
-            <p style="margin-bottom:0;"><strong>（2）</strong>只报均值 320 MPa 会掩盖“多数试样可达 345 MPa、但个别存在气孔失稳”的结构；删掉 190 MPa 只报 346 MPa 又会掩盖低强尾端缺陷风险。正确做法是<strong>画出全部 6 个散点</strong>，同时报告中位数与断口气孔原因。</p>
+            <p><strong>（1）</strong>其余 5 根完好试条集中在 335–355 MPa，但 190 MPa 这一个低值使算术均值降低了 26 MPa（从 346 拉到 320）；中位数由中间两数（342 与 348）决定，不受单一低值拉动。</p>
+            <p style="margin-bottom:0;"><strong>（2）</strong>只报均值 320 MPa 会掩盖“多数试样可达 345 MPa、但个别存在气孔失稳”的结构；删掉 190 MPa 只报 346 MPa 又会掩盖低强度尾部缺陷风险。正确做法是<strong>画出全部 6 个散点</strong>，同时报告中位数与断口气孔原因。</p>
           </div>
         </details>
       </div>
@@ -2419,9 +2433,9 @@
 
       <div class="lesson-recap">
         <div class="lesson-recap-head">本节核心要点（3.2）</div>
-        <p><strong>1. 审多表关联（Join）：</strong>AI 合并漏炉号会把 10 行膨胀成 30 行（多对多膨胀）；审合并表看两眼——左表总行数不变 + 并入列无新增空值。</p>
-        <p><strong>2. 两级分层聚合防偏权重与伪重复：</strong>L2（2 根，炉均 374）与 L3（4 根，炉均 386）一步拉平得 382（n = 6，L3 抢 4/6 权重且软件误以为烧了 6 炉）；正确两级炉均 = <strong>380（2 炉）</strong>。</p>
-        <p><strong>3. 长表留底 + 透视（Pivot）出矩阵：</strong>竖排流水长表透视成“温度 × 配方”宽表矩阵；保留长表底稿防止丢失跨炉错位和单件波动。</p>
+        <p><strong>1. 审多表关联（Join）：</strong>AI 合并漏炉号会把 10 行膨胀成 30 行（多对多膨胀）；审核合并表须完成两项核查——左表总行数不变 + 并入列无新增空值。</p>
+        <p><strong>2. 两级分层聚合防止权重失衡与伪重复：</strong>L2（2 根，单炉均值 374）与 L3（4 根，单炉均值 386）跨炉直接合并求平均得 382（n = 6，L3 占 4/6 权重且软件误判为 6 炉）；正确的两级分层均值 = <strong>380（2 炉）</strong>。</p>
+        <p><strong>3. 保留明细长表 + 透视（Pivot）出矩阵：</strong>按观测行纵向排列的明细长表透视成“温度 × 配方”宽表矩阵；保留明细长表原表防止丢失跨炉错位和单件波动。</p>
       </div>
 
       <p>企业研发中的实验记录往往分散在配方单、烧结日志与测试报告中，夹杂缺失组合、不同炉次和不等量试样。进入分组比较（3.3）、趋势分析（3.4）和后续建模之前，必须先把零散记录整理成结构化明细表，再按需要透视成相互关联的实验矩阵。</p>
@@ -2609,7 +2623,7 @@
               <td>单位不统一</td>
               <td>抗弯强度混填 0.36 GPa 与 360 MPa；收缩率混填 0.152 与 15.2</td>
               <td>全列换算为单一单位（MPa、%），单位只写在表头</td>
-              <td>均值与标准差因数量级错位而被拉偏</td>
+              <td>均值与标准差因数量级错位而产生偏移</td>
             </tr>
             <tr>
               <td>重复记录</td>
@@ -2620,16 +2634,16 @@
             <tr>
               <td>三类空值混填</td>
               <td>抄漏收缩率、未烧组合、过烧变形试样全填 0 或空白</td>
-              <td>分别记为 NA_缺失、矩阵标 —（未试）、状态列记过烧变形且性能标失效不可测</td>
-              <td>填 0 会把均值拉低上百 MPa；静默删行会掩盖过烧风险</td>
+              <td>分别记为 NA_缺失、矩阵标“—”（未试验）、状态列记过烧变形且性能标失效不可测</td>
+              <td>填 0 会使均值大幅降低上百 MPa；静默删行会掩盖过烧风险</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <p>企业里的配方单（工艺室维护）、装炉烧结日志（烧结间按“炉号 + 配方编号”登记装炉配方与温度）和性能报告（测试中心返回）往往分成三张独立表格，须通过共享列执行<strong>多表关联（Join）</strong>。在 Excel 中可用 Power Query 合并查询，在 Python 的 Pandas 中对应 merge 操作，二者都以试样检测明细表作左表、按共享键把烧结工艺和配方成分逐行补齐（<strong>左连接，Left Join</strong>）；若改用 Excel 的 XLOOKUP 函数，须特别留意：当右表连接键不唯一时，XLOOKUP 不会增行，而是静默返回匹配到的第一条记录，把错配直接藏进表里。</p>
+      <p>企业里的配方单（工艺室维护）、装炉烧结日志（烧结间按“炉号 + 配方编号”登记装炉配方与温度）和性能报告（测试中心返回）往往分成三张独立表格，须通过共享列执行<strong>多表关联（Join）</strong>。在 Excel 中可用 Power Query 合并查询，在 Python 的 Pandas 中对应 merge 操作，二者都以试样检测明细表作左表、按共享键把烧结工艺和配方成分逐行补齐（<strong>左连接，Left Join</strong>）；若改用 Excel 的 XLOOKUP 函数，须特别留意：当右表连接键不唯一时，XLOOKUP 不会增行，而是静默返回匹配到的第一条记录，使错误匹配隐蔽地留在结果表中。</p>
 
-      <p>多表关联最容易漏查的错误来自连接键选错（见图 3-2）。用配方主表（每个配方 1 行）连接试样明细表（F2 有 10 件试样）属于正常的<strong>一对多连接</strong>，合并后仍为 10 行。但若把装炉烧结日志和试样明细表合并时漏写了“炉号”、仅按“配方编号”连接，F2 在装炉日志里有 4 条记录（L1–L4）、在检测表里有 10 件试样，软件会把两边记录两两配对，触发<strong>多对多连接（Many-to-Many Join）</strong>，行数瞬间膨胀为 4 × 10 = 40 行，且把 1500 ℃ 的炉温错误贴到 1600 ℃ 的试样上。</p>
+      <p>多表关联最容易漏查的错误来自连接键选错（见图 3-2）。用配方主表（每个配方 1 行）连接试样明细表（F2 有 10 件试样）属于正常的<strong>一对多连接</strong>，合并后仍为 10 行。但若把装炉烧结日志和试样明细表合并时漏写了“炉号”、仅按“配方编号”连接，F2 在装炉日志里有 4 条记录（L1–L4）、在检测表里有 10 件试样，软件会把两边记录两两配对，触发<strong>多对多连接（Many-to-Many Join）</strong>，行数瞬间膨胀为 4 × 10 = 40 行，且把 1500 ℃ 的炉温错误关联至 1600 ℃ 的试样上。</p>
 
       <div class="tbl-title">图 3-2　多表关联（Join）中一对多连接与多对多膨胀对比</div>
       <div class="fig-box">
@@ -2677,7 +2691,7 @@
           <text x="519" y="135" font-size="10.5" fill="var(--error)">10 条 × 4 条交叉配对</text>
 
           <rect x="362" y="152" width="294" height="62" rx="2" fill="var(--card)" stroke="var(--error)" stroke-width="1.2" />
-          <text x="509" y="175" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">合并结果：暴涨至 40 行（虚增 4 倍）</text>
+          <text x="509" y="175" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">合并结果：骤增至 40 行（虚增 4 倍）</text>
           <text x="509" y="198" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">1500 ℃ 炉温被错误贴到 1600 ℃ 试样上</text>
 
           <text x="509" y="234" text-anchor="middle" font-size="11" fill="var(--error)">行数一旦异常增多，说明连接键在右表不唯一</text>
@@ -2696,9 +2710,9 @@
         <li><strong>透视（Pivot）</strong>：把分组维度的两个变量分别摆成行（烧结温度）和列（配方编号），把聚合结果填入对应单元格，明细长表就转换成了宽表矩阵。</li>
       </ol>
 
-      <p>在研发数据中直接一键透视容易踩中层级陷阱。回到表 3-2 中 <strong>1550 ℃ × F2</strong> 的记录：这一条件烧过两炉，L2 压了 2 件试样（372、376 MPa，炉均 374.0 MPa），L3 复烧压了 4 件试样（384、386、386、388 MPa，炉均 386.0 MPa）。如果跳过“炉号”直接把 6 件试样拉平汇总，与先按炉求均值、再跨炉汇总的<strong>两级分层聚合</strong>相比，均值、样本量和标准差都会改变（表 3-4）。</p>
+      <p>在研发数据中直接一键透视容易陷入层级混杂误区。回到表 3-2 中 <strong>1550 ℃ × F2</strong> 的记录：这一条件烧过两炉，L2 压了 2 件试样（372、376 MPa，单炉均值 374.0 MPa），L3 复烧压了 4 件试样（384、386、386、388 MPa，单炉均值 386.0 MPa）。如果跳过“炉号”直接将 6 件试样跨炉合并汇总，与先按炉求均值、再跨炉汇总的<strong>两级分层聚合</strong>相比，均值、样本量和标准差都会改变（表 3-4）。</p>
 
-      <div class="tbl-title">表 3-4　1550 ℃ × F2 一步拉平汇总与两级分层汇总的数值对照</div>
+      <div class="tbl-title">表 3-4　1550 ℃ × F2 跨炉直接合并汇总与两级分层汇总的数值对照</div>
       <div class="table-wrap">
         <table class="pure-table">
           <colgroup>
@@ -2719,24 +2733,24 @@
           </thead>
           <tbody>
             <tr>
-              <td>一步拉平（6 件混算）</td>
+              <td>直接合并汇总（6 件合并计算）</td>
               <td>382.0</td>
               <td>6 件</td>
               <td>6.45 MPa</td>
-              <td>L3 试样数多占 4/6 权重，均值被拉偏 +2.0 MPa；n = 6 虚增炉数；SD 混杂炉内与炉间波动</td>
+              <td>L3 试样数多占 4/6 权重，均值产生 +2.0 MPa 偏移；n = 6 虚增炉数；SD 混杂炉内与炉间波动</td>
             </tr>
             <tr>
-              <td>两级分层（先炉均再跨炉）</td>
+              <td>两级分层（先求单炉均值再跨炉汇总）</td>
               <td>380.0</td>
               <td>2 炉（6 件）</td>
               <td>8.49 MPa（炉间）</td>
-              <td>L2（374.0）与 L3（386.0）等权平均；n 反映真实独立炉数；炉间 SD 与炉内波动（L2 为 2.83、L3 为 1.63）分开记账</td>
+              <td>L2（374.0）与 L3（386.0）等权平均；n 反映真实独立炉数；炉间 SD 与炉内波动（L2 为 2.83、L3 为 1.63）分别统计记录</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <p><span class="key-claim">汇总矩阵的单元格均值应按独立试验单位（炉次）逐级聚合，并把炉次数与总试样数分开标注。</span>审核他人或软件生成的透视表时，只要发现同条件各炉试样数不等，就必须检查计算口径是否先按炉求均值，再跨炉汇总；若是同炉单件波动，只在明细层或辅助列单独报告，不与炉间标准差混算。</p>
+      <p><span class="key-claim">汇总矩阵的单元格均值应按独立试验单位（炉次）逐级聚合，并把炉次数与总试样数分开标注。</span>审核他人或软件生成的透视表时，只要发现同条件各炉试样数不等，就必须检查计算口径是否先按炉求均值，再跨炉汇总；若是同炉单件波动，只在明细层或辅助列单独报告，不与炉间标准差混合计算。</p>
 
       <h2 class="sub-heading">四、五类关联实验矩阵的构建与对齐</h2>
 
@@ -2771,7 +2785,7 @@
           <text x="214" y="151" text-anchor="middle" font-size="15" font-weight="700" fill="var(--muted-foreground)">→</text>
 
           <text x="338" y="141" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">② 两级分层聚合（Group By）</text>
-          <text x="338" y="161" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">先按炉号求炉均，再跨炉汇总</text>
+          <text x="338" y="161" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">先按炉号计算单炉均值，再跨炉汇总</text>
 
           <text x="462" y="151" text-anchor="middle" font-size="15" font-weight="700" fill="var(--muted-foreground)">→</text>
 
@@ -2798,12 +2812,12 @@
 
           <rect x="180" y="207" width="154" height="74" rx="3" fill="var(--card)" stroke="var(--border)" stroke-width="1.3" />
           <text x="257" y="229" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">抗弯强度矩阵</text>
-          <text x="257" y="249" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">两级炉均均值（MPa）</text>
-          <text x="257" y="267" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">未试标 —，失效单标</text>
+          <text x="257" y="249" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">两级分层均值（MPa）</text>
+          <text x="257" y="267" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">未试验标 —，失效单独标注</text>
 
           <rect x="346" y="207" width="154" height="74" rx="3" fill="var(--card)" stroke="var(--border)" stroke-width="1.3" />
           <text x="423" y="229" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">线收缩率矩阵</text>
-          <text x="423" y="249" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">两级炉均均值（%）</text>
+          <text x="423" y="249" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">两级分层均值（%）</text>
           <text x="423" y="267" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">同网格逐格对齐</text>
 
           <rect x="512" y="207" width="154" height="74" rx="3" fill="var(--card)" stroke="var(--border)" stroke-width="1.3" />
@@ -2915,7 +2929,7 @@
         </table>
       </div>
 
-      <div class="tbl-title">表 3-6b　抗弯强度矩阵（MPa，两级炉均均值）</div>
+      <div class="tbl-title">表 3-6b　抗弯强度矩阵（MPa，两级分层均值）</div>
       <div class="table-wrap">
         <table class="pure-table">
           <colgroup>
@@ -2960,7 +2974,7 @@
         </table>
       </div>
 
-      <div class="tbl-title">表 3-6c　线收缩率矩阵（%，两级炉均均值）</div>
+      <div class="tbl-title">表 3-6c　线收缩率矩阵（%，两级分层均值）</div>
       <div class="table-wrap">
         <table class="pure-table">
           <colgroup>
@@ -3005,7 +3019,7 @@
         </table>
       </div>
 
-      <div class="tbl-title">表 3-6d　显气孔率矩阵（其他性能矩阵示例，%，两级炉均均值）</div>
+      <div class="tbl-title">表 3-6d　显气孔率矩阵（其他性能矩阵示例，%，两级分层均值）</div>
       <div class="table-wrap">
         <table class="pure-table">
           <colgroup>
@@ -3050,7 +3064,7 @@
         </table>
       </div>
 
-      <p>矩阵不是把所有信息都塞进格子里的万能表。<strong>逐件试样读数、配料批号、炉内温区位置、异常或失效原因备注、单炉试样离散度</strong>都适合保留在试样明细长表中，不强行塞入矩阵。矩阵用于一眼看清全局格局与多指标边界；当要做同炉配对检验（4.4）、方差分析（5.2）或训练预测模型（第 8 章）时，必须直接读取原始明细长表。</p>
+      <p>矩阵不是将全部信息都填入单元格的汇总表。<strong>逐件试样读数、配料批号、炉内温区位置、异常或失效原因备注、单炉试样离散度</strong>都适合保留在试样明细长表中，不强行归入汇总矩阵。矩阵用于直观呈现全局格局与多指标边界；当要做同炉配对检验（4.4）、方差分析（5.2）或训练预测模型（第 8 章）时，必须直接读取原始明细长表。</p>
 
       <h2 class="sub-heading">五、利用关联矩阵开展研发分析与安排下一轮试验</h2>
 
@@ -3067,7 +3081,7 @@
 
       <div class="quiz-box">
         <p><strong>情境（教学设例）：</strong>某研发人员整理配方 F2 跨 3 炉（1500 ℃ L0、1550 ℃ L1、1550 ℃ L2）的 12 行试样检测明细表（其中 L0 占 5 件、L1 占 2 件、L2 占 5 件），与装炉烧结日志（含 3 条 F2 装炉记录）左连接后，发现中间表从 12 行膨胀到了 36 行；他改用联合键修回 12 行后直接按“温度 × 配方”一键透视，报告称“1550 ℃ × F2 的平均抗弯强度为 302.9 MPa（n = 7）”。调取 1550 ℃ × F2 的 7 行原始记录如下：L1 炉测得 2 件正常试样（340、344 MPa）；L2 炉测得 4 件正常试样（356、358、360、362 MPa），另有 1 件试样压裂无法测试，脚本将其抗弯强度填成 0 MPa 后一并求平均。</p>
-        <p style="margin-bottom:0;"><strong>问题：</strong>（1）指出这份数据处理全流程中的三处错误（分别涉及初次多表关联、空值清洗与汇总层级）；（2）按正确流程重新计算 1550 ℃ × F2 的两级炉均均值、独立炉数与失效标注，并说明为何它不同于直接把 6 件正常试样求均值得到的 353.3 MPa。</p>
+        <p style="margin-bottom:0;"><strong>问题：</strong>（1）指出这份数据处理全流程中的三处错误（分别涉及初次多表关联、空值清洗与汇总层级）；（2）按正确流程重新计算 1550 ℃ × F2 的两级分层均值、独立炉数与失效标注，并说明为何它不同于直接把 6 件正常试样求均值得到的 353.3 MPa。</p>
 
         <details class="answer-toggle">
           <summary>查看参考思路</summary>
@@ -3075,10 +3089,10 @@
             <p><strong>（1）三处错误：</strong></p>
             <ul class="clean-list">
               <li><strong>初次多表关联发生多对多膨胀</strong>：合并后行数由 12 行变成 36 行（恰为 3 倍），说明连接装炉日志与检测明细表时漏掉了“炉号”、仅按“配方编号”匹配，导致 3 条装炉记录与 12 行试样交叉配对。</li>
-              <li><strong>将检测失败试样误填为 0 MPa</strong>：压裂无法测试属于工艺或制样失效状态，不是测得 0 MPa 的强度读数；填 0 后把 7 条记录的均值拉低至 302.9 MPa，掩盖了真实强度水平。</li>
-              <li><strong>跨炉直接把试样拉平汇总</strong>：L1 仅 2 件、L2 有 4 件正常试样，一键透视直接混算不仅把独立炉数从 2 炉虚报成 6 或 7，还会让试样更多的 L2 占 4/6 权重，把均值拉向 L2。</li>
+              <li><strong>将检测失败试样误填为 0 MPa</strong>：压裂无法测试属于工艺或制样失效状态，不是测得 0 MPa 的强度读数；填 0 后把 7 条记录的使均值降至 302.9 MPa，掩盖了真实强度水平。</li>
+              <li><strong>跨炉直接合并试样汇总</strong>：L1 仅 2 件、L2 有 4 件正常试样，直接合并计算不仅把独立炉数从 2 炉虚报成 6 或 7，还会让试样更多的 L2 占 4/6 权重，使均值向 L2 偏移。</li>
             </ul>
-            <p style="margin-bottom:0;"><strong>（2）正确两级分层计算：</strong>剔除错误填 0 的压裂件并单列失效标注后，第一步按炉求炉均：L1 炉均 = (340 + 344) ÷ 2 = <strong>342.0 MPa</strong>，L2 炉均 = (356 + 358 + 360 + 362) ÷ 4 = <strong>359.0 MPa</strong>；第二步跨炉等权汇总：条件均值 = (342.0 + 359.0) ÷ 2 = <strong>350.5 MPa</strong>，独立炉数 <strong>n = 2 炉</strong>（有效试样 6 件，另注明 L2 有 1 件压裂失效试样须独立排查）。若直接按 6 件正常试样拉平求均值，得到 (340+344+356+358+360+362) ÷ 6 = 353.3 MPa，比两级炉均均值偏高 2.8 MPa，原因正是 L2 试样数翻倍抢占了额外权重。</p>
+            <p style="margin-bottom:0;"><strong>（2）正确两级分层计算：</strong>剔除错误填 0 的压裂件并单列失效标注后，第一步按炉计算单炉均值：L1 单炉均值 = (340 + 344) ÷ 2 = <strong>342.0 MPa</strong>，L2 单炉均值 = (356 + 358 + 360 + 362) ÷ 4 = <strong>359.0 MPa</strong>；第二步跨炉等权汇总：条件均值 = (342.0 + 359.0) ÷ 2 = <strong>350.5 MPa</strong>，独立炉数 <strong>n = 2 炉</strong>（有效试样 6 件，另注明 L2 有 1 件压裂失效试样须独立排查）。若直接按 6 件正常试样直接合并求均值，得到 (340+344+356+358+360+362) ÷ 6 = 353.3 MPa，比两级分层均值偏高 2.8 MPa，原因正是 L2 试样数量增至两倍从而占据了更大权重。</p>
           </div>
         </details>
       </div>
@@ -3094,14 +3108,14 @@
 
       <div class="lesson-recap">
         <div class="lesson-recap-head">本节核心要点（3.3）</div>
-        <p><strong>不完整历史矩阵读法：</strong>A(1600 ℃ 358)、B(1550 ℃ 350，1600 未测)、C(1500 ℃ 355 → 1550 ℃ 342 已过烧)。不能按历史最高值排座次（把 B 的未测空位当成了天花板），最值钱的下一炉是 <strong>1600 ℃ 补测 B（并同炉放 A 对照）</strong>。</p>
+        <p><strong>不完整历史矩阵读法：</strong>A(1600 ℃ 358)、B(1550 ℃ 350，1600 未测)、C(1500 ℃ 355 → 1550 ℃ 342 已过烧)。不能仅按历史最大值直接排序（将配方 B 未测条件的空白误当作其性能上限），信息价值最高的下一炉试验是 <strong>1600 ℃ 补测 B（并同炉放 A 对照）</strong>。</p>
       </div>
 
       <p>按 3.2 节把实验记录整理成结构化明细表与对齐矩阵后，本节进入分组图形比较与交叉表排查。从本节开始，我们引入一组<strong>贯穿第 3–5 章的氧化铝助烧剂抗弯强度案例（教学设例）</strong>：老配方 A 与新助烧剂配方 B 在 4 炉中烧结，得到两组抗弯强度均值——配方 A 为 320、340、358、330 MPa（均值 337.0、SD = 16.2 MPa），配方 B 为 330、352、366、340 MPa（均值 347.0、SD = 15.5 MPa）。</p>
 
       <h2 class="sub-heading">一、分组散点图：能看清什么，不能直接下什么结论</h2>
 
-      <p>把分组后的全部散点画出来（见图 3-4），能立刻看到两件事：每组自身的跨度大小，以及两组个体读数的重叠情况。但须守住一条边界：<strong>个体散点高度重叠，并不直接说明均值差一定来自随机波动</strong>。图 3-4 右侧的配方 A 与 B 个体范围高度重叠，均值差为 +10 MPa——它究竟是不是随机起伏，取决于独立样本量、试验结构与是否同炉配对（第 4.4 节再回到这同一组 4 炉数据，按同炉配对后统计结论会从跨 0 转为全在 0 右侧）。</p>
+      <p>把分组后的全部散点画出来（见图 3-4），能立刻看到两件事：每组自身的跨度大小，以及两组个体读数的重叠情况。但须守住一条边界：<strong>个体散点高度重叠，并不直接说明均值差一定来自随机波动</strong>。图 3-4 右侧的配方 A 与 B 个体范围高度重叠，均值差为 +10 MPa——它究竟是不是随机起伏，取决于独立样本量、试验结构与是否同炉配对（第 4.4 节再回到这同一组 4 炉数据，按同炉配对后置信区间会由包含 0 转为完全位于 0 的右侧）。</p>
 
       <div class="tbl-title">图 3-4　分组散点图对比：离散小（左）与离散大、重叠高（右，贯穿案例 A/B 4 炉数据）</div>
       <div class="fig-box">
@@ -3151,7 +3165,7 @@
         </svg>
       </div>
 
-      <h2 class="sub-heading">二、交叉表：用“计数 + 均值”排查空缺、绑定与定下一炉</h2>
+      <h2 class="sub-heading">二、交叉表：用“计数 + 均值”排查空缺、混杂绑定并确定下一炉试验</h2>
 
       <p>历史研发表往往是不完整矩阵。把“配方 × 烧结温度”排成<strong>交叉表</strong>，每格同时写出<strong>炉数 n 与均值</strong>（见表 3-7），除了排查 1.2 节讲过的辛普森悖论外，还有三项直接服务于下一炉安排的用途：</p>
 
@@ -3196,9 +3210,9 @@
       </div>
 
       <ol class="clean-list">
-        <li><strong>识别未测空缺</strong>：一眼看到 1500 ℃ 缺配方 A、1600 ℃ 缺配方 B 与 C，防止后续软件把空白当 0 或偷偷外推。</li>
+        <li><strong>识别未测空缺</strong>：一眼看到 1500 ℃ 缺配方 A、1600 ℃ 缺配方 B 与 C，防止后续软件把空白当 0 或隐性外推。</li>
         <li><strong>识别因素绑定（难以拆分）</strong>：表 3-7 的高样本格沿左下到右上分布（A 集中在 1600 ℃、C 集中在 1500 ℃），说明历史操作中“助剂越多、炉温越低”，配方与温度高度绑定；唯一有重叠比较的窗口只在 <strong>1550 ℃</strong> 这一行。</li>
-        <li><strong>锁定下一炉最有价值的补充点</strong>：如果想分清“高助剂 C 在高温下是不是过烧、B 在 1600 ℃ 能否超过 A”，最值钱的下一炉不是继续在 1500 ℃ 补测 C，而是在 <strong>1550 ℃ 补齐 A/B/C 同炉对照</strong>，或在 <strong>1600 ℃ 补测 B</strong>（填补关键空格）。</li>
+        <li><strong>锁定下一炉最有价值的补充点</strong>：如果想分清“高助剂 C 在高温下是不是过烧、B 在 1600 ℃ 能否超过 A”，信息价值最高的下一炉试验不是继续在 1500 ℃ 补测 C，而是在 <strong>1550 ℃ 补齐 A/B/C 同炉对照</strong>，或在 <strong>1600 ℃ 补测 B</strong>（填补关键空格）。</li>
       </ol>
 
       <h2 class="sub-heading">练习（3.3）</h2>
@@ -3228,8 +3242,8 @@
       <div class="lesson-recap">
         <div class="lesson-recap-head">本节核心要点（3.4）</div>
         <p><strong>1. 步长与局部斜率：</strong><strong>步长</strong>是相邻两个试验条件的间隔（如 1500→1550 步长 50 ℃，1500→1600 步长 100 ℃）。步长不同时，必须用“性能变化 ÷ 步长”算<strong>局部斜率</strong>再比快慢，据此分出平台区、快速变化区与转折区。</p>
-        <p><strong>2. 贴边点不能直接定型：</strong>1600 ℃ × M4（4.02% / 38.15%）仅高出 38.0% 门槛 0.15 个百分点，又缺少重复误差与波动数据，且处于高斜率区，微小漂移即跌破底线。</p>
-        <p><strong>3. 热力图禁平滑插值：</strong>没烧过的空格必须留白或打叉，不能任由软件按邻格算过渡数涂色（平滑插值），防把猜测当实测。</p>
+        <p><strong>2. 临近规格边界的条件不可直接定型：</strong>1600 ℃ × M4（4.02% / 38.15%）仅高出 38.0% 门槛 0.15 个百分点，又缺少重复误差与波动数据，且处于高斜率区，微小漂移即低于规格下限。</p>
+        <p><strong>3. 热力图禁平滑插值：</strong>没烧过的空格必须留白或标注“未测”，不能任由软件按邻格插值着色（平滑插值），防把猜测当实测。</p>
       </div>
 
       <h2 class="sub-heading">一、趋势定量读取：相邻差值、局部斜率与步长换算</h2>
@@ -3385,7 +3399,7 @@
           <rect x="596" y="84" width="44" height="36" fill="transparent" stroke="var(--border)" />
 
           <rect x="464" y="120" width="44" height="36" fill="var(--primary)" fill-opacity="0.32" stroke="var(--primary)" stroke-width="1.6" /><text x="486" y="142" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--foreground)">候选</text>
-          <rect x="508" y="120" width="44" height="36" fill="var(--primary)" fill-opacity="0.22" stroke="var(--primary)" stroke-width="1.4" stroke-dasharray="3,2" /><text x="530" y="142" text-anchor="middle" font-size="11" font-weight="700" fill="var(--foreground)">贴边</text>
+          <rect x="508" y="120" width="44" height="36" fill="var(--primary)" fill-opacity="0.22" stroke="var(--primary)" stroke-width="1.4" stroke-dasharray="3,2" /><text x="530" y="142" text-anchor="middle" font-size="11" font-weight="700" fill="var(--foreground)">临近边界</text>
           <rect x="552" y="120" width="44" height="36" fill="transparent" stroke="var(--border)" />
           <rect x="596" y="120" width="44" height="36" fill="transparent" stroke="var(--border)" />
 
@@ -3423,7 +3437,7 @@
       <div class="lesson-recap">
         <div class="lesson-recap-head">本节核心要点（3.5）</div>
         <p><strong>1. 过烧开裂不删也不填 0：</strong>5 根试条 3 根过烧开裂时，拆成两项并列报——工艺良率 2/5（40%）+ 完好件实测 380、384 MPa，防幸存者偏差。</p>
-        <p><strong>2. 敏感性分析（Sensitivity Analysis）：</strong>4 根试条 350、356、350、210 MPa，查不出测错（如断口真有大气孔）绝不私删；保留 4 件均值 = <strong>316.5 MPa</strong>，删去 210 后 3 件均值 = <strong>352.0 MPa</strong>（差 +35.5 MPa）——<span class="key-claim">两种口径都算出来并单独汇报</span>，同步排查低值断口缺陷。</p>
+        <p><strong>2. 敏感性分析（Sensitivity Analysis）：</strong>4 根试条 350、356、350、210 MPa，查不出测错（如断口真有大气孔）严禁擅自删除；保留 4 件均值 = <strong>316.5 MPa</strong>，删去 210 后 3 件均值 = <strong>352.0 MPa</strong>（差 +35.5 MPa）——<span class="key-claim">两种口径都算出来并单独汇报</span>，同步排查低值断口缺陷。</p>
       </div>
 
       <p>3.2 节已在清洗阶段把“未做试验”标为 — 并初步分开了漏抄与过烧变形；本节从统计性质进一步区分缺失值、删失数据与工艺失效状态三类记录，并建立离群极值的三步敏感性处置法。</p>
@@ -3461,7 +3475,7 @@
             <tr>
               <td>试样过烧开裂或变形，根本无法测试</td>
               <td><strong>已观测到的工艺失效状态</strong></td>
-              <td>后续力学性能本身无定义；须单独统计完好率与失效模式作为独立指标，绝不能直接删空只报幸存者均值</td>
+              <td>后续力学性能本身无定义；须单独统计完好率与失效模式作为独立指标，严禁直接按空值删除只报幸存者均值</td>
             </tr>
           </tbody>
         </table>
@@ -3525,8 +3539,8 @@
 
       <ol class="clean-list">
         <li><strong>先查原始记录与实物</strong>：核对小数点录入错、单位错、夹具打滑或断口缺陷。</li>
-        <li><strong>分清“记录/操作错”与“真实材料行为”</strong>：确认为录入或仪器故障的，凭依据更正或剔除并留痕；属于真实失效（如脆性大缺陷低强点）的，不能随手删除。</li>
-        <li><strong>原因未明时做敏感性分析</strong>：保留与剔除各算一次。两种算法排序一致则结论稳健；一删就变结论，说明结论压在单点上，须补复验并同步呈现两组结果。</li>
+        <li><strong>分清“记录/操作错”与“真实材料行为”</strong>：确认为录入或仪器故障的，凭依据更正或剔除并留痕；属于真实失效（如脆性大缺陷低强度试样）的，不可随意删除。</li>
+        <li><strong>原因未明时做敏感性分析</strong>：保留与剔除各算一次。两种算法排序一致则结论稳健；一删就变结论，说明结论过度依赖单个数据点，须补复验并同步呈现两组结果。</li>
       </ol>
 
       <h2 class="sub-heading">练习（3.5）</h2>
@@ -3538,8 +3552,8 @@
         <details class="answer-toggle">
           <summary>查看参考思路</summary>
           <div class="answer-body">
-            <p><strong>（1）敏感性计算：</strong>保留全部 4 个实测值时，均值 = (210 + 348 + 352 + 356) ÷ 4 = <strong>316.5 MPa</strong>；删去 210 MPa 后，均值 = (348 + 352 + 356) ÷ 3 = <strong>352.0 MPa</strong>。仅删去 1 个点就把平均强度人为拔高了 <strong>35.5 MPa</strong>，足以改变配方选型判断。</p>
-            <p style="margin-bottom:0;"><strong>（2）两类错误与正确报告：</strong>第一，弯曲变形无法测试属于<strong>已观测到的工艺失效状态</strong>（1/5，20% 报废率），不能当普通空格删掉，须单独报告“完好率 80%（4/5）”；第二，未核查 210 MPa 的断口与测试记录就主观删点掩盖了低强失效风险。完整报告应给出完好率、全部 4 个散点、中位数（350 MPa）以及保留/剔除 210 MPa 的敏感性对比，并核查变形与 210 MPa 断口原因。</p>
+            <p><strong>（1）敏感性计算：</strong>保留全部 4 个实测值时，均值 = (210 + 348 + 352 + 356) ÷ 4 = <strong>316.5 MPa</strong>；删去 210 MPa 后，均值 = (348 + 352 + 356) ÷ 3 = <strong>352.0 MPa</strong>。仅删去 1 个点就把平均强度人为抬高了 <strong>35.5 MPa</strong>，足以改变配方选型判断。</p>
+            <p style="margin-bottom:0;"><strong>（2）两类错误与正确报告：</strong>第一，弯曲变形无法测试属于<strong>已观测到的工艺失效状态</strong>（1/5，20% 报废率），不能当普通空格删掉，须单独报告“完好率 80%（4/5）”；第二，未核查 210 MPa 的断口与测试记录就主观删点掩盖了低强度失效风险。完整报告应给出完好率、全部 4 个散点、中位数（350 MPa）以及保留/剔除 210 MPa 的敏感性对比，并核查变形与 210 MPa 断口原因。</p>
           </div>
         </details>
       </div>
@@ -3565,21 +3579,21 @@
 
       <div class="lesson-recap">
         <div class="lesson-recap-head">本节核心要点（4.1）</div>
-        <p><strong>1. 条件概率（Conditional Probability）：</strong>假设两配方无差异时，连烧 2 炉全高概率为 25%，4 炉降到 6.25%，6 炉降到 1.56%。样本越少，单靠随机起伏越容易出现“全高”的假象。</p>
+        <p><strong>1. 条件概率（Conditional Probability）：</strong>假设两配方无差异时，连续 2 炉均偏高概率为 25%，4 炉降到 6.25%，6 炉降到 1.56%。样本越少，单靠随机起伏越容易出现“全高”的假象。</p>
         <p><strong>2. 抽样分布（Sampling Distribution）与两层重复：</strong>独立重复扩大到 4 倍，样本均值波动按 √n 缩窄一半（12 → 6 → 3 MPa）。<span class="key-claim">1 炉 16 根只提高单炉均值精度；4 炉 × 4 根同时收窄炉内与炉间两层波动</span>，估计长期平均强度更准。</p>
       </div>
 
       <p>第 3 章用图形看出了数据差值与离散跨度。第 4 章回答下一个问题：<strong>手头几炉测出来的差值，有多大可能只是随机起伏，有多大把握反映配方的稳定水平？</strong>回答这个问题，先要建立概率与抽样分布的直觉。</p>
 
-      <h2 class="sub-heading">一、概率与条件概率：为什么小样本容易偶然撞出极端结果</h2>
+      <h2 class="sub-heading">一、概率与条件概率：为什么小样本容易偶然出现极端结果</h2>
 
       <ul class="clean-list">
         <li><strong>随机事件与概率</strong>：每次烧结都带随机波动，某个结果（例如“这一炉新配方 B 测得高于老配方 A”）就是一个随机事件；它在大量重复试验中出现的长期比例就是<strong>概率</strong>（0 到 1 之间）。</li>
         <li><strong>条件概率</strong>：在<strong>已经设定某个前提条件</strong>的情况下，某事件发生的概率。统计检验（4.3 节）正是建立在条件概率之上——例如先假设“B 与 A 真实水平完全相等”（此时每炉 B 高于 A 或低于 A 的机会各占 50%），再算在这个前提下碰巧出现当前结果的概率：
-          连烧 <strong>2 炉</strong>全是 B 高于 A 的概率为 0.5 × 0.5 = <strong>25%</strong>（每 4 次无差异试验就有 1 次碰巧出现）；连烧 <strong>4 炉</strong>全是 B 高于 A 的概率降到 0.5⁴ = <strong>6.25%</strong>；连烧 <strong>6 炉</strong>全高则降到 <strong>1.56%</strong>。</li>
+          连续 <strong>2 炉</strong>均为 B 高于 A 的概率为 0.5 × 0.5 = <strong>25%</strong>（每 4 次无差异试验就有 1 次碰巧出现）；连续 <strong>4 炉</strong>均为 B 高于 A 的概率降到 0.5⁴ = <strong>6.25%</strong>；连续 <strong>6 炉</strong>全高则降到 <strong>1.56%</strong>。</li>
       </ul>
 
-      <p>这个简单的比例说明了一件事：<strong>样本越少，即便两个配方毫无差别，单靠运气也越容易撞出“全正”或“偏高”的假象</strong>。</p>
+      <p>这个简单的比例说明了一件事：<strong>样本越少，即便两个配方毫无差别，单靠运气也越容易偶然出现“全部为正”或“系统偏高”的假象</strong>。</p>
 
       <h2 class="sub-heading">二、总体、样本与抽样分布</h2>
 
@@ -3614,8 +3628,8 @@
 
       <p>在独立同分布前提下，独立样本量扩大到 <strong>4 倍</strong>，样本均值分布的标准差才缩小一半（按 √n 缩窄）。实际烧结时须分清两种重复各自改善哪一层精度：</p>
       <ul class="clean-list">
-        <li><strong>增加同炉试条数量</strong>：能够压低该炉内的成型、位置与测量随机误差，<strong>提高对这一炉平均性能的估计精度</strong>；但它不增加独立炉次数，消不掉炉次之间的波动。</li>
-        <li><strong>增加独立炉次数</strong>：同时压低炉间波动对长期平均性能估计的影响。</li>
+        <li><strong>增加同炉试条数量</strong>：能够减小该炉内的成型、位置与测量随机误差，<strong>提高对这一炉平均性能的估计精度</strong>；但它不增加独立炉次数，无法消除炉次之间的波动。</li>
+        <li><strong>增加独立炉次数</strong>：同时减小炉间波动对长期平均性能估计的影响。</li>
       </ul>
 
       <h2 class="sub-heading">练习（4.1）</h2>
@@ -3628,7 +3642,7 @@
           <summary>查看参考思路</summary>
           <div class="answer-body">
             <p>方案一放 16 根试条，能提高对<strong>这一单炉内部</strong>平均强度的估计精度（炉内试样误差小）；但炉次独立重复只有 1 次，一旦这一炉炉温偏高或偏低，16 根试条会一起偏，炉间偏差无法抵消。</p>
-            <p style="margin-bottom:0;">方案二有 4 次独立配料与炉次重复，每炉内又有 4 根试条压低炉内波动，能同时收窄炉内与炉间两层随机波动，因此估计长期平均强度更准。</p>
+            <p style="margin-bottom:0;">方案二有 4 次独立配料与炉次重复，每炉内又有 4 根试条减小炉内波动，能同时收窄炉内与炉间两层随机波动，因此估计长期平均强度更准。</p>
           </div>
         </details>
       </div>
@@ -3644,8 +3658,8 @@
 
       <div class="lesson-recap">
         <div class="lesson-recap-head">本节核心要点（4.2）</div>
-        <p><strong>1. SD 管单件，95% CI 管平均值（或配方差值）：</strong>16 件试样均值 340、SD = 16、SE = 4、95% CI = 331–349 MPa。正态下 ±1 SD 包约 68% 单件、±2 SD（308–372）才包约 95% 单件；<span class="key-claim">绝不把均值 95% CI 当成 95% 单件产品范围</span>（按 SD = 16，约 57% 单件落在 331–349 外，约 10.6% 低于 320）。</p>
-        <p><strong>2. 小样本区间变宽的双重原因：</strong>区间 = 估计值 ± t 临界倍数 × SE；样本少时 SE 变大，t 倍数也从 1.96（大样本）跃升到 3.18（n = 4）和 4.30（n = 3）。差值 95% CI 看是否跨 0、以及上限能否越过工程门槛。</p>
+        <p><strong>1. SD 度量单件离散程度，95% CI 估计总体均值范围（或配方差值）：</strong>16 件试样均值 340、SD = 16、SE = 4、95% CI = 331–349 MPa。正态下 ±1 SD 覆盖约 68% 的单件、±2 SD（308–372）才包约 95% 单件；<span class="key-claim">绝不把均值 95% CI 当成 95% 单件产品范围</span>（按 SD = 16，约 57% 单件落在 331–349 外，约 10.6% 低于 320）。</p>
+        <p><strong>2. 小样本区间变宽的双重原因：</strong>区间 = 估计值 ± t 临界倍数 × SE；样本少时 SE 变大，t 倍数也从 1.96（大样本）跃升到 3.18（n = 4）和 4.30（n = 3）。差值 95% CI 看是否包含 0、以及上限能否越过工程门槛。</p>
       </div>
 
       <h2 class="sub-heading">一、分开四个量：极差、标准差、标准误与置信区间</h2>
@@ -3751,20 +3765,20 @@
           <line x1="482" y1="77" x2="482" y2="91" stroke="var(--primary)" stroke-width="2" />
           <circle cx="474" cy="84" r="3.8" fill="var(--primary)" />
           <text x="494" y="80" font-size="11.5" font-weight="700" fill="var(--primary)">同炉配对（4.4 节）</text>
-          <text x="494" y="96" font-size="11" fill="var(--primary)">+7.4 至 +12.6（不跨 0）</text>
+          <text x="494" y="96" font-size="11" fill="var(--primary)">+7.4 至 +12.6（不含 0）</text>
 
           <!-- 独立样本 CI: −17(388)..+37(560)，严格关于 +10(474) 对称 -->
           <line x1="388" y1="146" x2="560" y2="146" stroke="var(--muted-foreground)" stroke-width="2.4" />
           <line x1="388" y1="139" x2="388" y2="153" stroke="var(--muted-foreground)" stroke-width="1.8" />
           <line x1="560" y1="139" x2="560" y2="153" stroke="var(--muted-foreground)" stroke-width="1.8" />
           <circle cx="474" cy="146" r="4" fill="var(--muted-foreground)" />
-          <text x="494" y="172" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">忽略配对按独立样本：−17 至 +37（跨 0）</text>
+          <text x="494" y="172" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">忽略配对按独立样本：−17 至 +37（包含 0）</text>
 
           <text x="494" y="222" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">同组 4 炉数据，是否配对使区间宽差约十倍</text>
         </svg>
       </div>
 
-      <p>95% 置信区间的含义是：按相同方法独立重复抽样构造区间，长期约 95% 的区间会覆盖未知的总体均值（或总体差值）。读图须区分：<strong>均值置信区间框住的是总体均值，不是 95% 的单件试样范围</strong>。</p>
+      <p>95% 置信区间的含义是：按相同方法独立重复抽样构造区间，长期约 95% 的区间会覆盖未知的总体均值（或总体差值）。读图须区分：<strong>均值置信区间覆盖的是总体均值，不是 95% 的单件试样范围</strong>。</p>
 
       <h2 class="sub-heading">练习（4.2）</h2>
 
@@ -3792,9 +3806,9 @@
 
       <div class="lesson-recap">
         <div class="lesson-recap-head">本节核心要点（4.3）</div>
-        <p><strong>1. t 统计量与 p 值方向：</strong>t = 两配方平均差值（信号） ÷ 差值标准误（波动）。<span class="key-claim">差值越大 → t 越大 → p 值越小；波动越大 → t 越小 → p 值越大</span>。95% CI 不跨 0 ↔ p &lt; 0.05。</p>
-        <p><strong>2. 决策必须对照工程门槛（+20 MPa 案例）：</strong>方案甲（+1 到 +7，p = 0.01）显著但无工程价值 → 停手；方案乙（−17 到 +69，p = 0.12）3 炉功效不足 → 不能淘汰，补炉复验；方案丙（+10 到 +40）确认有效但下限低于 +20 → 按换料成本决定试产或补炉定幅度。</p>
-        <p><strong>3. 多重比较风险：</strong>10 配方两两比较（45 对）× 5 指标 = 225 次检验，无差异时单靠 5% 假阳性率就预期出现约 11 个 p &lt; 0.05 假亮点；须做多组联合检验与多重比较校正，并单独独立复验。</p>
+        <p><strong>1. t 统计量与 p 值方向：</strong>t = 两配方平均差值（信号） ÷ 差值标准误（波动）。<span class="key-claim">差值越大 → t 越大 → p 值越小；波动越大 → t 越小 → p 值越大</span>。95% CI 不包含 0 ↔ p &lt; 0.05。</p>
+        <p><strong>2. 决策必须对照工程门槛（+20 MPa 案例）：</strong>方案甲（+1 到 +7，p = 0.01）显著但无工程价值 → 终止该方案；方案乙（−17 到 +69，p = 0.12）3 炉功效不足 → 不能淘汰，补炉复验；方案丙（+10 到 +40）确认有效但下限低于 +20 → 按换料成本决定试产或补炉定幅度。</p>
+        <p><strong>3. 多重比较风险：</strong>10 配方两两比较（45 对）× 5 指标 = 225 次检验，无差异时单靠 5% 假阳性率就预期出现约 11 个 p &lt; 0.05 假阳性结果；须做多组联合检验与多重比较校正，并单独独立复验。</p>
       </div>
 
       <h2 class="sub-heading">一、p 值、两类错误与统计功效</h2>
@@ -3820,7 +3834,7 @@
             <tr>
               <td>第一类错误（假阳性）</td>
               <td>实际无改善，却判定显著有效</td>
-              <td>把随机波动当成有效配方，白投入放大试烧或换料成本</td>
+              <td>把随机波动当成有效配方，无效投入放大试烧或换料成本</td>
             </tr>
             <tr>
               <td>第二类错误（假阴性）</td>
@@ -3836,9 +3850,9 @@
         </table>
       </div>
 
-      <p><strong>统计功效由四个因素决定</strong>：① 想分辨的最小改善幅度越大，功效越高；② 数据固有波动（SD）越小，功效越高；③ 独立重复次数越多，功效越高；④ 显著性门槛设得越严（如 0.01 比 0.05），功效越低。明白这四项关系，就能判断“只再加烧 1 炉”到底够不够检出目标改善，还是根本功效不足。</p>
+      <p><strong>统计功效由四个因素决定</strong>：① 想分辨的最小改善幅度越大，功效越高；② 数据固有波动（SD）越小，功效越高；③ 独立重复次数越多，功效越高；④ 显著性门槛设得越严（如 0.01 比 0.05），功效越低。明白这四项关系，就能判断“只再加烧 1 炉”是否具备足够功效以检出目标改善，还是根本功效不足。</p>
 
-      <p>此外须警惕<strong>多重比较</strong>：如果一轮试验两两比较 10 个配方（共 10 × 9 ÷ 2 = 45 对组合）、同时考察 5 项性能指标，总计要做 <strong>225 次检验</strong>；即使所有配方毫无差别，单靠运气也会冒出多个 p &lt; 0.05 的假亮点。对多组筛选发现的亮点，须结合多组联合检验与多重比较校正（5.2 节），并通过独立复验确认。</p>
+      <p>此外须警惕<strong>多重比较</strong>：如果一轮试验两两比较 10 个配方（共 10 × 9 ÷ 2 = 45 对组合）、同时考察 5 项性能指标，总计要做 <strong>225 次检验</strong>；即使所有配方毫无差别，单靠运气也会出现多个 p &lt; 0.05 的假阳性结果。对多组筛选发现的亮点，须结合多组联合检验与多重比较校正（5.2 节），并通过独立复验确认。</p>
 
       <h2 class="sub-heading">二、把统计显著与工程门槛放进同一张决策图</h2>
 
@@ -3857,25 +3871,25 @@
           <text x="12" y="50" font-size="12" font-weight="700" fill="var(--primary)">① 显著且达标</text>
           <line x1="334" y1="46" x2="454" y2="46" stroke="var(--primary)" stroke-width="2.6" />
           <circle cx="394" cy="46" r="4.2" fill="var(--primary)" />
-          <text x="468" y="50" font-size="12" fill="var(--foreground)">全超门槛 → 推进导入</text>
+          <text x="468" y="50" font-size="12" fill="var(--foreground)">下限超过门槛 → 推进导入</text>
 
           <!-- ② 不跨0但跨门槛（新增高频情形！） -->
           <text x="12" y="94" font-size="12" font-weight="700" fill="var(--primary)">② 有效但未确认达标</text>
           <line x1="230" y1="90" x2="410" y2="90" stroke="var(--primary)" stroke-width="2.4" />
           <circle cx="320" cy="90" r="4.2" fill="var(--primary)" />
-          <text x="424" y="94" font-size="12" fill="var(--foreground)">不跨 0 但跨门槛 → 复验定幅度</text>
+          <text x="424" y="94" font-size="12" fill="var(--foreground)">不含 0 但跨越门槛 → 补充复验以确定幅度</text>
 
           <!-- ③ 显著但低于门槛 -->
           <text x="12" y="138" font-size="12" font-weight="700" fill="var(--foreground)">③ 显著但无工程价值</text>
           <line x1="184" y1="134" x2="236" y2="134" stroke="var(--foreground)" stroke-width="2.4" />
           <circle cx="210" cy="134" r="4.2" fill="var(--foreground)" />
-          <text x="324" y="138" font-size="12" fill="var(--muted-foreground)">不跨 0 但全低于门槛 → 不投产</text>
+          <text x="324" y="138" font-size="12" fill="var(--muted-foreground)">不含 0 但上限低于门槛 → 不投产</text>
 
           <!-- ④ 跨0但上限超门槛 -->
           <text x="12" y="182" font-size="12" font-weight="700" fill="var(--foreground)">④ 证据不足待复验</text>
           <line x1="132" y1="178" x2="416" y2="178" stroke="var(--primary)" stroke-width="2.2" stroke-dasharray="5,3" />
           <circle cx="274" cy="178" r="4.2" fill="var(--card)" stroke="var(--primary)" stroke-width="2" />
-          <text x="430" y="182" font-size="12" fill="var(--foreground)">跨 0 且上限超门槛 → 补炉复验</text>
+          <text x="430" y="182" font-size="12" fill="var(--foreground)">包含 0 且上限超过门槛 → 补炉复验</text>
 
           <!-- ⑤ 上限低于门槛 -->
           <text x="12" y="226" font-size="12" font-weight="700" fill="var(--muted-foreground)">⑤ 上限低于门槛</text>
@@ -3896,7 +3910,7 @@
           <summary>查看参考思路</summary>
           <div class="answer-body">
             <p><strong>方案甲（情形 ③）：</strong>统计显著但 95% CI 上限仅 7 MPa，远低于 20 MPa 门槛，停止投入。</p>
-            <p><strong>方案乙（情形 ④）：</strong>3 对炉次功效不足，区间跨 0 但上限高达 +69 MPa，不能据此判无效，应预先规划足够炉次的独立复验（避免烧一炉偷看一次 p 值）。</p>
+            <p><strong>方案乙（情形 ④）：</strong>3 对炉次功效不足，区间包含 0 但上限高达 +69 MPa，不能据此判无效，应预先规划足够炉次的独立复验（避免每完成一炉即中途执行显著性检验）。</p>
             <p style="margin-bottom:0;"><strong>方案丙（情形 ②）：</strong>95% CI（+10 到 +40 MPa）全在 0 右侧，有充分证据说明确实有效，但下限 10 MPa 仍低于 20 MPa 门槛，尚未确认一定达到工程门槛；应结合换料成本决定是直接试产，还是补炉收窄区间后再定型。</p>
           </div>
         </details>
@@ -3913,11 +3927,11 @@
 
       <div class="lesson-recap">
         <div class="lesson-recap-head">本节核心要点（4.4）</div>
-        <p><strong>1. 配对比较（Paired Comparison）的成立边界：</strong>把承受同一股干扰的样品绑成一对（同炉、同批粉或同坯切开），相减（B − A）抵消炉温起伏（4 炉案例中 95% CI 从 −17 至 +37 收窄到 +7.4 至 +12.6 MPa）。<span class="key-claim">不同天单烧的绝不按序号硬配</span>，须按独立两样本算。</p>
-        <p><strong>2. 1–2 炉极小样本决策（+24/+28 MPa 案例）：</strong>95% CI（+0.6 至 +51.4 MPa）全在 0 以上，两炉方向一致且远超历史炉内波动（5 MPa）与工程门槛（+20 MPa）——不算白烧，列为优先候选并规划下一轮独立复烧确认（同时核查其余性能指标）。</p>
+        <p><strong>1. 配对比较（Paired Comparison）的成立边界：</strong>将承受相同干扰的试样配为一组（同炉、同批粉或同坯切开），相减（B − A）抵消炉温起伏（4 炉案例中 95% CI 从 −17 至 +37 收窄到 +7.4 至 +12.6 MPa）。<span class="key-claim">不同日期独立烧结的试样严禁按序号强行配对</span>，须按独立两样本算。</p>
+        <p><strong>2. 1–2 炉极小样本决策（+24/+28 MPa 案例）：</strong>95% CI（+0.6 至 +51.4 MPa）全在 0 以上，两炉方向一致且远超历史炉内波动（5 MPa）与工程门槛（+20 MPa）——并非无效试验，列为优先候选并规划下一轮独立复烧确认（同时核查其余性能指标）。</p>
       </div>
 
-      <h2 class="sub-heading">一、配对比较为什么能压低波动：相关性抵消原理</h2>
+      <h2 class="sub-heading">一、配对比较为什么能降低波动：相关性抵消原理</h2>
 
       <p>回到 3.3 节和 4.2 节的贯穿案例（4 炉抗弯强度，见表 4-3）。表面看，配方 A 波动幅度为 SD = 16.2 MPa，配方 B 为 SD = 15.5 MPa；如果按独立两样本算，均值差（+10 MPa）的标准误高达 11.2 MPa，95% CI 为 −17 到 +37 MPa，看不出显著差异。</p>
 
@@ -3982,7 +3996,7 @@
         <svg viewBox="0 0 660 242" role="img" aria-label="同炉配对相关性抵消共同起伏示意图">
           <!-- 左图 -->
           <rect x="12" y="12" width="308" height="218" rx="3" fill="var(--background)" stroke="var(--border)" stroke-width="1.2" />
-          <text x="166" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">同炉同涨同跌：A 与 B 强正相关</text>
+          <text x="166" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">同炉同步升高或降低：A 与 B 强正相关</text>
           <line x1="56" y1="176" x2="292" y2="176" stroke="var(--foreground)" stroke-width="1.2" />
           <line x1="56" y1="50" x2="56" y2="176" stroke="var(--foreground)" stroke-width="1.2" />
           <text x="48" y="62" text-anchor="end" font-size="11.5" fill="var(--muted-foreground)">370</text>
@@ -4026,7 +4040,7 @@
         </svg>
       </div>
 
-      <p>配对成立须满足三个条件：① <strong>真实的物理配对依据</strong>（同炉烧结、同批粉体或同坯切开，不能把独立炉次按序号强行配对）；② <strong>存在同向共同波动</strong>（因为配对使误差自由度减半为 n − 1，若炉间本无波动，配对反而让区间略微变宽）；③ <strong>配方对炉温偏移的敏感度相近</strong>（2.4 节已说明，若敏感度不同，差值 d 仍会随炉温变化）。此外，小样本 t 检验要求差值近似正态且无极端离群点；在 n ≤ 5 时，符号检验等非参数方法最小双侧 p 值均大于 0.05，仅作稳健核查，不能用来硬凑显著性。</p>
+      <p>配对成立须满足三个条件：① <strong>真实的物理配对依据</strong>（同炉烧结、同批粉体或同坯切开，不能把独立炉次按序号强行配对）；② <strong>存在同向共同波动</strong>（因为配对使误差自由度减半为 n − 1，若炉间本无波动，配对反而让区间略微变宽）；③ <strong>配方对炉温偏移的敏感度相近</strong>（2.4 节已说明，若敏感度不同，差值 d 仍会随炉温变化）。此外，小样本 t 检验要求差值近似正态且无极端离群点；在 n ≤ 5 时，符号检验等非参数方法最小双侧 p 值均大于 0.05，仅作稳健核查，不能用于强行追求统计显著性。</p>
 
       <h2 class="sub-heading">二、真实小样本研发的四级证据决策框架</h2>
 
@@ -4049,7 +4063,7 @@
           </thead>
           <tbody>
             <tr>
-              <td>1–2 炉同烧 3–4 个配方（极小样本探索）</td>
+              <td>1–2 炉同时烧结 3–4 个配方（极小样本探索）</td>
               <td>结合差值方向一致性、相对历史波动的幅度、材料机理与试错成本，淘汰劣化配方并确定下一炉探索方向</td>
               <td>宣称“统计显著”或直接导入量产</td>
             </tr>
@@ -4108,7 +4122,7 @@
 
       <div class="lesson-recap">
         <div class="lesson-recap-head">本节核心要点（5.1）</div>
-        <p><strong>1. 交叉型交互会掩盖主效应：</strong>助剂 A/B 在快慢升温下出现方向反转（快升温 B − A = +2.4%，慢升温 B − A = −2.0%），跨条件求平均（96.6% vs 96.8%）把 <strong>4.4 个百分点</strong>的交互抹平了。<span class="key-claim">存在张开或交叉型交互时，必须按另一因素水平分别汇报条件效应</span>，快升温配 B、慢升温配 A。</p>
+        <p><strong>1. 交叉型交互会掩盖主效应：</strong>助剂 A/B 在快慢升温下出现方向反转（快升温 B − A = +2.4%，慢升温 B − A = −2.0%），跨条件求平均（96.6% vs 96.8%）抵消了 <strong>4.4 个百分点</strong>的交互差异。<span class="key-claim">存在张开或交叉型交互时，必须按另一因素水平分别汇报条件效应</span>，快升温配 B、慢升温配 A。</p>
         <p><strong>2. 留意软件编码倍数：</strong>−1/+1 编码软件报告的“交互效应”常为条件效应之差的一半，回归交互系数常为四分之一，读表须先核对编码方式。</p>
       </div>
 
@@ -4139,7 +4153,7 @@
           <circle cx="72" cy="116" r="3.8" fill="var(--primary)" /><circle cx="162" cy="74" r="3.8" fill="var(--primary)" />
           <text x="174" y="78" font-size="11.5" font-weight="700" fill="var(--primary)">B</text>
           <text x="174" y="106" font-size="11.5" fill="var(--foreground)">A</text>
-          <text x="112" y="208" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">两温下 B 均高 +20 MPa</text>
+          <text x="112" y="208" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">两种温度下 B 均高出 20 MPa</text>
 
           <!-- 中：张开 -->
           <rect x="228" y="10" width="204" height="216" rx="3" fill="var(--background)" stroke="var(--primary)" stroke-width="1.2" />
@@ -4215,7 +4229,7 @@
       <div class="lesson-recap">
         <div class="lesson-recap-head">本节核心要点（5.2）</div>
         <p><strong>1. ANOVA 与 F 值：</strong>对比 3 个及以上配方用方差分析做联合检验，F = 组间均方（信号） ÷ 组内均方（噪音）。p &lt; 0.05 只说明“各组不全相等”，定位具体哪两配方不同须补做 Tukey 等多重比较校正。</p>
-        <p><strong>2. 按试验结构选方法：</strong>12 炉分开单烧用单因素 ANOVA；每炉放 4 个配方共烧 3 炉，须指明按<strong>炉次做区组 ANOVA</strong>，否则炉温起伏会混进噪音导致漏检。</p>
+        <p><strong>2. 按试验结构选方法：</strong>12 炉分别独立烧结用单因素 ANOVA；每炉放 4 个配方共烧 3 炉，须指明按<strong>炉次做区组 ANOVA</strong>，否则炉温起伏会混进噪音导致漏检。</p>
       </div>
 
       <h2 class="sub-heading">一、同样 12 个结果，试验结构不同，分析方法不同</h2>
@@ -4257,11 +4271,11 @@
         </table>
       </div>
 
-      <h2 class="sub-heading">二、从 12 个原始数据完整走通单因素方差分析</h2>
+      <h2 class="sub-heading">二、从 12 个原始数据完整推演单因素方差分析</h2>
 
       <p><strong>为什么比较“方差”能判断“均值”有没有差异？</strong>道理很直白：假设 4 个配方的真实总体均值其实完全一样，那么 4 组样本均值彼此之间还是会有点散开，但这种散开完全来自随机抽样——换算回单点尺度后（即<strong>组间均方</strong>），它的大小应该和同一配方内部的重复波动（<strong>组内均方</strong>）差不多，两者比值 <strong>F ≈ 1</strong>。反之，如果某些配方的真实均值拉开了差距，组间均方就会远大于组内均方，<strong>F 远大于 1</strong>。</p>
 
-      <p>用一组 4 配方各自独立烧 3 炉的完整数据（教学设例，总均值 = 335 MPa）走一遍拆分过程：</p>
+      <p>用一组 4 配方各自独立烧 3 炉的完整数据（教学设例，总均值 = 335 MPa）逐步演示拆分过程：</p>
       <ul class="clean-list">
         <li><strong>原始数据</strong>：P1（315, 320, 325，均值 320）、P2（325, 330, 335，均值 330）、P3（335, 340, 345，均值 340）、P4（345, 350, 355，均值 350）。</li>
         <li><strong>组间平方和（SS<sub>组间</sub>）</strong>：看各组均值偏离总均值（335）多远，平方后乘以每组炉数 3：3 × [(320−335)² + (330−335)² + (340−335)² + (350−335)²] = 3 × (225 + 25 + 25 + 225) = <strong>1500</strong>。4 个配方占自由度 df = 4 − 1 = <strong>3</strong>，故组间均方 MS = 1500 ÷ 3 = <strong>500</strong>。</li>
@@ -4380,14 +4394,14 @@
       <h2 class="sub-heading">练习（5.2）</h2>
 
       <div class="quiz-box">
-        <p><strong>情境（教学设例，结构源自公开喷雾干燥案例<sup>[3]</sup>）：</strong>一项 16 组氧化铝喷雾干燥正交试验考察 5 个四水平工艺因素，无重复。导入软件跑方差分析后，“误差自由度 = 0”，F 值与 p 值全为空。</p>
+        <p><strong>情境（教学设例，结构源自公开喷雾干燥案例<sup>[3]</sup>）：</strong>一项 16 组氧化铝喷雾干燥正交试验考察 5 个四水平工艺因素，无重复。导入软件执行方差分析后，“误差自由度 = 0”，F 值与 p 值全为空。</p>
         <p style="margin-bottom:0;"><strong>问题：</strong>（1）为什么误差自由度为 0？（2）为什么不能看过数据后直接挑平方和最小的因素当“误差项”来算显著性？下一步应怎么做？</p>
 
         <details class="answer-toggle">
           <summary>查看参考思路</summary>
           <div class="answer-body">
             <p><strong>（1）</strong>总自由度为 16 − 1 = 15；5 个四水平因素各占 3 个自由度（共 15），全部独立信息已被主效应占满，没有余量估计随机误差。</p>
-            <p style="margin-bottom:0;"><strong>（2）</strong>看过数据后挑最小项并入误差，会系统性低估误差均方、虚高 F 值并偏小 p 值（增大假阳性风险），且该表未给交互作用预留自由度。正确做法是按平方和或极差初步排序锁定前 2–3 个主控因素，再对候选最优组合与对照组补做<strong>独立确认试验</strong>。</p>
+            <p style="margin-bottom:0;"><strong>（2）</strong>看过数据后挑最小项并入误差，会系统性低估误差均方、高估 F 值并偏小 p 值（增大假阳性风险），且该表未给交互作用预留自由度。正确做法是按平方和或极差初步排序锁定前 2–3 个主控因素，再对候选最优组合与对照组补做<strong>独立确认试验</strong>。</p>
           </div>
         </details>
       </div>
@@ -4404,14 +4418,14 @@
       <div class="lesson-recap">
         <div class="lesson-recap-head">本节核心要点（5.3）</div>
         <p><strong>1. 相关系数 r 与回归直线边界：</strong>r 只测直线同步程度，先升后降的弯曲趋势会让 r 接近 0，须画散点图分段看；回归直线只在实测区间内有效（0 ℃ 负截距无物理意义）。</p>
-        <p><strong>2. R²、调整 R² 与 U 形残差：</strong>R² = 1 − 残差平方和 ÷ 总平方和；普通 R² 塞无关列只升不降，调整 R² 会给多余列扣分。<span class="key-claim">残差 = 实测 − 拟合（负 = 直线估高，正 = 直线估低）</span>，R² 达 0.88 若残差呈 U 形，说明直线偏离了弯曲规律。</p>
+        <p><strong>2. R²、调整 R² 与 U 形残差：</strong>R² = 1 − 残差平方和 ÷ 总平方和；普通 R² 在加入无关变量后不会下降，调整 R² 会对多余变量施加惩罚（折减自由度）。<span class="key-claim">残差 = 实测 − 拟合（负 = 直线估高，正 = 直线估低）</span>，R² 达 0.88 若残差呈 U 形，说明直线偏离了弯曲规律。</p>
       </div>
 
       <h2 class="sub-heading">一、简单线性回归完整示范：直线、残差与 R² 从哪里来</h2>
 
       <p>当自变量（如烧结温度 X）和响应（如抗弯强度 Y）都是连续数值时，先算<strong>相关系数 r</strong>（−1 到 +1，<strong>只衡量直线同步程度</strong>；若温度过高导致过烧、强度呈先升后降拱形，r 可能接近 0，故看 r 前须先画散点图）。确认大致呈上升趋势后，用<strong>简单线性回归</strong>写出定量关系。</p>
 
-      <p><strong>模型怎样定出唯一一条直线？</strong>在无数条穿过散点的直线里，<strong>最小二乘法</strong>计算每个实测点到直线的竖向差值——<strong>残差 ＝ 实测值 − 拟合值</strong>，把所有残差平方后相加，选出使<strong>残差平方和最小</strong>的那条直线。用 5 个烧结温度数据（教学设例，均值 335 MPa）走一遍完整计算（见表 5-3 与图 5-3）：</p>
+      <p><strong>模型怎样定出唯一一条直线？</strong>在无数条穿过散点的直线里，<strong>最小二乘法</strong>计算每个实测点到直线的竖向差值——<strong>残差 ＝ 实测值 − 拟合值</strong>，把所有残差平方后相加，选出使<strong>残差平方和最小</strong>的那条直线。用 5 个烧结温度数据（教学设例，均值 335 MPa）逐步演示完整计算（见表 5-3 与图 5-3）：</p>
 
       <p style="text-align:center; font-weight:700; color:var(--foreground);">拟合直线：预测强度 ＝ −175 ＋ 0.34 × 烧结温度（℃）</p>
 
@@ -4518,11 +4532,11 @@
       <h2 class="sub-heading">二、多元回归边界与残差诊断线索</h2>
 
       <ul class="clean-list">
-        <li><strong>多元回归系数与共线性</strong>：在不含交互项与二次曲线项的线性主效应回归里，某因素系数表示“保持模型中其余因素不变时，该因素每增 1 单位响应的平均变化”。须防范两类共线性：归一化配方总和 100% 全部纳入引起的<strong>完全共线</strong>（软件报错，须用第 6.3 节混料模型），以及历史数据中变量强相关（如比表面积与 D50）引起的<strong>高度共线性</strong>（软件不报错，但系数标准误暴增、符号可能反转）。</li>
-        <li><strong>R² 与调整 R²</strong>：0 到 1 的取值仅针对含截距项的最小二乘回归训练集（无截距或新样本验证时 R² 可为负）。往模型塞无关列，训练集 R² 不会下降；<strong>调整 R²</strong> 对多余列扣分。即便 R² 很高，也必须看残差图。</li>
+        <li><strong>多元回归系数与共线性</strong>：在不含交互项与二次曲线项的线性主效应回归里，某因素系数表示“保持模型中其余因素不变时，该因素每增 1 单位响应的平均变化”。须防范两类共线性：归一化配方总和 100% 全部纳入引起的<strong>完全共线</strong>（软件报错，须用第 6.3 节混料模型），以及历史数据中变量强相关（如比表面积与 D50）引起的<strong>高度共线性</strong>（软件不报错，但系数标准误急剧增大、符号可能反转）。</li>
+        <li><strong>R² 与调整 R²</strong>：0 到 1 的取值仅针对含截距项的最小二乘回归训练集（无截距或新样本验证时 R² 可为负）。向模型加入无关变量，训练集 R² 不会下降；<strong>调整 R²</strong> 对多余变量施加自由度惩罚。即便 R² 很高，也必须看残差图。</li>
       </ul>
 
-      <p>把全部残差画成散点图（见图 5-4），能提供四类<strong>诊断线索</strong>（图形提示可能存在的问题，不能单凭图形唯一锁死单一原因，须结合工艺核查）：</p>
+      <p>把全部残差画成散点图（见图 5-4），能提供四类<strong>诊断线索</strong>（图形提示可能存在的问题，不能仅凭图形唯一确定单一原因，须结合工艺核查）：</p>
 
       <div class="tbl-title">图 5-4　四类残差诊断图：识别模型设定、方差不齐与漂移线索</div>
       <div class="fig-box">
@@ -4536,7 +4550,7 @@
           <circle cx="166" cy="68" r="3.5" fill="var(--primary)" /><circle cx="192" cy="91" r="3.5" fill="var(--primary)" />
           <circle cx="218" cy="75" r="3.5" fill="var(--primary)" /><circle cx="244" cy="89" r="3.5" fill="var(--primary)" />
           <circle cx="270" cy="73" r="3.5" fill="var(--primary)" />
-          <text x="166" y="124" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">同时检查有无单点极值拉偏直线</text>
+          <text x="166" y="124" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">同时检查有无单个极端值导致拟合直线偏移</text>
 
           <rect x="340" y="10" width="308" height="126" rx="3" fill="var(--background)" stroke="var(--error)" stroke-width="1.3" />
           <text x="494" y="30" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--error)">② 拱形或 U 形弯曲（均值形态可能设错）</text>
@@ -4550,7 +4564,7 @@
           <text x="494" y="124" text-anchor="middle" font-size="11.5" fill="var(--error)">线索：可能漏弯曲项、遗漏因素或交互作用</text>
 
           <rect x="12" y="148" width="308" height="126" rx="3" fill="var(--background)" stroke="var(--border)" stroke-width="1.3" />
-          <text x="166" y="168" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--foreground)">③ 喇叭口张开（方差可能随水平变化）</text>
+          <text x="166" y="168" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--foreground)">③ 呈漏斗形发散（方差可能随预测值增大而变化）</text>
           <line x1="42" y1="218" x2="294" y2="218" stroke="var(--muted-foreground)" stroke-width="1.2" stroke-dasharray="4,3" />
           <text x="36" y="222" text-anchor="end" font-size="11" fill="var(--muted-foreground)">0</text>
           <circle cx="64" cy="215" r="3.5" fill="var(--foreground)" /><circle cx="84" cy="221" r="3.5" fill="var(--foreground)" />
@@ -4561,7 +4575,7 @@
           <text x="166" y="262" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">线索：高值区波动增大，常规区间可能失准</text>
 
           <rect x="340" y="148" width="308" height="126" rx="3" fill="var(--background)" stroke="var(--border)" stroke-width="1.3" />
-          <text x="494" y="168" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--foreground)">④ 随炉次序号走斜（可能存在漂移或相关）</text>
+          <text x="494" y="168" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--foreground)">④ 随炉次序号呈单调倾斜趋势（可能存在漂移或自相关）</text>
           <line x1="370" y1="218" x2="622" y2="218" stroke="var(--muted-foreground)" stroke-width="1.2" stroke-dasharray="4,3" />
           <text x="364" y="222" text-anchor="end" font-size="11" fill="var(--muted-foreground)">0</text>
           <circle cx="390" cy="242" r="3.5" fill="var(--foreground)" /><circle cx="418" cy="236" r="3.5" fill="var(--foreground)" />
@@ -4599,15 +4613,15 @@
 
       <div class="lesson-recap">
         <div class="lesson-recap-head">本节核心要点（5.4）</div>
-        <p><strong>1. 三类伴随变量分清再控：</strong>混杂变量（共同上游，如粉体批次）<strong>必须控</strong>；中介变量（中间路径，如烧后致密度/气孔率/微观结构）测总效应时<strong>不要控</strong>；共同结果（共同下游，如合格品筛选）<strong>不要按其筛选</strong>。</p>
-        <p><strong>2. 测升温总效应的模型边界：</strong><span class="key-claim">只放烧结前与烧结时的上游变量（温度、升温速率、粉体批次、配方、炉号），不放烧后长出来的密度、气孔率、微观结构</span>（既会堵掉经致密化传导的效应，且密度与气孔率高度共线）；做机理拆解时才单独把微观结构变量放入分析。</p>
+        <p><strong>1. 区分三类伴随变量后再决定是否控制：</strong>混杂变量（共同上游，如粉体批次）<strong>必须控制</strong>；中介变量（中间路径，如烧结后相对致密度/气孔率/微观结构）测总效应时<strong>不应控制</strong>；共同结果（共同下游，如合格品筛选）<strong>不要按其筛选</strong>。</p>
+        <p><strong>2. 测升温总效应的模型边界：</strong><span class="key-claim">只放烧结前与烧结时的上游变量（温度、升温速率、粉体批次、配方、炉号），不纳入烧结后形成的致密度、气孔率与微观结构</span>（这会阻断经由致密化传导的效应，且密度与气孔率高度共线）；做机理拆解时才单独把微观结构变量放入分析。</p>
       </div>
 
       <p>把多个变量放进回归模型时，不加区分地把表里所有列都放入控制，不仅不能纠偏，还会亲手造出假结论。决定一个伴随变量该不该放进模型，不能仅看数据表里的相关或样本占比，而必须结合<strong>试验安排、配方选定过程与材料物理机理</strong>画清因果路径。</p>
 
       <h2 class="sub-heading">一、三类因果路径：混杂、中介与共同结果</h2>
 
-      <div class="tbl-title">图 5-5　三类变量因果路径：混杂（须控）、中介（测总效应勿控）、共同结果（勿按其筛选）</div>
+      <div class="tbl-title">图 5-5　三类变量因果路径：混杂（须控制）、中介（测总效应时不控制）、共同结果（勿按其筛选）</div>
       <div class="fig-box">
         <svg viewBox="0 0 660 228" role="img" aria-label="混杂变量、中介变量与共同结果因果路径示意图">
           <!-- ① 混杂 -->
@@ -4632,7 +4646,7 @@
           <polygon points="128,133 120,129 120,137" fill="var(--primary)" />
 
           <text x="112" y="176" text-anchor="middle" font-size="11.5" fill="var(--foreground)">不同粉批配制方案与活性均不同</text>
-          <text x="112" y="198" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">不控 Z 会使差异放大、缩小或反转</text>
+          <text x="112" y="198" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">未控制 Z 会使差异放大、缩小或反转</text>
 
           <!-- ② 中介（含多路径提示） -->
           <rect x="228" y="10" width="204" height="208" rx="3" fill="var(--background)" stroke="var(--border)" stroke-width="1.3" />
@@ -4659,7 +4673,7 @@
           <text x="332" y="57" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">其他路径（晶粒/物相/应力）</text>
 
           <text x="330" y="158" text-anchor="middle" font-size="11.5" fill="var(--foreground)">X 通过 M 及其他路径影响 Y</text>
-          <text x="330" y="178" text-anchor="middle" font-size="11.5" fill="var(--error)">固定 M 会挡掉经 M 的传导作用</text>
+          <text x="330" y="178" text-anchor="middle" font-size="11.5" fill="var(--error)">固定 M 会阻断经由 M 的传导作用</text>
           <text x="330" y="198" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">系数可能降低、升高甚至反向</text>
 
           <!-- ③ 共同结果（碰撞变量） -->
@@ -4707,13 +4721,13 @@
               <td>混杂变量</td>
               <td>处于 X 与 Y 的共同上游</td>
               <td>必须控制（在各层有重叠样本的前提下，用分层、配对或正确形态回归）</td>
-              <td>漏控会使估计差值放大、缩小，甚至方向反转（辛普森悖论）</td>
+              <td>未控制混杂变量会使估计差值放大、缩小，甚至方向反转（辛普森悖论）</td>
             </tr>
             <tr>
               <td>中介变量</td>
               <td>处于 X 到 Y 的传导路径上（X → M → Y）</td>
-              <td>评估 X 总效应时<strong>不要控</strong>；仅拆解各条机理路径时才单独分析</td>
-              <td>误控会挡掉 X 经由 M 的作用；因还存在晶粒、物相、应力等旁路，X 的系数可能降低、升高甚至反向</td>
+              <td>评估 X 总效应时<strong>不应控制</strong>；仅拆解各条机理路径时才单独分析</td>
+              <td>误控中介变量会阻断 X 经由 M 的作用；因还存在晶粒、物相、应力等旁路，X 的系数可能降低、升高甚至反向</td>
             </tr>
             <tr>
               <td>共同结果（碰撞变量）</td>
@@ -4727,19 +4741,19 @@
 
       <h2 class="sub-heading">二、回归控制的边界与试验设计的衔接</h2>
 
-      <p>回顾性历史数据的回归校正，只能控制<strong>已经记录且各层有样本重叠的混杂变量</strong>；未记录的隐性变量（如某批粉体微量杂质波动）无法靠事后回归抹掉。要从源头切断未知混杂，须进入第三阶段——通过<strong>随机化、区组与试验设计</strong>主动安排试验（第 6 章）。</p>
+      <p>回顾性历史数据的回归校正，只能控制<strong>已经记录且各层有样本重叠的混杂变量</strong>；未记录的隐性变量（如某批粉体微量杂质波动）无法通过事后回归消除。要从源头切断未知混杂，须进入第三阶段——通过<strong>随机化、区组与试验设计</strong>主动安排试验（第 6 章）。</p>
 
       <h2 class="sub-heading">练习（5.4）</h2>
 
       <div class="quiz-box">
         <p><strong>情境（教学设例）：</strong>为了评估“提高烧结温度能否提升氧化铝抗弯强度”，分析员把烧结温度与烧后相对致密度同时放入线性回归，结果在该组设例数据中，控制致密度后温度的回归系数接近 0（p = 0.72），于是宣称“烧结温度对强度没有影响”。</p>
-        <p style="margin-bottom:0;"><strong>问题：</strong>（1）相对致密度充当了什么角色？如果该材料高温下存在晶粒粗化降强效应，控制致密度后温度系数甚至可能出现什么变化？（2）要评估升温对强度的总作用，回归模型应怎么设？</p>
+        <p style="margin-bottom:0;"><strong>问题：</strong>（1）相对致密度充当了什么角色？如果该材料高温下存在晶粒粗化导致的强度下降效应，控制致密度后温度系数甚至可能出现什么变化？（2）要评估升温对强度的总作用，回归模型应怎么设？</p>
 
         <details class="answer-toggle">
           <summary>查看参考思路</summary>
           <div class="answer-body">
             <p><strong>（1）</strong>相对致密度是<strong>中介变量</strong>（温度通过促进致密化提升强度）。控制致密度后，挡掉了温度经致密化带来的增益，因此不能据此宣称“温度不影响强度”。如果材料在高温下同时存在<strong>晶粒粗化、物相转变或残余应力</strong>等其他路径，在强行保持致密度相同时，升温甚至可能出现<strong>负系数</strong>（同等致密度下晶粒更粗导致强度反而下降）；本题系数接近 0 只是该设例的特定情形。</p>
-            <p style="margin-bottom:0;"><strong>（2）</strong>评估升温对强度的<strong>总作用</strong>时，不应把烧后致密度作为控制变量放进回归，只控制位于温度上游的混杂因素（如基础粉体批次、配方或设备炉号），建立“温度（及上游控制项）→ 抗弯强度”的关系，并结合残差图核查弯曲形态。</p>
+            <p style="margin-bottom:0;"><strong>（2）</strong>评估升温对强度的<strong>总作用</strong>时，不应把烧结后相对致密度作为控制变量放进回归，只控制位于温度上游的混杂因素（如基础粉体批次、配方或设备炉号），建立“温度（及上游控制项）→ 抗弯强度”的关系，并结合残差图核查弯曲形态。</p>
           </div>
         </details>
       </div>
@@ -4765,8 +4779,8 @@
 
       <div class="lesson-recap">
         <div class="lesson-recap-head">本节核心要点（6.1）</div>
-        <p><strong>1. 试验设计三支柱：</strong>对照（当轮放入基准 S0 对比）、区组（把炉次、炉膛前后温区、粉批等已知干扰分组，每组里都放齐待比配方）、随机化（随机打乱摆放和检测顺序，避免未知漂移或热点总落在同一个配方上）。口诀：<span class="key-claim">已知干扰分区组，未知干扰随机化</span>。</p>
-        <p><strong>2. 随机完全区组（RCBD）与检测打乱：</strong>3 个配方 A/B/C 放进前冷后热 6 个炉位，前排与后排各自成套放齐 A、B、C（如前排 A1 B1 C1、后排 B2 C2 A2），排内左右随机；18 根试条测强度时按每 3 根（含 A/B/C 各 1 根）分组并在组内随机打乱顺序，避免固定先测 A 后测 C 带来单向漂移。</p>
+        <p><strong>1. 试验设计三支柱：</strong>对照（当轮放入基准 S0 对比）、区组（把炉次、炉膛前后温区、粉批等已知干扰分组，每组内均包含全部待比配方）、随机化（随机打乱摆放和检测顺序，避免未知漂移或热点总落在同一个配方上）。基本原则：<span class="key-claim">已知干扰按区组隔离，未知干扰用随机化均衡</span>。</p>
+        <p><strong>2. 随机完全区组（RCBD）与随机化检测顺序：</strong>3 个配方 A/B/C 放进前冷后热 6 个炉位，前排与后排各自完整配置 A、B、C（如前排 A1 B1 C1、后排 B2 C2 A2），排内左右随机；18 根试条测强度时按每 3 根（含 A/B/C 各 1 根）分组并在组内随机打乱顺序，避免固定先测 A 后测 C 带来单向漂移。</p>
       </div>
 
       <h2 class="sub-heading">一、试验设计的三根支柱</h2>
@@ -4790,7 +4804,7 @@
             <tr>
               <td>对照（Control）</td>
               <td>时间漂移、窑炉老化、粉批变化</td>
-              <td>每轮同步放入基准老配方 S0，不拿半年前历史数据硬比</td>
+              <td>每轮同步放入基准老配方 S0，避免直接与半年前的历史数据对比</td>
             </tr>
             <tr>
               <td>区组（Blocking）</td>
@@ -4831,7 +4845,7 @@
 
       <text x="165" y="158" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">炉膛前排（靠炉门，偏低）</text>
       <text x="165" y="186" text-anchor="middle" font-size="12" fill="var(--error)">B 偏高时分不清是配方好，还是后排更热</text>
-      <text x="165" y="206" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">已知温差与配方完全绑死</text>
+      <text x="165" y="206" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">已知温差与配方完全混杂</text>
 
       <!-- 右图：正确示范 -->
       <rect x="336" y="6" width="318" height="216" rx="3" fill="var(--card)" stroke="var(--primary)" stroke-width="1.3" />
@@ -4854,7 +4868,7 @@
       <text x="548" y="130" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--primary)">B2</text>
 
       <text x="495" y="158" text-anchor="middle" font-size="12" fill="var(--primary)">区组 2：前排（各放 1 个 A 与 B，左右随机）</text>
-      <text x="495" y="186" text-anchor="middle" font-size="12" fill="var(--primary)">前后温差由区组剥离，左右偏差由随机摊平</text>
+      <text x="495" y="186" text-anchor="middle" font-size="12" fill="var(--primary)">前后温差由区组剥离，左右位置偏差通过随机化均衡分散</text>
       <text x="495" y="206" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">原则：已知干扰分区组，未知干扰随机化</text>
     </svg>
       </div>
@@ -4863,7 +4877,7 @@
 
       <div class="quiz-box">
         <p><strong>情境（教学设例）：</strong>对比 A、B、C 三个配方，每炉放 6 个试样（各 2 个），烧 3 炉共 18 根试条。炉膛前排比后排低 15 ℃；测试员平时习惯先测完 6 根 A、再测 B、最后测 C。</p>
-        <p style="margin-bottom:0;"><strong>问题：</strong>（1）炉内前排 3 位、后排 3 位如何摆放 A、B、C？为何不直接把 6 个试样纯随机乱放？（2）18 根试条的检测顺序如何安排？</p>
+        <p style="margin-bottom:0;"><strong>问题：</strong>（1）炉内前排 3 位、后排 3 位如何摆放 A、B、C？为何不直接把 6 个试样纯随机摆放？（2）18 根试条的检测顺序如何安排？</p>
 
         <details class="answer-toggle">
           <summary>查看参考思路</summary>
@@ -4885,14 +4899,14 @@
 
       <div class="lesson-recap">
         <div class="lesson-recap-head">本节核心要点（6.2）</div>
-        <p><strong>1. OFAT vs 全析因：</strong>一次只改一个因素（OFAT）测不到交互作用，容易漏掉“高温 + 高助剂”这类隐藏高点；全析因把各因素水平两两配齐（5 因素 3 水平 = 3⁵ = 243 组），组数随因素增加呈指数暴涨。</p>
-        <p><strong>2. 正交表的两个代价与两步用法：</strong>正交表如 L₉(3⁴) 把 81 组压到 9 组，代价是① <strong>混叠（Aliasing）</strong>——主效应与交互作用叠在一起拆不开；② <strong>满表饱和</strong>——无重复无空列、算不出误差和 p 值。<span class="key-claim">正交表拼出的“理论最优组合”若没真正烧过，绝不能直接投产，必须与基准配方一起补做独立确认试验。</span></p>
-        <p><strong>3. 中途发现过烧或参数不对怎么处理：</strong>不能边改水平边继续按原正交表算（配平已被打乱）；正确做法是<strong>立刻止损停掉原表</strong>，把已烧记录按实际参数存入明细表，缩小区间另排新轮，或改用回归/最优设计联合分析。</p>
+        <p><strong>1. OFAT vs 全析因：</strong>一次只改一个因素（OFAT）测不到交互作用，容易漏掉“高温 + 高助剂”这类隐藏高点；全析因把各因素水平两两配齐（5 因素 3 水平 = 3⁵ = 243 组），组数随因素增加呈指数级激增。</p>
+        <p><strong>2. 正交表的两个代价与两步用法：</strong>正交表如 L₉(3⁴) 把 81 组压到 9 组，代价是① <strong>混叠（Aliasing）</strong>——主效应与交互作用相互混叠而难以拆分；② <strong>饱和设计（无空列与重复）</strong>——无重复无空列、算不出误差和 p 值。<span class="key-claim">由正交分析推算出的“理论最优组合”若没真正烧过，绝不能直接投产，必须与基准配方一起补做独立确认试验。</span></p>
+        <p><strong>3. 中途发现过烧或参数不对怎么处理：</strong>不能边改水平边继续按原正交表算（正交均衡性已被破坏）；正确做法是<strong>立即终止原正交表试验</strong>，把已烧记录按实际参数存入明细表，缩小区间另排新轮，或改用回归/最优设计联合分析。</p>
       </div>
 
       <h2 class="sub-heading">一、一次只改一个因素（OFAT）与全析因设计</h2>
 
-      <p>传统研发常固定 1500 ℃ 试低/高助剂，淘汰高助剂后再固定低助剂升温到 1600 ℃。若“1600 ℃ + 高助剂”存在强交互协同，这种 L 形单因素轮换法永远测不到最高点。<strong>全析因设计（Full Factorial Design）</strong>铺满全部组合（2 × 2 = 4 组），能同时估计两个主效应与交互作用，但因素多时组合数按指数增长（如 5 因素 3 水平需 3⁵ = 243 组），实际烧不动。</p>
+      <p>传统研发常固定 1500 ℃ 试低/高助剂，淘汰高助剂后再固定低助剂升温到 1600 ℃。若“1600 ℃ + 高助剂”存在强交互协同，这种 L 形单因素轮换法永远测不到最高点。<strong>全析因设计（Full Factorial Design）</strong>铺满全部组合（2 × 2 = 4 组），能同时估计两个主效应与交互作用，但因素多时组合数按指数增长（如 5 因素 3 水平需 3⁵ = 243 组），实际试验成本与周期难以承受。</p>
 
       <h2 class="sub-heading">二、正交表（L₉）与两步验证规则</h2>
 
@@ -4992,7 +5006,7 @@
       <text x="572" y="134" text-anchor="middle" font-size="12" fill="var(--foreground)">350</text>
 
       <circle cx="572" cy="80" r="7" fill="var(--primary)" />
-      <text x="572" y="64" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--primary)">385（抓到最优）</text>
+      <text x="572" y="64" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--primary)">385（识别出最优点）</text>
 
       <text x="495" y="218" text-anchor="middle" font-size="12" fill="var(--primary)">4 组全覆盖：同时算出两个主效应 + 交互作用</text>
     </svg>
@@ -5010,8 +5024,8 @@
 
       <div class="lesson-recap">
         <div class="lesson-recap-head">本节核心要点（6.3）</div>
-        <p><strong>1. 普通析因不能直接用于总和 100% 的配方：</strong>直接组合高低端点会拼出总和 108% 或 92% 的非法配方；强行按比例缩放回 100% 会破坏原有的水平配平，甚至把部分组分挤出允许上下限。</p>
-        <p><strong>2. 极限顶点设计与无截距混料模型：</strong>输入各组分上下限与总和 = 100% 后，软件选出合法多边形的顶点（如 96/2/2、92/6/2、92/2/6、88/6/6）加中心点（92/4/4），用<span class="key-claim">去掉常数截距项的混料模型（Scheffé 模型）</span>拟合，避免 100% 重复报错并直接算出原料复配协同增益（如中心点实测 365 MPa 相比线性预测 327.5 MPa 额外增加 +37.5 MPa）。外加助剂体系彼此独立，可用普通析因设计。</p>
+        <p><strong>1. 普通析因不能直接用于总和 100% 的配方：</strong>直接组合高低端点会组合出总和为 108% 或 92% 的无效配方；强行按比例缩放回 100% 会破坏原有的水平均衡结构，甚至使部分组分超出允许上下限。</p>
+        <p><strong>2. 极限顶点设计与无截距混料模型：</strong>输入各组分上下限与总和 = 100% 后，软件选出合法多边形的顶点（如 96/2/2、92/6/2、92/2/6、88/6/6）加中心点（92/4/4），用<span class="key-claim">去掉常数截距项的混料模型（Scheffé 模型）</span>拟合，避免因组分之和恒为 100% 引发的完全共线性错误并直接算出原料复配协同增益（如中心点实测 365 MPa 相比线性预测 327.5 MPa 额外增加 +37.5 MPa）。外加助剂体系彼此独立，可用普通析因设计。</p>
       </div>
 
       <h2 class="sub-heading">一、两种合法配比路线对照</h2>
@@ -5068,7 +5082,7 @@
       <!-- 三角形外非法点提示 -->
       <circle cx="96" cy="86" r="4.5" fill="var(--error)" />
       <text x="90" y="75" text-anchor="middle" font-size="12" fill="var(--error)">总和 ≠ 100%</text>
-      <text x="165" y="228" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">只能在三角形内部选点，不能独立乱配</text>
+      <text x="165" y="228" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">只能在三角形内部选点，不能各组分独立任意取值</text>
 
       <!-- 右图：放大后的受限混料多边形（极限顶点设计） -->
       <rect x="336" y="6" width="318" height="230" rx="3" fill="var(--card)" stroke="var(--primary)" stroke-width="1.3" />
@@ -5111,16 +5125,16 @@
 
       <div class="nav-strip">
         <div><strong>位置：</strong>第三阶段 试验设计与优化 → 第 6 章 试验设计 → 6.4（本章收束）</div>
-        <div><strong>目标：</strong>识别陶瓷烧结中难改因素（温度）与易改因素（配方）构成的两层裂区结构，掌握两把误差尺的对应规则。</div>
+        <div><strong>目标：</strong>识别陶瓷烧结中难改因素（温度）与易改因素（配方）构成的两层裂区结构，掌握两层误差基准的对应规则。</div>
       </div>
 
       <div class="lesson-recap">
         <div class="lesson-recap-head">本节核心要点（6.4）</div>
         <p><strong>1. 两层裂区结构：</strong>烧结温度按炉设定（难改因素，整区 Whole Plot）；多个配方放进同一炉里一起烧（易改因素，裂区 Sub-Plot）。</p>
-        <p><strong>2. 两把误差尺与防错指令：</strong>检验温度必须用<strong>炉间波动（整区误差）</strong>当分母；检验配方和“温度 × 配方”交互用<strong>炉内波动（裂区误差）</strong>当分母。<span class="key-claim">如果漏记炉号并错跑普通方差分析，软件会错拿较小的炉内波动当分母去算温度，导致 F 值虚高、温度 p 值被人为拉小（假阳性）</span>。派单给 AI 须补全“炉号”列并指定按裂区设计（Split-Plot）分析。</p>
+        <p><strong>2. 两层误差基准与防错指令：</strong>检验温度必须用<strong>炉间波动（整区误差）</strong>当分母；检验配方和“温度 × 配方”交互用<strong>炉内波动（裂区误差）</strong>当分母。<span class="key-claim">如果漏记炉号并误用普通方差分析，软件会错误地以较小的炉内波动作为分母检验温度，导致 F 值高估、温度 p 值人为偏小（假阳性）</span>。向 AI 提交分析任务时须补全“炉号”列并指定按裂区设计（Split-Plot）分析。</p>
       </div>
 
-      <h2 class="sub-heading">一、裂区设计的两层误差尺</h2>
+      <h2 class="sub-heading">一、裂区设计的两层误差基准</h2>
 
       <div class="tbl-title">表 6-4　陶瓷烧结裂区设计（Split-Plot）的两层因素与误差基准</div>
       <div class="table-wrap">
@@ -5144,11 +5158,11 @@
               <td>整区（Whole Plot）</td>
               <td>难改因素：烧结温度、气氛（按炉设定）</td>
               <td>炉与炉之间的波动（整区误差）</td>
-              <td>错用较小的炉内波动当分母 → F 虚高、p 偏小、温度假阳性</td>
+              <td>错用较小的炉内波动当分母 → F 值高估、p 值偏小、温度假阳性</td>
             </tr>
             <tr>
               <td>裂区（Sub-Plot）</td>
-              <td>易改因素：炉内同烧的各配方试样</td>
+              <td>易改因素：同炉烧结的各配方试样</td>
               <td>同一炉内的波动（裂区误差）</td>
               <td>通常比炉间波动小，检验配方与交互更灵敏</td>
             </tr>
@@ -5161,7 +5175,7 @@
         <svg viewBox="0 0 660 232" role="img" aria-label="裂区设计两层结构示意图：炉次为整区温度层，炉内试样为裂区配方层">
       <!-- 顶部整区层框 -->
       <rect x="6" y="6" width="648" height="220" rx="3" fill="var(--card)" stroke="var(--border)" stroke-width="1.2" />
-      <text x="330" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">裂区设计（Split-Plot）：难改因素按炉分，易改因素炉内排</text>
+      <text x="330" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">裂区设计（Split-Plot）：难改因素按炉次分配，易改因素在同炉内排列</text>
 
       <!-- 4 个炉次盒子（整区 Whole Plot） -->
       <!-- 炉 1: 1500 C -->
@@ -5208,7 +5222,7 @@
       <rect x="594" y="92" width="36" height="42" rx="2" fill="color-mix(in srgb, var(--primary) 12%, transparent)" stroke="var(--primary)" stroke-width="1.1" />
       <text x="612" y="118" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--foreground)">A</text>
 
-      <!-- 下方两把误差尺说明 -->
+      <!-- 下方两层误差基准说明 -->
       <rect x="20" y="160" width="302" height="54" rx="3" fill="var(--background)" stroke="var(--error)" stroke-width="1.2" />
       <text x="171" y="180" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--error)">整区误差（炉与炉之间的波动）</text>
       <text x="171" y="201" text-anchor="middle" font-size="12" fill="var(--foreground)">→ 专门用来检验“烧结温度”效应（n = 4 炉）</text>
@@ -5242,7 +5256,7 @@
       <div class="lesson-recap">
         <div class="lesson-recap-head">本节核心要点（7.1）</div>
         <p><strong>1. 中心点重复的双向作用：</strong>在 2×2 四角正中间补做中心点（1550 ℃ / 2 h）并独立重复 3 炉（370、372、374 MPa），一是拿均值（372）比四角均值（340）<strong>检测曲率</strong>，二是提供<strong>纯误差（Pure Error）</strong>作为判断弯曲真假的随机波动基准。</p>
-        <p><strong>2. 为什么要补 4 个轴向星点（CCD / CCF）：</strong>只靠 4 角点 + 1 中心点虽知道有弯曲，但拆不开“到底是温度弯还是时间弯”。保留前期 5 组数据，沿两坐标轴各补高低两个星点即可独立算出两个平方项。<span class="key-claim">怕超安全上限（如过烧线）时用面心设计（CCF，星点放在 ±1 边中点：1500/2h、1600/2h、1550/1h、1550/3h）；允许外扩时用旋转 CCD（±1.414 倍半跨度）。</span></p>
+        <p><strong>2. 为什么要补 4 个轴向星点（CCD / CCF）：</strong>只靠 4 角点 + 1 中心点虽知道有弯曲，但无法区分弯曲项由温度还是保温时间引起。保留前期 5 组数据，沿两坐标轴各补高低两个星点即可独立算出两个平方项。<span class="key-claim">为避免超出安全上限（如过烧温度界限）时用面心设计（CCF，星点放在 ±1 边中点：1500/2h、1600/2h、1550/1h、1550/3h）；允许外扩时用旋转 CCD（±1.414 倍半跨度）。</span></p>
       </div>
 
       <h2 class="sub-heading">一、两类中心复合设计选点对照</h2>
@@ -5315,11 +5329,11 @@
       <text x="176" y="102" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--error)">实测 372</text>
       <text x="176" y="134" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">(4 角平均仅 340)</text>
 
-      <text x="165" y="222" text-anchor="middle" font-size="12" fill="var(--error)">中心比四角高 +32 MPa → 中间鼓起，存在曲率</text>
+      <text x="165" y="222" text-anchor="middle" font-size="12" fill="var(--error)">中心比四角高 +32 MPa → 中心响应高于四角，存在曲率</text>
 
       <!-- 右图：CCD 补轴向星点 + 等高线 -->
       <rect x="336" y="6" width="318" height="226" rx="3" fill="var(--card)" stroke="var(--primary)" stroke-width="1.3" />
-      <text x="495" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="var(--primary)">第二步：补轴向星点（CCD），画曲面找峰顶</text>
+      <text x="495" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="var(--primary)">第二步：补轴向星点（CCD），拟合二次响应曲面并定位极值点</text>
 
       <!-- 等高线椭圆（山丘） -->
       <ellipse cx="508" cy="112" rx="92" ry="56" fill="none" stroke="var(--border)" stroke-width="1.4" />
@@ -5362,13 +5376,13 @@
 
       <div class="nav-strip">
         <div><strong>位置：</strong>第三阶段 试验设计与优化 → 第 7 章 工艺窗口 → 7.2 ｜ <strong>工艺窗口线索：</strong>3.4 → 7.2 → 9.4 → 7.4</div>
-        <div><strong>目标：</strong>掌握等高线叠加图切出可行域的方法，理解帕累托前沿与被支配劣解的筛选逻辑。</div>
+        <div><strong>目标：</strong>掌握等高线叠加图划定可行域的方法，理解帕累托前沿与被支配劣解的筛选逻辑。</div>
       </div>
 
       <div class="lesson-recap">
         <div class="lesson-recap-head">本节核心要点（7.2）</div>
-        <p><strong>1. 可行域（Overlay Sweet Spot）：</strong>把多项指标的等高线图叠在一起，按客户规格把不合格区域全涂掉，剩下的空白亮区即全部指标同时达标的工艺窗口。</p>
-        <p><strong>2. 帕累托前沿（Pareto Front）：</strong>在强度与开气孔率（双目标越高越好）的 4 方案对比中，C（135 MPa, 37%）两项均低于 B（150 MPa, 39%），属于被支配劣解可直接淘汰；<span class="key-claim">A、B、D 各自在某一维度占优，共同构成帕累托前沿</span>，最终按客户规格底线或应用侧重挑选。</p>
+        <p><strong>1. 可行域（Overlay Sweet Spot）：</strong>把多项指标的等高线图叠在一起，按客户规格遮蔽不合格区域，剩余的空白合格区域即全部指标同时达标的工艺窗口。</p>
+        <p><strong>2. 帕累托前沿（Pareto Front）：</strong>在强度与开气孔率（双目标越高越好）的 4 方案对比中，C（135 MPa, 37%）两项均低于 B（150 MPa, 39%），属于被支配劣解可直接淘汰；<span class="key-claim">A、B、D 各自在某一维度占优，共同构成帕累托前沿</span>，最终按客户规格下限或应用侧重挑选。</p>
       </div>
 
       <h2 class="sub-heading">一、两类多目标筛选方法</h2>
@@ -5392,12 +5406,12 @@
             <tr>
               <td>等高线叠加（可行域）</td>
               <td>各项指标有明确客户上下限规格</td>
-              <td>涂掉不合格区，保留同时满足所有硬规格的亮区作为工艺窗口</td>
+              <td>遮蔽不合格区域，保留同时满足全部规格要求的区域作为工艺窗口</td>
             </tr>
             <tr>
               <td>帕累托前沿（Pareto Front）</td>
               <td>两项指标互相冲突（如强度 vs 气孔率）</td>
-              <td>先淘汰两项均被压过的被支配劣解，前沿方案按客户侧重决定</td>
+              <td>先淘汰各项指标均劣于其他方案的被支配解，前沿方案按客户侧重决定</td>
             </tr>
           </tbody>
         </table>
@@ -5432,7 +5446,7 @@
       <!-- 轴标 -->
       <text x="177" y="202" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">烧结温度 (1500 → 1620 ℃)</text>
       <text x="22" y="114" text-anchor="middle" font-size="12" fill="var(--muted-foreground)" transform="rotate(-90 22 114)">助剂含量 (%)</text>
-      <text x="165" y="224" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">把不合格区全部涂掉，剩下的亮区即工艺窗口</text>
+      <text x="165" y="224" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">把不合格区全部涂掉，剩下的合格区域即工艺窗口</text>
 
       <!-- 右图：帕累托前沿（强度 vs 气孔率） -->
       <rect x="336" y="6" width="318" height="228" rx="3" fill="var(--card)" stroke="var(--border)" stroke-width="1.2" />
@@ -5480,13 +5494,13 @@
 
       <div class="nav-strip">
         <div><strong>位置：</strong>第三阶段 试验设计与优化 → 第 7 章 工艺窗口 → 7.3</div>
-        <div><strong>目标：</strong>区分可控因素与噪音因素，掌握放弃悬崖尖峰、选择平坦高原与噪声压力测试的稳健设计逻辑。</div>
+        <div><strong>目标：</strong>区分可控因素与噪音因素，掌握放弃陡峭窄峰、选择平坦高原与噪声压力测试的稳健设计逻辑。</div>
       </div>
 
       <div class="lesson-recap">
         <div class="lesson-recap-head">本节核心要点（7.3）</div>
-        <p><strong>1. 稳健设计（Robust Design / Taguchi 思想）：</strong>通过选定平坦的<strong>可控因素</strong>（配方、设定温度、时间），让产品性能对不可控<strong>噪音因素</strong>（大炉温差 ±10 ℃、粉体批次波动）尽量不敏感。<span class="key-claim">宁可选 368 MPa 的平顶高原（±10 ℃ 仍稳在 362–368），不选 380 MPa 的悬崖尖峰（±10 ℃ 跌到 310 报废）。</span></p>
-        <p><strong>2. 工艺窗口居中选点与压力测试：</strong>面对 ±0.3% 收缩率波动，弃掉贴着 4.5% 红线的点 1（4.45%），选留足余量的中心点 2（4.05%）；放大试烧前故意用<strong>不同炉子、炉膛边缘冷热位、偏温 ±10 ℃ 或不同粉批</strong>做稳健性测试。</p>
+        <p><strong>1. 稳健设计（Robust Design / Taguchi 思想）：</strong>通过选定平坦的<strong>可控因素</strong>（配方、设定温度、时间），让产品性能对不可控<strong>噪音因素</strong>（大炉温差 ±10 ℃、粉体批次波动）尽量不敏感。<span class="key-claim">宁可选 368 MPa 的平缓平台区（±10 ℃ 仍稳在 362–368），不选 380 MPa 的陡峭窄峰（±10 ℃ 跌到 310 报废）。</span></p>
+        <p><strong>2. 工艺窗口居中选点与压力测试：</strong>面对 ±0.3% 收缩率波动，舍弃临近 4.5% 规格上限的点 1（4.45%），选留足余量的中心点 2（4.05%）；放大试烧前故意用<strong>不同炉子、炉膛边缘冷热位、炉温偏离设定值 ±10 ℃ 或不同粉批</strong>做稳健性测试。</p>
       </div>
 
       <h2 class="sub-heading">一、可控因素与噪音因素的应对策略</h2>
@@ -5510,22 +5524,22 @@
             <tr>
               <td>可控因素（Control）</td>
               <td>配方配比、设定烧结温度、保温时间、成型压力</td>
-              <td>选在响应面平坦高原、离各项规格红线留足安全余量的中心区</td>
+              <td>选在响应面平坦高原、距各项规格界限留足安全余量的中心区</td>
             </tr>
             <tr>
               <td>噪音因素（Noise）</td>
               <td>大炉温差、炉膛边缘冷热区、原料批次粒度波动、环境湿度</td>
-              <td>放大试烧前主动引入典型噪音条件做压力测试，确认性能不掉出合格线</td>
+              <td>放大试烧前主动引入典型噪音条件做压力测试，确认性能保持在合格范围以内</td>
             </tr>
           </tbody>
         </table>
       </div>
     
-      <div class="tbl-title">图 7-3　稳健设计对比：平坦高原抗温差波动与尖峰高点敏感区</div>
+      <div class="tbl-title">图 7-3　稳健设计对比：平缓稳健区抗温差波动与陡峭峰值区高灵敏度对比</div>
       <div class="fig-box">
-        <svg viewBox="0 0 660 236" role="img" aria-label="稳健设计对比图：平坦高原抗炉温波动与尖峰高点一飘就废">
+        <svg viewBox="0 0 660 236" role="img" aria-label="稳健设计对比图：平缓稳健区抗温差波动与陡峭峰值区高灵敏度对比">
       <rect x="6" y="6" width="648" height="224" rx="3" fill="var(--card)" stroke="var(--border)" stroke-width="1.2" />
-      <text x="330" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">稳健设计（Robust Design）：面对同样的 ±10 ℃ 炉温波动，选“平顶高原”不选“悬崖尖峰”</text>
+      <text x="330" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">稳健设计（Robust Design）：面对同样的 ±10 ℃ 炉温波动，选“平缓平台区”不选“陡峭窄峰”</text>
 
       <!-- 坐标轴：x=72..616, y=188..48 -->
       <line x1="72" y1="188" x2="616" y2="188" stroke="var(--foreground)" stroke-width="1.2" />
@@ -5538,14 +5552,14 @@
 
       <!-- 客户合格线 350 MPa (y=102) -->
       <line x1="72" y1="102" x2="616" y2="102" stroke="var(--error)" stroke-width="1.4" stroke-dasharray="5,4" />
-      <text x="612" y="96" text-anchor="end" font-size="12" font-weight="700" fill="var(--error)">客户底线 350 MPa</text>
+      <text x="612" y="96" text-anchor="end" font-size="12" font-weight="700" fill="var(--error)">客户规格下限 350 MPa</text>
 
-      <!-- 方案乙：平顶高原波动带 x=176..266 (中心 221) -->
+      <!-- 方案乙：平缓平台区波动带 x=176..266 (中心 221) -->
       <rect x="176" y="48" width="90" height="140" fill="color-mix(in srgb, var(--primary) 12%, transparent)" />
       <!-- 方案甲：尖峰悬崖波动带 x=430..520 (中心 475) -->
       <rect x="430" y="48" width="90" height="140" fill="color-mix(in srgb, var(--error) 10%, transparent)" />
 
-      <!-- 工艺响应曲线：平顶高原 (140..300) + 过渡 + 悬崖尖峰 (475 处最高 380 -> y=60, 520 处暴跌到 310 -> y=156) -->
+      <!-- 工艺响应曲线：平缓平台区 (140..300) + 过渡 + 陡峭窄峰 (475 处最高 380 -> y=60, 520 处暴跌到 310 -> y=156) -->
       <path d="M 96 154 C 130 110, 158 78, 184 76 L 258 76 C 294 78, 336 112, 376 118 C 414 122, 444 92, 475 60 C 496 86, 514 148, 550 176"
             fill="none" stroke="var(--foreground)" stroke-width="2.4" />
 
@@ -5554,14 +5568,14 @@
       <text x="221" y="64" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--primary)">方案乙（稳健点 368）</text>
       <text x="221" y="132" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">波动 ±10 ℃</text>
       <text x="221" y="150" text-anchor="middle" font-size="12" fill="var(--primary)">结果 362–368 MPa</text>
-      <text x="221" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">全部达标 ✅</text>
+      <text x="221" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">全部达标</text>
 
       <!-- 尖峰点标注 -->
       <circle cx="475" cy="60" r="5.5" fill="var(--error)" />
       <text x="475" y="49" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--error)">方案甲（尖峰 380）</text>
       <text x="468" y="132" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">同样 ±10 ℃</text>
       <text x="468" y="150" text-anchor="middle" font-size="12" fill="var(--error)">310–380 MPa</text>
-      <text x="468" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">一偏就报废 ❌</text>
+      <text x="468" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">温度偏移即不合格</text>
 
       <!-- 横轴标 -->
       <text x="221" y="205" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">1560 ± 10 ℃</text>
@@ -5582,8 +5596,8 @@
 
       <div class="lesson-recap">
         <div class="lesson-recap-head">本节核心要点（7.4）</div>
-        <p><strong>1. 窗口往里缩一圈：</strong>仅按预测均值达标画出的名义边界，边缘真实合格率仅约 50%；量产签字的保守工艺窗口必须扣除模型不确定度与单件离散，向内收缩留足缓冲带。</p>
-        <p><strong>2. 用 95% 预测区间验收独立确认试验：</strong>新烧 3 炉确认结果（330、334、338 MPa）全掉在预测区间（355–375 MPa）外，<span class="key-claim">说明要么模型曲线失准（漏因素/形态错/过拟合），要么现场物料与工艺已漂移</span>；不在预测区间内就不能宣称方向正确或拿旧模型继续调参，必须先查因并重校。</p>
+        <p><strong>1. 将工艺窗口边界向内收窄：</strong>仅按预测均值达标画出的名义边界，边缘真实合格率仅约 50%；量产工艺定型的保守工艺窗口必须扣除模型不确定度与单件离散，向内收缩留足缓冲带。</p>
+        <p><strong>2. 用 95% 预测区间验收独立确认试验：</strong>新烧 3 炉确认结果（330、334、338 MPa）全部落在 95% 预测区间（355–375 MPa）之外，<span class="key-claim">说明要么模型曲线失准（漏因素/形态错/过拟合），要么现场物料与工艺已漂移</span>；不在预测区间内就不能宣称方向正确或拿旧模型继续调参，必须先排查原因并重新校准。</p>
       </div>
 
       <h2 class="sub-heading">一、确认试验验收结果与处置规则</h2>
@@ -5610,9 +5624,9 @@
               <td>按保守内框锁定工艺窗口，转入量产质量控制（接附录 B）</td>
             </tr>
             <tr>
-              <td>系统性掉出 95% 预测区间外</td>
+              <td>系统性超出 95% 预测区间</td>
               <td>模型失准或现场条件漂移</td>
-              <td>暂停用旧模型调参；双线排查原料批次/设备温漂与模型遗漏因素，补点重拟</td>
+              <td>暂停依据旧模型调整参数；同步排查原料批次/设备温漂与模型遗漏因素，补充试验点并重新拟合模型</td>
             </tr>
           </tbody>
         </table>
@@ -5620,10 +5634,10 @@
     
       <div class="tbl-title">图 7-4　保守工艺窗口向内收缩与独立确认试验判读示意</div>
       <div class="fig-box">
-        <svg viewBox="0 0 660 234" role="img" aria-label="保守安全工艺窗口内缩与独立确认试验判读示意图">
+        <svg viewBox="0 0 660 234" role="img" aria-label="保守工艺窗口向内收缩与独立确认试验判读示意图">
       <!-- 左图：名义窗口 vs 保守安全窗口 -->
       <rect x="6" y="6" width="318" height="222" rx="3" fill="var(--card)" stroke="var(--border)" stroke-width="1.2" />
-      <text x="165" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">边界估计：不能踩着“预测均值线”走</text>
+      <text x="165" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">边界估计：不可直接以预测均值边界作为量产边界</text>
 
       <!-- 外框：名义可行域（仅看均值线） -->
       <ellipse cx="165" cy="116" rx="116" ry="64" fill="color-mix(in srgb, var(--error) 10%, transparent)" stroke="var(--error)" stroke-width="1.6" stroke-dasharray="5,4" />
@@ -5632,12 +5646,12 @@
       <!-- 内框：保守安全窗口（扣除模型误差 + 单件波动） -->
       <ellipse cx="165" cy="124" rx="74" ry="38" fill="color-mix(in srgb, var(--primary) 18%, transparent)" stroke="var(--primary)" stroke-width="2" />
       <text x="165" y="121" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--primary)">保守安全窗口</text>
-      <text x="165" y="139" text-anchor="middle" font-size="12" fill="var(--primary)">（扣掉模型误差与单件波动）</text>
+      <text x="165" y="139" text-anchor="middle" font-size="12" fill="var(--primary)">（扣除模型不确定度与单件波动）</text>
 
       <!-- 选定的确认试验中心点 -->
       <circle cx="165" cy="100" r="4.8" fill="var(--primary)" />
 
-      <text x="165" y="204" text-anchor="middle" font-size="12" fill="var(--foreground)">量产工艺窗口须从名义边界向内缩一圈</text>
+      <text x="165" y="204" text-anchor="middle" font-size="12" fill="var(--foreground)">量产工艺窗口须从名义边界向内收缩</text>
       <text x="165" y="220" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">给模型不确定度和单件离散留足缓冲</text>
 
       <!-- 右图：独立确认试验判读 -->
@@ -5657,17 +5671,17 @@
       <text x="532" y="78" text-anchor="middle" font-size="12" fill="var(--primary)">355–375</text>
 
       <!-- 情况 1：通过（3 炉实测 362, 366, 370） -->
-      <text x="354" y="108" font-size="12" font-weight="700" fill="var(--primary)">✅ 验收通过 →</text>
+      <text x="354" y="108" font-size="12" font-weight="700" fill="var(--primary)">验收通过 →</text>
       <circle cx="521" cy="104" r="4.8" fill="var(--primary)" />
       <circle cx="536" cy="104" r="4.8" fill="var(--primary)" />
       <circle cx="550" cy="104" r="4.8" fill="var(--primary)" />
 
       <!-- 情况 2：失败（3 炉实测 330, 334, 338） -->
-      <text x="420" y="132" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">❌ 模型失准</text>
+      <text x="420" y="132" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">模型失准</text>
       <circle cx="406" cy="146" r="4.8" fill="var(--error)" />
       <circle cx="420" cy="146" r="4.8" fill="var(--error)" />
       <circle cx="435" cy="146" r="4.8" fill="var(--error)" />
-      <text x="420" y="166" text-anchor="middle" font-size="12" fill="var(--error)">全掉在区间外</text>
+      <text x="420" y="166" text-anchor="middle" font-size="12" fill="var(--error)">全部超出预测区间</text>
 
       <text x="495" y="218" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">新烧独立炉次落进预测区间 → 锁定工艺；落出 → 先排查</text>
     </svg>
@@ -5690,13 +5704,13 @@
 
       <div class="nav-strip">
         <div><strong>位置：</strong>第四阶段 预测与试验优化 → 第 8 章 预测模型与验证 → 8.1</div>
-        <div><strong>目标：</strong>对比线性/多项式回归与树模型（随机森林、XGBoost）的适用数据量、非线性抓捕方式与外推局限。</div>
+        <div><strong>目标：</strong>对比线性/多项式回归与树模型（随机森林、XGBoost）的适用数据量、非线性关系拟合机制与外推局限。</div>
       </div>
 
       <div class="lesson-recap">
         <div class="lesson-recap-head">本节核心要点（8.1）</div>
         <p><strong>1. 树模型解决的两件事：</strong>面对几十上百炉、夹杂十几个变量和突发相变台阶的大表格，不用人工提前写平方项和乘积交互项，树模型（随机森林 / XGBoost）自动总结分段规则与复杂交互，并排出影响良率的前几位因素重要度。</p>
-        <p><strong>2. 树模型的两个硬伤：</strong>① 极小样本（如 18 炉）跑 XGBoost 拿到训练集 R² = 0.99 极易把噪音切成台阶（过拟合）；② <span class="key-claim">走出历史边界后输出自动水平拉平，永远预测不出超过历史最高值的新高</span>（1650 ℃ 停在 363 MPa 是算法阶梯局限，不代表物理到顶）。</p>
+        <p><strong>2. 树模型的两项主要局限：</strong>① 极小样本（如 18 炉）建立 XGBoost 模型拿到训练集 R² = 0.99，极易将随机噪声过度拟合为分段阶梯（过拟合）；② <span class="key-claim">超出历史数据范围后，输出保持水平恒定，无法预测超过历史极值的性能</span>（1650 ℃ 停在 363 MPa 是算法分段结构的局限，不代表物理性能已达上限）。</p>
       </div>
 
       <h2 class="sub-heading">一、线性回归与树模型对比</h2>
@@ -5729,8 +5743,8 @@
             </tr>
             <tr>
               <td>越界外推</td>
-              <td>沿原斜率直冲（可能忽略高温过烧）</td>
-              <td>区外水平拉平为边界常数，无法预测超过历史极值的新高</td>
+              <td>沿原斜率线性外延（可能忽略高温过烧）</td>
+              <td>实测范围外保持为边界常数，无法预测超出历史极值的性能</td>
             </tr>
           </tbody>
         </table>
@@ -5766,11 +5780,11 @@
       <!-- 拟合实线 + 外推虚线 -->
       <line x1="66" y1="166" x2="230" y2="96" stroke="var(--primary)" stroke-width="2.4" />
       <line x1="230" y1="96" x2="288" y2="71" stroke="var(--error)" stroke-width="2.2" stroke-dasharray="4,3" />
-      <text x="165" y="220" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">区外会沿原斜率直冲（易忽视高温过烧）</text>
+      <text x="165" y="220" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">区外会沿原斜率线性外延（易忽视高温过烧）</text>
 
       <!-- 右图：树模型（随机森林 / XGBoost） -->
       <rect x="336" y="6" width="318" height="224" rx="3" fill="var(--card)" stroke="var(--primary)" stroke-width="1.3" />
-      <text x="495" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="var(--primary)">树模型：阶梯切割（自动抓弯曲，不能外推）</text>
+      <text x="495" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="var(--primary)">树模型：阶梯切割（自动拟合非线性趋势，不能外推）</text>
 
       <!-- 外推区淡色带 (x=560..624) -->
       <rect x="560" y="42" width="64" height="142" fill="color-mix(in srgb, var(--error) 8%, transparent)" />
@@ -5798,7 +5812,7 @@
       <line x1="560" y1="96" x2="622" y2="96" stroke="var(--error)" stroke-width="2.6" stroke-dasharray="4,3" />
       <text x="592" y="86" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">输出趋于水平</text>
 
-      <text x="495" y="220" text-anchor="middle" font-size="12" fill="var(--primary)">区外直接吐出边界常数，永远猜不出历史新高</text>
+      <text x="495" y="220" text-anchor="middle" font-size="12" fill="var(--primary)">实测范围外仅输出边界常数，无法预测超出历史极值的性能</text>
     </svg>
       </div>
 
@@ -5814,8 +5828,8 @@
 
       <div class="lesson-recap">
         <div class="lesson-recap-head">本节核心要点（8.2）</div>
-        <p><strong>1. 高斯过程回归（GPR）与核函数：</strong>擅长 10–50 炉小样本平滑非线性拟合，同时给出<strong>预测均值</strong>与<strong>95% 预测不确定度带</strong>（已测点旁带窄有把握，未测空白区带鼓宽提醒没底）；<strong>核函数（Kernel）</strong>定义“参数距离多近的点性能仍应接近”。</p>
-        <p><strong>2. 求稳 vs 求突破选点直觉：</strong>工艺甲（360 MPa，95% 区间 352–368）下限仍在 350 MPa 以上 → <strong>试产求稳选甲</strong>；工艺乙（358 MPa，95% 区间 325–391）上限触及 391 MPa → <span class="key-claim">早期探索求突破（超过 385）优先烧乙</span>，并顺带压缩空白区不确定度。</p>
+        <p><strong>1. 高斯过程回归（GPR）与核函数：</strong>擅长 10–50 炉小样本平滑非线性拟合，同时给出<strong>预测均值</strong>与<strong>95% 预测不确定度带</strong>（已测点附近预测区间较窄、置信度高，未测空白区预测区间明显展宽、不确定度大）；<strong>核函数（Kernel）</strong>定义“参数距离多近的点性能仍应接近”。</p>
+        <p><strong>2. 求稳 vs 求突破选点直觉：</strong>工艺甲（360 MPa，95% 区间 352–368）下限仍在 350 MPa 以上 → <strong>试产求稳选甲</strong>；工艺乙（358 MPa，95% 区间 325–391）上限触及 391 MPa → <span class="key-claim">早期探索求突破（超过 385）优先烧乙</span>，并同步降低空白区域的不确定度。</p>
       </div>
 
       <h2 class="sub-heading">一、GPR 预测区间在两类决策中的用法</h2>
@@ -5831,20 +5845,20 @@
           <thead>
             <tr>
               <th>决策目标</th>
-              <th>优先看的指标</th>
+              <th>优优先查的指标</th>
               <th>选点原则</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td>直接交付客户试产（求稳）</td>
-              <td>均值高 + 95% 预测区间下限稳超规格线</td>
+              <td>均值高 + 95% 预测区间下限高于规格下限并留有余量</td>
               <td>选已测点密集、区间窄的稳妥点（如甲：352–368 MPa）</td>
             </tr>
             <tr>
               <td>早期研发寻优（求突破）</td>
               <td>95% 预测区间上限高、空白区不确定度大</td>
-              <td>优先试区间宽且上限冲破目标的空白点（如乙：上限 391 MPa）</td>
+              <td>优先试区间宽且预测上限超过目标值的未测区域点（如乙：上限 391 MPa）</td>
             </tr>
           </tbody>
         </table>
@@ -5854,7 +5868,7 @@
       <div class="fig-box">
         <svg viewBox="0 0 660 236" role="img" aria-label="高斯过程回归均值曲线与随数据疏密缩放的不确定度带示意图">
       <rect x="6" y="6" width="648" height="224" rx="3" fill="var(--card)" stroke="var(--border)" stroke-width="1.2" />
-      <text x="330" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">高斯过程回归（GPR）：有数据处带窄（有把握），空白区带鼓宽（心里没底）</text>
+      <text x="330" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">高斯过程回归（GPR）：已测区预测区间较窄（置信度高），空白区预测区间显著展宽（不确定度大）</text>
 
       <!-- 坐标轴：x=68..618, y=184..46 -->
       <line x1="68" y1="184" x2="618" y2="184" stroke="var(--foreground)" stroke-width="1.2" />
@@ -5899,13 +5913,13 @@
       <circle cx="480" cy="82" r="5" fill="var(--foreground)" />
 
       <!-- 标注 -->
-      <text x="185" y="172" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">实测点旁：带窄（有底）</text>
+      <text x="185" y="172" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">实测点旁：区间窄（不确定度小）</text>
 
       <!-- 空白区双向竖箭头 x=374 -->
       <line x1="374" y1="68" x2="374" y2="128" stroke="var(--error)" stroke-width="1.8" />
       <polygon points="374,64 370,72 378,72" fill="var(--error)" />
       <polygon points="374,132 370,124 378,124" fill="var(--error)" />
-      <text x="374" y="57" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">未测空白区：带鼓宽（不确定度大）</text>
+      <text x="374" y="57" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">未测空白区：区间展宽（不确定度大）</text>
 
       <!-- 外推区标注 -->
       <text x="556" y="154" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">区外越远越宽</text>
@@ -5921,13 +5935,13 @@
 
       <div class="nav-strip">
         <div><strong>位置：</strong>第四阶段 预测与试验优化 → 第 8 章 预测模型与验证 → 8.3</div>
-        <div><strong>目标：</strong>掌握分组交叉验证（Group K-Fold CV）的轮流闭卷验证方式，识别同炉拆散泄漏与预处理泄漏（缺失填补、标准化、特征选择）。</div>
+        <div><strong>目标：</strong>掌握分组交叉验证（Group K-Fold CV）的按组轮流留出独立验证的方法，识别同炉试样拆分至训练集与验证集造成的数据泄漏与预处理泄漏（缺失填补、标准化、特征选择）。</div>
       </div>
 
       <div class="lesson-recap">
         <div class="lesson-recap-head">本节核心要点（8.3）</div>
-        <p><strong>1. 同炉拆散泄漏 vs 分组交叉验证：</strong>一炉 4 根试条若按行随机切分，同炉前 3 根进训练集、第 4 根进考题，模型照抄同炉均值就能考出虚高 R²（如 0.95）。<span class="key-claim">必须按炉号或配方号整组切分（Group K-Fold CV）</span>，轮流把整炉藏起来闭卷打分，才能测出面对新炉子的真实误差。</p>
-        <p><strong>2. 三类预处理与防泄漏顺序：</strong>建模前常做<strong>缺失填补</strong>（用均值/中位数补漏测空格）、<strong>标准化</strong>（减去均值除以标准差，把温度 1500 与助剂 2% 缩到同一刻度）和<strong>特征选择</strong>（从多列里挑相关性高的列）。<strong>硬规矩：先切分训练集和验证集，只在训练集内算预处理规则，再原封不动套到验证集上</strong>，绝不在切分前对全表统一处理。</p>
+        <p><strong>1. 同炉样本拆分泄漏 vs 分组交叉验证：</strong>一炉 4 根试条若按行随机切分，同炉前 3 根划入训练集、第 4 根划入验证集，模型借用同炉均值即可得到异常偏高的 R²（如 0.95）。<span class="key-claim">必须按炉号或配方号整组切分（Group K-Fold CV）</span>，轮流将整炉数据完整留作独立验证集，才能测出模型面对未知新炉次的真实误差。</p>
+        <p><strong>2. 三类预处理与防泄漏顺序：</strong>建模前常做<strong>缺失填补</strong>（用均值/中位数补漏测空格）、<strong>标准化</strong>（减去均值除以标准差，把温度 1500 与助剂 2% 缩到同一刻度）和<strong>特征选择</strong>（从多列里挑相关性高的列）。<strong>强制顺序：先划分训练集与验证集，仅在训练集内拟合预处理参数，再将其直接应用于验证集</strong>，绝不在切分前对全表统一处理。</p>
       </div>
 
       <h2 class="sub-heading">一、审 AI 建模报告的两道数据泄漏防线</h2>
@@ -5949,7 +5963,7 @@
           </thead>
           <tbody>
             <tr>
-              <td>分组拆散泄漏</td>
+              <td>同组样本跨集泄漏</td>
               <td>将同一炉或同一配方的多根试条随机拆散到训练集与验证集</td>
               <td>采用分组交叉验证（Group K-Fold CV），按炉号或配方号整组留出当验证集</td>
             </tr>
@@ -5972,46 +5986,46 @@
       <!-- 4 炉，每炉 4 根试条（3 训 + 1 考混在同一炉！） -->
       <text x="40" y="64" font-size="12" fill="var(--muted-foreground)">炉 1</text>
       <rect x="74" y="48" width="46" height="24" rx="2" fill="color-mix(in srgb, var(--primary) 16%, transparent)" stroke="var(--primary)" stroke-width="1" />
-      <text x="97" y="65" text-anchor="middle" font-size="12" fill="var(--foreground)">训</text>
+      <text x="97" y="65" text-anchor="middle" font-size="12" fill="var(--foreground)">训练</text>
       <rect x="128" y="48" width="46" height="24" rx="2" fill="color-mix(in srgb, var(--error) 18%, transparent)" stroke="var(--error)" stroke-width="1.2" />
-      <text x="151" y="65" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">考</text>
+      <text x="151" y="65" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">验证</text>
       <rect x="182" y="48" width="46" height="24" rx="2" fill="color-mix(in srgb, var(--primary) 16%, transparent)" stroke="var(--primary)" stroke-width="1" />
-      <text x="205" y="65" text-anchor="middle" font-size="12" fill="var(--foreground)">训</text>
+      <text x="205" y="65" text-anchor="middle" font-size="12" fill="var(--foreground)">训练</text>
       <rect x="236" y="48" width="46" height="24" rx="2" fill="color-mix(in srgb, var(--primary) 16%, transparent)" stroke="var(--primary)" stroke-width="1" />
-      <text x="259" y="65" text-anchor="middle" font-size="12" fill="var(--foreground)">训</text>
+      <text x="259" y="65" text-anchor="middle" font-size="12" fill="var(--foreground)">训练</text>
 
       <text x="40" y="98" font-size="12" fill="var(--muted-foreground)">炉 2</text>
       <rect x="74" y="82" width="46" height="24" rx="2" fill="color-mix(in srgb, var(--primary) 16%, transparent)" stroke="var(--primary)" stroke-width="1" />
-      <text x="97" y="99" text-anchor="middle" font-size="12" fill="var(--foreground)">训</text>
+      <text x="97" y="99" text-anchor="middle" font-size="12" fill="var(--foreground)">训练</text>
       <rect x="128" y="82" width="46" height="24" rx="2" fill="color-mix(in srgb, var(--primary) 16%, transparent)" stroke="var(--primary)" stroke-width="1" />
-      <text x="151" y="99" text-anchor="middle" font-size="12" fill="var(--foreground)">训</text>
+      <text x="151" y="99" text-anchor="middle" font-size="12" fill="var(--foreground)">训练</text>
       <rect x="182" y="82" width="46" height="24" rx="2" fill="color-mix(in srgb, var(--error) 18%, transparent)" stroke="var(--error)" stroke-width="1.2" />
-      <text x="205" y="99" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">考</text>
+      <text x="205" y="99" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">验证</text>
       <rect x="236" y="82" width="46" height="24" rx="2" fill="color-mix(in srgb, var(--primary) 16%, transparent)" stroke="var(--primary)" stroke-width="1" />
-      <text x="259" y="99" text-anchor="middle" font-size="12" fill="var(--foreground)">训</text>
+      <text x="259" y="99" text-anchor="middle" font-size="12" fill="var(--foreground)">训练</text>
 
       <text x="40" y="132" font-size="12" fill="var(--muted-foreground)">炉 3</text>
       <rect x="74" y="116" width="46" height="24" rx="2" fill="color-mix(in srgb, var(--error) 18%, transparent)" stroke="var(--error)" stroke-width="1.2" />
-      <text x="97" y="133" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">考</text>
+      <text x="97" y="133" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">验证</text>
       <rect x="128" y="116" width="46" height="24" rx="2" fill="color-mix(in srgb, var(--primary) 16%, transparent)" stroke="var(--primary)" stroke-width="1" />
-      <text x="151" y="133" text-anchor="middle" font-size="12" fill="var(--foreground)">训</text>
+      <text x="151" y="133" text-anchor="middle" font-size="12" fill="var(--foreground)">训练</text>
       <rect x="182" y="116" width="46" height="24" rx="2" fill="color-mix(in srgb, var(--primary) 16%, transparent)" stroke="var(--primary)" stroke-width="1" />
-      <text x="205" y="133" text-anchor="middle" font-size="12" fill="var(--foreground)">训</text>
+      <text x="205" y="133" text-anchor="middle" font-size="12" fill="var(--foreground)">训练</text>
       <rect x="236" y="116" width="46" height="24" rx="2" fill="color-mix(in srgb, var(--primary) 16%, transparent)" stroke="var(--primary)" stroke-width="1" />
-      <text x="259" y="133" text-anchor="middle" font-size="12" fill="var(--foreground)">训</text>
+      <text x="259" y="133" text-anchor="middle" font-size="12" fill="var(--foreground)">训练</text>
 
       <text x="40" y="166" font-size="12" fill="var(--muted-foreground)">炉 4</text>
       <rect x="74" y="150" width="46" height="24" rx="2" fill="color-mix(in srgb, var(--primary) 16%, transparent)" stroke="var(--primary)" stroke-width="1" />
-      <text x="97" y="167" text-anchor="middle" font-size="12" fill="var(--foreground)">训</text>
+      <text x="97" y="167" text-anchor="middle" font-size="12" fill="var(--foreground)">训练</text>
       <rect x="128" y="150" width="46" height="24" rx="2" fill="color-mix(in srgb, var(--primary) 16%, transparent)" stroke="var(--primary)" stroke-width="1" />
-      <text x="151" y="167" text-anchor="middle" font-size="12" fill="var(--foreground)">训</text>
+      <text x="151" y="167" text-anchor="middle" font-size="12" fill="var(--foreground)">训练</text>
       <rect x="182" y="150" width="46" height="24" rx="2" fill="color-mix(in srgb, var(--primary) 16%, transparent)" stroke="var(--primary)" stroke-width="1" />
-      <text x="205" y="167" text-anchor="middle" font-size="12" fill="var(--foreground)">训</text>
+      <text x="205" y="167" text-anchor="middle" font-size="12" fill="var(--foreground)">训练</text>
       <rect x="236" y="150" width="46" height="24" rx="2" fill="color-mix(in srgb, var(--error) 18%, transparent)" stroke="var(--error)" stroke-width="1.2" />
-      <text x="259" y="167" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">考</text>
+      <text x="259" y="167" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">验证</text>
 
-      <text x="165" y="198" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">同炉另外 3 根把答案泄给考题 → 虚高 R² = 0.95</text>
-      <text x="165" y="217" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">一遇真正的新炉子，预测立刻失准</text>
+      <text x="165" y="198" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">同炉其余 3 根泄漏炉次信息 → R² 高估至 0.95</text>
+      <text x="165" y="217" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">面对未知新炉次时，预测误差显著增大</text>
 
       <!-- 右图：正确：按炉次分组交叉验证 -->
       <rect x="336" y="6" width="318" height="222" rx="3" fill="var(--card)" stroke="var(--primary)" stroke-width="1.3" />
@@ -6031,10 +6045,10 @@
 
       <text x="370" y="166" font-size="12" font-weight="700" fill="var(--error)">炉 4</text>
       <rect x="404" y="150" width="208" height="24" rx="2" fill="color-mix(in srgb, var(--error) 18%, transparent)" stroke="var(--error)" stroke-width="1.3" />
-      <text x="508" y="167" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">整炉 4 根 → 全部留出当考题</text>
+      <text x="508" y="167" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">整炉 4 根 → 全部留作验证集</text>
 
-      <text x="495" y="198" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">轮流把整炉留出当考题 → 真实预测 R² = 0.68</text>
-      <text x="495" y="217" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">测出的才是面对“未来新炉次”的真实准度</text>
+      <text x="495" y="198" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">轮流将整炉留作独立验证集 → 真实预测 R² = 0.68</text>
+      <text x="495" y="217" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">测出的才是面对“未来新炉次”的真实预测准确度</text>
     </svg>
       </div>
 
@@ -6050,7 +6064,7 @@
 
       <div class="lesson-recap">
         <div class="lesson-recap-head">本节核心要点（8.4）</div>
-        <p><strong>1. SHAP 值与部分依赖图（PDP）：</strong>SHAP 拆解单次预测各变量的加减分，PDP 展示单变量变动时的模型平均预测走势。只解释“模型借用哪些列算账”，不等于物理因果；正确用法是只放物理参数、模型先过分组交叉验证、把 SHAP 当排查嫌疑的优先级线索，最后由现场核查与补烧验证闭环。</p>
+        <p><strong>1. SHAP 值与部分依赖图（PDP）：</strong>SHAP 拆解单次预测各特征的正负贡献值，PDP 展示单变量变动时的模型平均预测走势。仅解释“模型计算预测值时对各输入特征的依赖关系”，不等于物理因果；正确用法是只放物理参数、模型先过分组交叉验证、将 SHAP 结果作为排查潜在影响因素的优先线索，最后由现场核查与补烧验证闭环。</p>
         <p><strong>2. 组合外推与适用域（Applicability Domain）：</strong><span class="key-claim">不能只查单变量是否在最小—最大值之间，必须检查多变量组合是否落在历史数据的覆盖范围内</span>（如历史沿“低温低助剂—高温高助剂”斜线分布时，1600 ℃ + 2% 助剂仍属于从未烧过的组合外推，须先补烧确认）。</p>
       </div>
 
@@ -6068,14 +6082,14 @@
             <tr>
               <th>概念 / 工具</th>
               <th>实际含义</th>
-              <th>审核红线</th>
+              <th>审核边界</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td>SHAP 值 / 部分依赖图（PDP）</td>
-              <td>拆解模型单次预测加减分，或展示单变量变动下的模型平均预测走势</td>
-              <td>只说明“模型借用了哪些列算账”，不能直接当成物理因果或调参依据</td>
+              <td>拆解模型单次预测正负贡献值，或展示单变量变动下的模型平均预测走势</td>
+              <td>只说明“模型在预测时依赖了哪些特征列”，不能直接当成物理因果或工艺参数调整依据</td>
             </tr>
             <tr>
               <td>适用域（AD）与组合外推</td>
@@ -6117,7 +6131,7 @@
       <circle cx="220" cy="176" r="4.5" fill="var(--primary)" />
       <text x="234" y="180" text-anchor="start" font-size="12" font-weight="700" fill="var(--primary)">预测 362</text>
 
-      <text x="165" y="222" text-anchor="middle" font-size="12" fill="var(--error)">注意：SHAP 只解释模型算账逻辑，不等于物理因果</text>
+      <text x="165" y="222" text-anchor="middle" font-size="12" fill="var(--error)">注意：SHAP 仅反映模型的特征贡献分配逻辑，不等于物理因果</text>
 
       <!-- 右图：适用域与隐蔽外推 -->
       <rect x="336" y="6" width="318" height="224" rx="3" fill="var(--card)" stroke="var(--error)" stroke-width="1.3" />
@@ -6146,7 +6160,7 @@
       <!-- 隐蔽外推新点：1600 C + 2% 助剂 (x=584, y=160) -->
       <circle cx="584" cy="160" r="6" fill="var(--error)" />
       <text x="568" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">新点 (1600℃, 2%)</text>
-      <text x="560" y="176" text-anchor="middle" font-size="12" fill="var(--error)">组合落出适用域</text>
+      <text x="560" y="176" text-anchor="middle" font-size="12" fill="var(--error)">组合超出适用域</text>
 
       <text x="495" y="222" text-anchor="middle" font-size="12" fill="var(--error)">单看每列都在范围内，但组合起来其实从未烧过</text>
     </svg>
@@ -6169,13 +6183,13 @@
 
       <div class="nav-strip">
         <div><strong>位置：</strong>第四阶段 预测与试验优化 → 第 9 章 序贯试验与贝叶斯优化 → 9.1</div>
-        <div><strong>目标：</strong>掌握分轮序贯试验的 25% 首轮预算准则、拉丁超立方采样（LHS）均匀起手选点及跨轮公共参照防漂移做法。</div>
+        <div><strong>目标：</strong>掌握分轮序贯试验的 25% 首轮预算准则、拉丁超立方采样（LHS）均匀布设首轮初始试验点及跨轮公共参照防漂移做法。</div>
       </div>
 
       <div class="lesson-recap">
         <div class="lesson-recap-head">本节核心要点（9.1）</div>
-        <p><strong>1. 序贯试验设计：</strong>不一次性铺满 16 炉大网（避免大半预算白烧在欠烧/过烧废区），首轮只投约 25% 预算（4 炉）稀疏探路，划掉废区后缩小包围圈再加密寻优，最后独立确认。<span class="key-claim">跨轮次间隔数周时，每轮须固定放公共参照配方或重复中心点</span>，用来核查是否发生批次漂移。</p>
-        <p><strong>2. 拉丁超立方采样（LHS）：</strong>把每个变量均分成 n 档（如 4 档），选 n 个试验点时保证每个变量的每一档恰好落入 1 个点（每行每列各 1 个），用极少炉次均匀铺满全空间且不扎堆。</p>
+        <p><strong>1. 序贯试验设计：</strong>不一次性布设 16 炉全网格试验（避免大部分预算浪费在欠烧或过烧失效区域），首轮仅投入约 25% 预算（4 炉）进行稀疏探索，排除失效区域后缩小搜索范围再加密寻优，最后独立确认。<span class="key-claim">跨轮次间隔数周时，每轮须固定放公共参照配方或重复中心点</span>，用来核查是否发生批次漂移。</p>
+        <p><strong>2. 拉丁超立方采样（LHS）：</strong>把每个变量均分成 n 档（如 4 档），选 n 个试验点时保证每个变量的每一档恰好落入 1 个点（每行每列各 1 个），用极少炉次均匀覆盖整个参数空间且避免样本局部聚集。</p>
       </div>
 
       <h2 class="sub-heading">一、三轮序贯推进结构</h2>
@@ -6202,7 +6216,7 @@
               <td>第 1 轮</td>
               <td>4 炉（25%）</td>
               <td>拉丁超立方采样（LHS）</td>
-              <td>均匀探路，剔除欠烧与过烧废区，锁小高潜力范围</td>
+              <td>均匀初始探索，排除欠烧与过烧失效区域，缩小高潜力参数范围</td>
             </tr>
             <tr>
               <td>第 2 轮</td>
@@ -6220,12 +6234,12 @@
         </table>
       </div>
     
-      <div class="tbl-title">图 9-1　一次性全铺试验与分轮序贯试验效率对比</div>
+      <div class="tbl-title">图 9-1　一次性全网格试验与分轮序贯试验效率对比</div>
       <div class="fig-box">
-        <svg viewBox="0 0 660 234" role="img" aria-label="一次性全铺试验与分轮序贯试验效率对比图">
+        <svg viewBox="0 0 660 234" role="img" aria-label="一次性全网格试验与分轮序贯试验效率对比图">
       <!-- 左图：一次性全铺 16 炉 -->
       <rect x="6" y="6" width="318" height="222" rx="3" fill="var(--card)" stroke="var(--error)" stroke-width="1.3" />
-      <text x="165" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="var(--error)">一次性铺满 16 炉（大半白烧废区）</text>
+      <text x="165" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="var(--error)">一次性布设 16 炉（多数落在失效区）</text>
 
       <!-- 参数空间框 -->
       <rect x="44" y="44" width="242" height="140" fill="var(--background)" stroke="var(--foreground)" stroke-width="1.2" />
@@ -6243,12 +6257,12 @@
 
       <text x="78" y="198" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">欠烧区</text>
       <text x="164" y="198" text-anchor="middle" font-size="12" fill="var(--primary)">有效区(仅2点)</text>
-      <text x="252" y="198" text-anchor="middle" font-size="12" fill="var(--error)">过烧废区</text>
-      <text x="165" y="218" text-anchor="middle" font-size="12" fill="var(--error)">预算一次花光，10+ 炉浪费在无用区</text>
+      <text x="252" y="198" text-anchor="middle" font-size="12" fill="var(--error)">过烧失效区</text>
+      <text x="165" y="218" text-anchor="middle" font-size="12" fill="var(--error)">预算一次性耗尽，超过 10 炉落在无效工艺区域</text>
 
       <!-- 右图：3 轮序贯试验 -->
       <rect x="336" y="6" width="318" height="222" rx="3" fill="var(--card)" stroke="var(--primary)" stroke-width="1.3" />
-      <text x="495" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="var(--primary)">分轮序贯试验（首轮 25% 预算探路）</text>
+      <text x="495" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="var(--primary)">分轮序贯试验（首轮 25% 预算初始探索）</text>
 
       <!-- 参数空间框 -->
       <rect x="374" y="44" width="242" height="140" fill="var(--background)" stroke="var(--foreground)" stroke-width="1.2" />
@@ -6275,13 +6289,13 @@
 
       <!-- 图例行 -->
       <circle cx="384" cy="198" r="4.5" fill="var(--background)" stroke="var(--foreground)" stroke-width="1.8" />
-      <text x="394" y="202" font-size="12" fill="var(--foreground)">第1轮探路(4)</text>
+      <text x="394" y="202" font-size="12" fill="var(--foreground)">第 1 轮探索(4)</text>
       <circle cx="486" cy="198" r="4.5" fill="var(--primary)" />
       <text x="496" y="202" font-size="12" fill="var(--primary)">第2轮加密(4)</text>
       <circle cx="584" cy="198" r="5" fill="none" stroke="var(--error)" stroke-width="1.8" />
       <text x="594" y="202" font-size="12" fill="var(--error)">确认</text>
 
-      <text x="495" y="218" text-anchor="middle" font-size="12" fill="var(--primary)">首轮划掉废区，把大半炉次集中在高潜力窗口</text>
+      <text x="495" y="218" text-anchor="middle" font-size="12" fill="var(--primary)">首轮排除失效区，将主要炉次集中于高潜力区域</text>
     </svg>
       </div>
 
@@ -6292,14 +6306,14 @@
 
       <div class="nav-strip">
         <div><strong>位置：</strong>第四阶段 预测与试验优化 → 第 9 章 序贯试验与贝叶斯优化 → 9.2</div>
-        <div><strong>目标：</strong>理解代理模型（GPR）、采集函数（EI / UCB）与贝叶斯更新的循环机制，掌握前期偏探索、后期偏利用的调参逻辑及结合材料机理的四条路径。</div>
+        <div><strong>目标：</strong>理解代理模型（GPR）、采集函数（EI / UCB）与贝叶斯更新的循环机制，掌握前期偏探索、后期偏利用的探索与利用系数调节逻辑及结合材料机理的四条路径。</div>
       </div>
 
       <div class="lesson-recap">
         <div class="lesson-recap-head">本节核心要点（9.2）</div>
-        <p><strong>1. 贝叶斯优化闭环：</strong>代理模型（GPR 画出预测均值与不确定度带）→ 采集函数（EI / UCB 给各点算下一炉推荐分）→ 实际烧结 → <strong>贝叶斯更新</strong>（把新数据塞回模型收窄误差带并修正曲线）→ 循环。比静态正交表省炉次，因为每烧完一炉都动态更新下一轮方向。</p>
-        <p><strong>2. UCB 系数 k 的前后期调节：</strong>前期摸底（前 2 炉）把 k 调大以偏重<strong>探索空白区</strong>；后期收尾（最后 1 炉）把 k 调小以聚焦<strong>利用已知高分区</strong>。</p>
-        <p><strong>3. 算法结合材料机理的四条路：</strong>① 用相图/过烧经验设硬禁区约束；② 构造物理特征（如摩尔比、热输入）；③ 物理公式作基线，GPR 只拟合实测减物理基线的残差；④ 人工审核推荐点（Human-in-the-Loop）否掉违背机理的方案。</p>
+        <p><strong>1. 贝叶斯优化闭环：</strong>代理模型（GPR 画出预测均值与不确定度带）→ 采集函数（EI / UCB 计算各候选点的采集函数评估值）→ 实际烧结 → <strong>贝叶斯更新</strong>（将新测数据加入训练集并更新模型以收窄预测区间并修正曲线）→ 循环。比静态正交表省炉次，因为每烧完一炉都动态更新下一轮方向。</p>
+        <p><strong>2. UCB 系数 k 的前后期调节：</strong>前期探索阶段（前 2 炉）把 k 调大以偏重<strong>探索空白区</strong>；后期收敛阶段（最后 1 炉）把 k 调小以聚焦<strong>利用已知高性能区域</strong>。</p>
+        <p><strong>3. 算法结合材料机理的四条路：</strong>① 用相图/过烧经验设定不可行区域约束；② 构造物理特征（如摩尔比、热输入）；③ 物理公式作基线，GPR 只拟合实测减物理基线的残差；④ 人工审核推荐点（Human-in-the-Loop）否决违背物理机理的方案。</p>
       </div>
 
       <h2 class="sub-heading">一、纯数学优化结合材料机理的四条路径</h2>
@@ -6323,7 +6337,7 @@
             <tr>
               <td>机理设禁区约束</td>
               <td>按相图与过烧经验把必然起泡、开裂或无法成型的参数划为不可选区域</td>
-              <td>避免算法浪费炉次去试已知必然失效的废区</td>
+              <td>避免算法浪费炉次去试已知必然失效的区域</td>
             </tr>
             <tr>
               <td>物理特征工程</td>
@@ -6336,17 +6350,17 @@
               <td>边界外推更符合物理规律，不易出现违背常识的预测</td>
             </tr>
             <tr>
-              <td>人工把关（Human-in-the-Loop）</td>
+              <td>人工审核（Human-in-the-Loop）</td>
               <td>每轮让算法给出前 3–5 个候选点，由研发工程师按成型性、成本与机理筛掉异常点</td>
-              <td>守住工艺安全底线，兼得算法搜索效率与工程可行性</td>
+              <td>守住工艺安全边界，兼得算法搜索效率与工程可行性</td>
             </tr>
           </tbody>
         </table>
       </div>
     
-      <div class="tbl-title">图 9-2　贝叶斯优化两层工作原理：上层代理模型 GPR 与下层采集函数打分</div>
+      <div class="tbl-title">图 9-2　贝叶斯优化两层工作原理：上层代理模型 GPR 与下层采集函数评估</div>
       <div class="fig-box">
-        <svg viewBox="0 0 660 256" role="img" aria-label="贝叶斯优化两层工作原理：上层代理模型GPR与下层采集函数打分选下一炉">
+        <svg viewBox="0 0 660 256" role="img" aria-label="贝叶斯优化两层工作原理：上层代理模型GPR与下层采集函数评估选下一炉">
       <rect x="6" y="6" width="648" height="244" rx="3" fill="var(--card)" stroke="var(--border)" stroke-width="1.2" />
 
       <!-- 上层：GPR 代理模型 (y=26..142) -->
@@ -6375,13 +6389,13 @@
 
       <!-- A 与 B 两处标注 -->
       <text x="210" y="54" text-anchor="middle" font-size="12" fill="var(--primary)">利用区：均值高但已测过</text>
-      <text x="430" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">探索高潜区：上限超过 360</text>
+      <text x="430" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">高潜力探索区：预测上限超过 360</text>
 
       <!-- 竖向对齐引导虚线指向下一炉推荐点 x=422 -->
       <line x1="422" y1="42" x2="422" y2="226" stroke="var(--error)" stroke-width="1.5" stroke-dasharray="4,3" />
 
-      <!-- 下层：采集函数打分曲线 (y=154..232) -->
-      <text x="20" y="156" font-size="12.5" font-weight="700" fill="var(--error)">下层：采集函数（Acquisition Function）——给每个点算“下一炉推荐分”</text>
+      <!-- 下层：采集函数评估曲线 (y=154..232) -->
+      <text x="20" y="156" font-size="12.5" font-weight="700" fill="var(--error)">下层：采集函数（Acquisition Function）——计算各候选点的采集函数值（推荐优先级）</text>
       <line x1="60" y1="226" x2="626" y2="226" stroke="var(--foreground)" stroke-width="1.1" />
       <line x1="60" y1="166" x2="60" y2="226" stroke="var(--foreground)" stroke-width="1.1" />
 
@@ -6391,7 +6405,7 @@
 
       <!-- 推荐点红点 -->
       <circle cx="422" cy="172" r="5.5" fill="var(--error)" />
-      <text x="434" y="177" font-size="12" font-weight="700" fill="var(--error)">最高分 → 下一炉优先测试</text>
+      <text x="434" y="177" font-size="12" font-weight="700" fill="var(--error)">采集函数峰值 → 下一炉优先测试</text>
 
       <text x="343" y="244" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">烧完这 1 炉 → 把新实测值输回 GPR 重新更新曲线（贝叶斯更新）→ 再算下一炉推荐点</text>
     </svg>
@@ -6404,14 +6418,14 @@
 
       <div class="nav-strip">
         <div><strong>位置：</strong>第四阶段 预测与试验优化 → 第 9 章 序贯试验与贝叶斯优化 → 9.3</div>
-        <div><strong>目标：</strong>掌握一炉多配方批量选点防扎堆（虚拟填充 / 局部惩罚）与带约束采集函数（cEI = EI × 达标概率），理解一维括峰缩界法的理论位置与边界。</div>
+        <div><strong>目标：</strong>掌握一炉多配方批量选点防止候选点聚集（虚拟填充 / 局部惩罚）与带约束采集函数（cEI = EI × 达标概率），理解一维区间缩减法的理论位置与适用边界。</div>
       </div>
 
       <div class="lesson-recap">
         <div class="lesson-recap-head">本节核心要点（9.3）</div>
         <p><strong>1. 带约束采集函数（cEI）：</strong>cEI = 主目标期望提升（EI） × 满足副指标约束的概率。配方 1（20 × 15% = 3）低于配方 2（12 × 85% = 10.2），自动淘汰易超标点、优先选配方 2。</p>
-        <p><strong>2. 批量选点防扎堆（虚拟填充 Kriging Believer）：</strong>挑中配方 2 后，先临时假装它已烧完（用预测均值先填入模型），把周围不确定度压归零，使紧挨着它的配方 3 分数骤降，从而迫使同炉第 2、3 个配方分散去探其他高潜力区（真烧完再换回实测值）。</p>
-        <p><strong>3. 一维三轮括峰缩界法（1450/1700 → 1550/1650 → 1600）：</strong>理论上属于<strong>区间缩减法（黄金分割/二分括峰）</strong>：首轮宽跨度套住拐点把外推变内插，每轮砍半迅速收敛；单因素低噪单峰时极高效，多因素高维交互或高噪音时交由批量贝叶斯优化接手。</p>
+        <p><strong>2. 批量选点防止候选点聚集（虚拟填充 Kriging Believer）：</strong>挑中配方 2 后，临时将其预测均值视作观测值填入模型，使其邻域预测不确定度降至零，使邻近配方 3 的采集函数值显著下降，从而促使同炉第 2、3 个配方分散探索其他高潜力区域（真烧完再换回实测值）。</p>
+        <p><strong>3. 一维三轮区间缩减法（1450/1700 → 1550/1650 → 1600）：</strong>理论上属于<strong>区间缩减法（黄金分割法或二分极值搜索）</strong>：首轮以较宽跨度覆盖峰值所在区间（将外推转化为内插），随后每轮将搜索区间缩减一半以快速收敛；单因素低噪声单峰时效率极高，多因素高维交互或高噪声时改由批量贝叶斯优化处理。</p>
       </div>
 
       <h2 class="sub-heading">一、两类约束的处理方式</h2>
@@ -6435,10 +6449,10 @@
             <tr>
               <td>输入约束（烧前已知）</td>
               <td>各成分总和 = 100%、上下限范围、过烧禁区</td>
-              <td>直接在候选搜索池里提前筛掉非法配方，不进入打分</td>
+              <td>直接在候选搜索池里提前筛掉非法配方，不参与采集函数评估</td>
             </tr>
             <tr>
-              <td>输出约束（烧后才测得）</td>
+              <td>输出约束（烧结后才测得）</td>
               <td>线收缩率 ≤ 4.5%、开气孔率 ≥ 38%</td>
               <td>给每个约束指标建代理模型，用 cEI = EI × P(全部达标) 自动避开易超标点</td>
             </tr>
@@ -6451,7 +6465,7 @@
         <svg viewBox="0 0 660 236" role="img" aria-label="批量贝叶斯优化分散选点与带约束期望提升乘积机制对比图">
       <!-- 左图：一炉多配方批量选点 -->
       <rect x="6" y="6" width="318" height="224" rx="3" fill="var(--card)" stroke="var(--primary)" stroke-width="1.3" />
-      <text x="165" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="var(--primary)">一炉放 3 个配方：批量选点防扎堆</text>
+      <text x="165" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="var(--primary)">一炉放 3 个配方：批量选点防止候选点聚集</text>
 
       <!-- 坐标轴 -->
       <line x1="34" y1="176" x2="298" y2="176" stroke="var(--foreground)" stroke-width="1.2" />
@@ -6465,17 +6479,17 @@
       <circle cx="98" cy="84" r="4.5" fill="var(--error)" />
       <circle cx="106" cy="72" r="4.5" fill="var(--error)" />
       <circle cx="114" cy="84" r="4.5" fill="var(--error)" />
-      <text x="106" y="57" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">直接取前三：全挤一起 ❌</text>
+      <text x="106" y="57" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">直接取前 3 点：全部聚集于单峰</text>
 
       <!-- 正确示范：Batch BO 选出分散的 3 点 -->
       <circle cx="106" cy="72" r="7.5" fill="none" stroke="var(--primary)" stroke-width="2.2" />
       <circle cx="242" cy="96" r="6" fill="var(--primary)" />
       <circle cx="174" cy="162" r="6" fill="var(--primary)" />
-      <text x="242" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">批量第 2 点 ✅</text>
-      <text x="174" y="148" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">第 3 点 ✅</text>
+      <text x="242" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">批量第 2 点</text>
+      <text x="174" y="148" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">第 3 点</text>
 
-      <text x="165" y="198" text-anchor="middle" font-size="12" fill="var(--foreground)">选完第 1 点后临时压扁它附近的分值</text>
-      <text x="165" y="218" text-anchor="middle" font-size="12" fill="var(--primary)">迫使第 2、3 个配方分散去探不同高潜力峰</text>
+      <text x="165" y="198" text-anchor="middle" font-size="12" fill="var(--foreground)">选定第 1 点后，临时降低其邻域的采集函数值</text>
+      <text x="165" y="218" text-anchor="middle" font-size="12" fill="var(--primary)">促使第 2、3 个配方分散探索不同高潜力峰值</text>
 
       <!-- 右图：带约束采集函数 cEI = EI x P(达标) -->
       <rect x="336" y="6" width="318" height="224" rx="3" fill="var(--card)" stroke="var(--border)" stroke-width="1.2" />
@@ -6483,17 +6497,17 @@
 
       <!-- 候选点 1 卡片（高 EI 但低达标率） -->
       <rect x="354" y="46" width="282" height="66" rx="3" fill="var(--background)" stroke="var(--error)" stroke-width="1.3" />
-      <text x="368" y="68" font-size="12.5" font-weight="700" fill="var(--error)">候选点 A：高强但收缩易超标</text>
+      <text x="368" y="68" font-size="12.5" font-weight="700" fill="var(--error)">候选点 A：强度较高但线收缩率易超限</text>
       <text x="368" y="90" font-size="12" fill="var(--foreground)">EI = 18 × 达标概率 10% ＝</text>
       <text x="562" y="90" font-size="13" font-weight="700" fill="var(--error)">1.8（淘汰）</text>
 
       <!-- 候选点 2 卡片（中等 EI 但高达标率） -->
       <rect x="354" y="124" width="282" height="66" rx="3" fill="var(--background)" stroke="var(--primary)" stroke-width="1.5" />
-      <text x="368" y="146" font-size="12.5" font-weight="700" fill="var(--primary)">候选点 B：强度略低但稳稳达标</text>
+      <text x="368" y="146" font-size="12.5" font-weight="700" fill="var(--primary)">候选点 B：强度略低但稳定达标</text>
       <text x="368" y="168" font-size="12" fill="var(--foreground)">EI = 12 × 达标概率 90% ＝</text>
       <text x="556" y="168" font-size="13" font-weight="700" fill="var(--primary)">10.8（优先）</text>
 
-      <text x="495" y="214" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">给每个约束指标也建代理模型，乘上达标概率自动避开废区</text>
+      <text x="495" y="214" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">给每个约束指标也建代理模型，乘上达标概率自动避开不合格区域</text>
     </svg>
       </div>
 
@@ -6504,13 +6518,13 @@
 
       <div class="nav-strip">
         <div><strong>位置：</strong>第四阶段 预测与试验优化 → 第 9 章 序贯试验与贝叶斯优化 → 9.4（全书收束） ｜ <strong>工艺窗口线索：</strong>3.4 → 7.2 → 9.4 → 7.4</div>
-        <div><strong>目标：</strong>区分“追最高单点（贝叶斯优化）”与“画准合格工艺窗口边界（主动学习）”，完成工艺窗口从探索到确认落地的全闭环。</div>
+        <div><strong>目标：</strong>区分“搜索单一性能极值点（贝叶斯优化）”与“精确界定合格工艺窗口边界（主动学习）”，完成工艺窗口从探索到确认落地的全闭环。</div>
       </div>
 
       <div class="lesson-recap">
         <div class="lesson-recap-head">本节核心要点（9.4）</div>
-        <p><strong>1. 主动学习与可行域估计：</strong>与 9.2 共用同一套 GPR 代理模型，但目标不再是死磕山尖最高分，而是<span class="key-claim">专门把炉次投向合格概率接近 50%（最模糊）且不确定度高的边缘点</span>，以最少炉次摸清整片达标工艺窗口的边界轮廓。</p>
-        <p><strong>2. 边界摸清后接回第 7 章的两步量产收尾：</strong>① <strong>保守内缩与选稳健区（7.3–7.4）</strong>——扣除模型不确定度、单件离散与大炉 ±15 ℃ 温差，向内缩一圈锁定平坦区；② <strong>独立确认试验（7.4）</strong>——新配料新炉次实烧核对落入模型 95% 预测区间，再做炉膛冷热边缘与粉批稳健压力测试。</p>
+        <p><strong>1. 主动学习与可行域估计：</strong>与 9.2 共用同一套 GPR 代理模型，但目标不再局限于搜索单一峰值极点，而是<span class="key-claim">专门把炉次投向合格概率接近 50%（最模糊）且不确定度高的边缘点</span>，以最少炉次准确界定整个合格工艺窗口的边界轮廓。</p>
+        <p><strong>2. 确定边界后衔接第 7 章的两步量产定型流程：</strong>① <strong>保守内缩与选稳健区（7.3–7.4）</strong>——扣除模型不确定度、单件离散与大炉 ±15 ℃ 温差，向内收缩锁定平坦区；② <strong>独立确认试验（7.4）</strong>——新配料新炉次开展实际烧结试验并核对落入模型 95% 预测区间，再做炉膛冷热边缘与粉批稳健压力测试。</p>
       </div>
 
       <h2 class="sub-heading">一、贝叶斯优化与主动学习对照</h2>
@@ -6533,13 +6547,13 @@
           <tbody>
             <tr>
               <td>贝叶斯优化（9.2–9.3）</td>
-              <td>冲出最高单点性能（炉次集中在高潜峰顶）</td>
+              <td>搜索最高单点性能（炉次集中于高潜力峰值附近）</td>
               <td>早期突破性能极限、寻找新配方高点</td>
             </tr>
             <tr>
               <td>主动学习 / 可行域估计（9.4）</td>
-              <td>打向合格概率 ≈ 50% 的最模糊边界（炉次分布在窗口轮廓上）</td>
-              <td>性能已达标，急需摸清量产工艺窗口宽度与容错边界</td>
+              <td>投向合格概率约为 50%（分类最不确定）的边界区域（炉次分布在窗口轮廓上）</td>
+              <td>性能已达标，需准确确定量产工艺窗口宽度与容错边界</td>
             </tr>
           </tbody>
         </table>
@@ -6547,10 +6561,10 @@
     
       <div class="tbl-title">图 9-4　贝叶斯优化寻优与主动学习探测合格边界对比</div>
       <div class="fig-box">
-        <svg viewBox="0 0 660 234" role="img" aria-label="贝叶斯优化追最高峰与主动学习画准合格边界对比图">
+        <svg viewBox="0 0 660 234" role="img" aria-label="贝叶斯优化寻找最高峰值与主动学习精确界定合格边界对比图">
       <!-- 左图：贝叶斯优化（追最高点） -->
       <rect x="6" y="6" width="318" height="222" rx="3" fill="var(--card)" stroke="var(--border)" stroke-width="1.2" />
-      <text x="165" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">贝叶斯优化（9.2）：炉次全砸向最高峰</text>
+      <text x="165" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">贝叶斯优化（9.2）：炉次集中投入最高峰值附近</text>
 
       <!-- 可行域轮廓（边界较虚，没摸清） -->
       <ellipse cx="165" cy="116" rx="106" ry="60" fill="color-mix(in srgb, var(--primary) 8%, transparent)" stroke="var(--muted-foreground)" stroke-width="1.5" stroke-dasharray="5,4" />
@@ -6564,13 +6578,13 @@
       <circle cx="170" cy="112" r="4.5" fill="var(--primary)" />
       <circle cx="96" cy="134" r="4" fill="var(--muted-foreground)" />
 
-      <text x="182" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">峰顶点很密（找到最高分）</text>
-      <text x="165" y="198" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">目标：找单点最高值（如冲最高强度）</text>
-      <text x="165" y="216" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">外圈合格线有多宽？这里没花炉次测准</text>
+      <text x="182" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">峰顶点很密（定位最高性能点）</text>
+      <text x="165" y="198" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">目标：找单点最高值（如追求最高抗弯强度）</text>
+      <text x="165" y="216" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">外圈合格线有多宽？此处未分配炉次精确测定</text>
 
       <!-- 右图：主动学习（画准合格边界） -->
       <rect x="336" y="6" width="318" height="222" rx="3" fill="var(--card)" stroke="var(--primary)" stroke-width="1.3" />
-      <text x="495" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="var(--primary)">主动学习（9.4）：炉次专打合格边界线</text>
+      <text x="495" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="var(--primary)">主动学习（9.4）：炉次集中投入合格边界附近</text>
 
       <!-- 清晰锁定的可行域边界 -->
       <ellipse cx="495" cy="116" rx="106" ry="60" fill="color-mix(in srgb, var(--primary) 16%, transparent)" stroke="var(--error)" stroke-width="2.2" />
@@ -6585,10 +6599,10 @@
       <circle cx="422" cy="74" r="5" fill="var(--error)" />
 
       <text x="495" y="113" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--primary)">合格工艺窗口</text>
-      <text x="495" y="131" text-anchor="middle" font-size="12" fill="var(--primary)">（轮廓清晰画准）</text>
+      <text x="495" y="131" text-anchor="middle" font-size="12" fill="var(--primary)">（边界轮廓精确界定）</text>
 
-      <text x="495" y="198" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">专挑“合格概率 ≈ 50%（最拿不准）”的边界去烧</text>
-      <text x="495" y="216" text-anchor="middle" font-size="12" fill="var(--primary)">目标：用最少炉次摸清整片量产可行域有多宽</text>
+      <text x="495" y="198" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">优先测试合格概率约为 50%（不确定度最大）的边界条件</text>
+      <text x="495" y="216" text-anchor="middle" font-size="12" fill="var(--primary)">目标：用最少炉次准确界定量产可行域的宽度与范围</text>
     </svg>
       </div>
 

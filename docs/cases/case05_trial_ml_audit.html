@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>实战五｜试产 120 炉预警模型验收与异常降强排查</title>
+  <title>实战五｜试产 120 炉预警模型验收与抗弯强度异常下降排查</title>
   <style>
     :root {
       --background: #ffffff;
@@ -235,16 +235,28 @@
       color: var(--border);
       user-select: none;
     }
+
+    .synthetic-notice {
+      margin: 10px 0 16px;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-left: 3px solid #b54708;
+      border-radius: 3px;
+      font-size: 13.8px;
+      line-height: 1.7;
+      color: var(--foreground);
+      background: color-mix(in srgb, #b54708 7%, var(--background));
+    }
   </style>
 </head>
 <body>
   <div class="course-bar" aria-label="课程文件快速切换">
     <div class="course-bar-inner">
-      <a href="../../index.html" data-doc-key="home">首页</a> <span class="bar-sep">|</span> <a href="../../all_in_one_reader.html" data-doc-key="aio">合集单页版</a> <span class="bar-sep">|</span> <a href="../../docs/handbook.html" data-doc-key="hb">速查手册</a> <span class="bar-sep">|</span> <a href="../../docs/textbook.html" data-doc-key="tb">全书 9 章精讲</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case01_formulation_pairing.html" data-doc-key="s1">实战一·配方</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case02_supplier_qc.html" data-doc-key="s2">实战二·造粒</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case03a_orthogonal_doe.html" data-doc-key="s3a">实战三上·正交</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case03b_splitplot_anova.html" data-doc-key="s3b">实战三下·裂区</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case04_process_window.html" data-doc-key="s4">实战四·窗口</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case05_trial_ml_audit.html" data-doc-key="s5" class="active-doc">实战五·试产</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case06_bayesian_opt.html" data-doc-key="s6">实战六·优化</a>
+      <a href="../../index.html" data-doc-key="home">首页</a> <span class="bar-sep">|</span> <a href="../../all_in_one_reader.html" data-doc-key="aio">合集单页版</a> <span class="bar-sep">|</span> <a href="../../docs/handbook.html" data-doc-key="hb">速查手册</a> <span class="bar-sep">|</span> <a href="../../docs/textbook.html" data-doc-key="tb">全书 9 章精讲</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case01_formulation_pairing.html" data-doc-key="s1">实战一·配方</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case02_supplier_qc.html" data-doc-key="s2">实战二·造粒</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case03a_orthogonal_doe.html" data-doc-key="s3a">实战三（上）·正交</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case03b_splitplot_anova.html" data-doc-key="s3b">实战三（下）·裂区</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case04_process_window.html" data-doc-key="s4">实战四·窗口</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case05_trial_ml_audit.html" data-doc-key="s5" class="active-doc">实战五·试产</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case06_bayesian_opt.html" data-doc-key="s6">实战六·优化</a>
     </div>
   </div>
   <nav class="sticky-nav">
-    <div class="nav-title">实战五｜试产 120 炉预警模型与异常降强排查</div>
+    <div class="nav-title">实战五｜试产 120 炉预警模型与抗弯强度异常下降排查</div>
     <div class="nav-links">
       <a href="../../index.html">← 首页</a>
       <a href="../handbook.html">速查手册</a>
@@ -258,9 +270,11 @@
   </nav>
 
   <div class="container">
-    <h1>实战五｜用 120 炉试产表建预警模型与排查异常降强</h1>
-    <p class="kw-subtitle"><strong>核心知识点：</strong>均值/线性/树模型基线对比 ｜ 均方根误差 RMSE ｜ 整炉隔离防数据泄漏 ｜ 前向时间切分与粉批留出 ｜ 输入越界外推警报 ｜ 树路径分解与 SHAP 边界 ｜ 2×2 裂区对照与差中差（DiD）</p>
-    <p class="subtitle">实战精解：配套原始数据为 <code>data/student_data/05_trial_production_120runs.csv</code>（字段说明见 <code>05_trial_production_fields.md</code>），后续验证对照表为 <code>data/reference_answers/05b_rootcause_2x2_control.csv</code>。</p>
+    <h1>实战五｜用 120 炉试产表建预警模型与排查抗弯强度异常下降</h1>
+    <p class="kw-subtitle"><strong>核心知识点：</strong>均值/线性/树模型基线对比 ｜ 均方根误差 RMSE ｜ 整炉隔离防数据泄漏 ｜ 前向时间切分与按原料粉体批次留出 ｜ 输入超出训练范围的外推警报 ｜ 决策树路径分解与 SHAP 边界 ｜ 2×2 裂区对照与差中差（DiD）</p>
+    <p class="subtitle">案例解析：配套原始数据为 <code>data/student_data/05_trial_production_120runs.csv</code>（字段说明见 <code>05_trial_production_fields.md</code>），后续验证对照表为 <code>data/reference_answers/05b_rootcause_2x2_control.csv</code>。</p>
+    <div class="synthetic-notice"><strong>数据声明：</strong>本实战中的全部配方配比、供应商数据、工艺参数、烧结曲线与测试数值均为<strong>虚构编造的仿真教学数据</strong>（由脚本按教学模型生成），并非真实实验室或工厂实测结果，仅用于数据分析方法训练，不可用于指导实际材料配方或生产工艺。</div>
+
 
     <h2 id="scenario" class="sub-heading">一、试验背景、字段边界与两个待解决的问题</h2>
     <div class="meta-box">
@@ -269,12 +283,12 @@
       1. <strong>炉级物理输入（10 列）</strong>：烧结温度、保温时间、升温速率、实际 MgO、实际 SiO₂、每炉投料口取样测得的粉体 D50 与 BET、浆料固含量、成型压力、炉前露点仪测得的保温段气氛露点（越负越干燥）。<br />
       2. <strong>逐条变化量（未入炉级模型）</strong>：干坯相对密度（每根试条单独变化）。<br />
       3. <strong>分层与追溯列（不入预测特征）</strong>：炉号、生产序号、产线、原料粉批、目标配方编号、操作员（甲/乙）、班次、试条号。<br />
-      4. <strong>烧后测试输出（Y）</strong>：抗弯强度、相对密度、线收缩率。
+      4. <strong>烧结后测试输出（Y）</strong>：抗弯强度、相对密度、线收缩率。
     </div>
     <div class="task-box">
-      <strong>本练待解决的两个工程与数据分析问题</strong>：<br />
-      <strong>问题一（建预警模型与上线验收）</strong>：利用这张 120 炉（360 行）试产表建立出炉后强度预警模型（预测炉均 &lt; 400 MPa 触发复检），应如何切分训练与验证数据、选择哪些输入列、核对哪些验收指标后才能决定能否上线？<br />
-      <strong>问题二（排查后期异常降强与补烧验证）</strong>：后期连续 4 炉（MP-112 至 MP-115）在 1561–1567 ℃ 常规高温下强度骤降至 325–353 MPa，如何通过数据分析缩小重点排查对象，并设计最小对照试验拆清交互作用？
+      <strong>本实战待解决的两个工程与数据分析问题</strong>：<br />
+      <strong>问题一（建预警模型与上线验收）</strong>：利用这张 120 炉（360 行）试产表建立出炉后强度预警模型（预测单炉平均强度 &lt; 400 MPa 触发复检），应如何切分训练与验证数据、选择哪些输入列、核对哪些验收指标后才能决定能否上线？<br />
+      <strong>问题二（排查后期抗弯强度异常下降与补充烧结验证）</strong>：后期连续 4 炉（MP-112 至 MP-115）在 1561–1567 ℃ 常规高温下强度骤降至 325–353 MPa，如何通过数据分析缩小重点排查对象，并设计最小对照试验拆清交互作用？
     </div>
 
     <h2 id="raw-sample" class="sub-heading">二、120 炉试产原始数据抽样（表 1）与探索双图（图 1、图 2）</h2>
@@ -289,7 +303,7 @@
         <thead>
           <tr>
             <th>炉号</th><th>配方</th><th>原料粉批</th><th>产线 /<br />操作员</th><th>温度<br />℃</th>
-            <th>粉 D50<br />μm</th><th>BET<br />m²/g</th><th>露点<br />℃</th><th>同炉 3 根强度<br />(MPa)</th><th>炉均<br />MPa</th><th>密度<br />%TD</th>
+            <th>粉体 D50<br />μm</th><th>BET<br />m²/g</th><th>露点<br />℃</th><th>同炉 3 根强度<br />(MPa)</th><th>单炉均值<br />MPa</th><th>密度<br />%TD</th>
           </tr>
         </thead>
         <tbody>
@@ -311,7 +325,7 @@
 
     <div class="chart-box">
       <svg viewBox="0 0 800 315" style="width:100%; height:auto; display:block;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="120炉强度和密度随温度双纵轴图">
-        <text x="400" y="24" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--foreground)">图 1　120 炉炉均强度（蓝/红圆）与相对密度（橙方）随温度变化</text>
+        <text x="400" y="24" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--foreground)">图 1　120 炉单炉平均强度（蓝/红圆）与相对密度（橙方）随温度变化</text>
         <line x1="75" y1="265" x2="705" y2="265" stroke="var(--foreground)" stroke-width="1.3" />
         <line x1="75" y1="45" x2="75" y2="265" stroke="var(--primary)" stroke-width="1.3" />
         <line x1="705" y1="45" x2="705" y2="265" stroke="#b57c00" stroke-width="1.3" />
@@ -558,7 +572,7 @@
 <circle cx="403.4" cy="87.9" r="3.2" fill="#1d5b96" />
 <circle cx="336.5" cy="94.1" r="3.2" fill="#1d5b96" />
 <circle cx="601.8" cy="95.6" r="3.2" fill="#1d5b96" /></g>
-        <text x="545" y="242" text-anchor="end" font-size="12.5" font-weight="700" fill="#c62828">112~115：高温却显著降强 →</text>
+        <text x="545" y="242" text-anchor="end" font-size="12.5" font-weight="700" fill="#c62828">112~115：高温下强度显著下降 →</text>
         <g font-size="12.5" fill="var(--foreground)" text-anchor="middle">
           <text x="75" y="285">1500</text><text x="232.5" y="285">1520</text><text x="390" y="285">1540</text><text x="547.5" y="285">1560</text><text x="705" y="285">1580 ℃</text>
         </g>
@@ -575,7 +589,7 @@
     </div>
     <div class="chart-box">
       <svg viewBox="0 0 800 300" style="width:100%; height:auto; display:block;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="120炉强度随露点和D50并列图">
-        <text x="400" y="24" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--foreground)">图 2　120 炉炉均强度随「气氛露点」（左）与「投料粉 D50」（右）变化</text>
+        <text x="400" y="24" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--foreground)">图 2　120 炉单炉平均强度随「气氛露点」（左）与「投料粉体 D50」（右）变化</text>
         <line x1="65" y1="255" x2="365" y2="255" stroke="var(--foreground)" stroke-width="1.2" />
         <line x1="65" y1="45" x2="65" y2="255" stroke="var(--foreground)" stroke-width="1.2" />
         <line x1="65" y1="136.9" x2="365" y2="136.9" stroke="#c62828" stroke-width="1.2" stroke-dasharray="5 4" />
@@ -833,7 +847,7 @@
 <circle cx="516.2" cy="91.9" r="3.0" fill="#1d5b96" />
 <circle cx="479.0" cy="93.3" r="3.0" fill="#1d5b96" /></g><text x="715" y="186" text-anchor="middle" font-size="12" font-weight="700" fill="#c62828">112~115</text>
         <g font-size="12" fill="var(--foreground)" text-anchor="middle">
-          <text x="455" y="274">0.60</text><text x="575" y="274">0.70</text><text x="695" y="274">0.80</text><text x="755" y="274">0.85</text><text x="605" y="293" font-weight="700">投料粉 D50 (μm)</text>
+          <text x="455" y="274">0.60</text><text x="575" y="274">0.70</text><text x="695" y="274">0.80</text><text x="755" y="274">0.85</text><text x="605" y="293" font-weight="700">投料粉体 D50 (μm)</text>
         </g>
         <g font-size="12" fill="var(--foreground)" text-anchor="end">
           <text x="448" y="75">450</text><text x="448" y="141">400</text><text x="448" y="207">350</text><text x="448" y="259">310</text>
@@ -844,12 +858,12 @@
     <h2 id="prob1-pbl" class="sub-heading">三、问题一解答：预警模型构建、数据切分与上线验收</h2>
 
     <div class="meta-box" style="border-left-color: var(--border);">
-      <strong>建模方案设计的 5 项关键核查点</strong>：① 必须按 <strong>120 炉</strong>整炉切分，禁止按 360 行试条随机拆分；② 产线台账应单向<strong>前 90 炉训 → 第 91–120 炉盲测</strong>，不能用后期异常炉反向训练前期；③ 特征应补全出炉前全部 <strong>10 列物理输入</strong>，不放入管理列或烧后密度（若预测密度需另建独立模型）；④ 验收必须包含<strong>均值/线性基线对比、命中/漏报/误报清单与输入越界清单</strong>。
+      <strong>建模方案设计的 5 项关键核查点</strong>：① 必须按 <strong>120 炉</strong>整炉切分，禁止按 360 行试条随机拆分；② 产线台账应单向<strong>前 90 炉用于训练、第 91–120 炉用于盲测</strong>，不能用后期异常炉反向训练前期；③ 特征应补全出炉前全部 <strong>10 列物理输入</strong>，不放入管理列或烧结后相对密度（若预测密度需另建独立模型）；④ 验收必须包含<strong>均值/线性基线对比、命中/漏报/误报清单与输入越界清单</strong>。
     </div>
 
     <div class="supp-block">
       <div class="supp-title"><span class="supp-badge">倒推第 1 层</span>上线判据：第 4 份（91–120 炉）盲测命中/漏报与输入越界清单</div>
-      <div class="tbl-title">表 2　前 90 炉训练 → 盲测第 4 份（预测炉均强度 &lt; 400 MPa 触发报警，三模型全对比）</div>
+      <div class="tbl-title">表 2　前 90 炉训练 → 盲测第 4 份（预测单炉平均强度 &lt; 400 MPa 触发报警，三模型全对比）</div>
       <div class="table-wrap">
         <table class="pure-table">
           <colgroup>
@@ -866,7 +880,7 @@
           </tbody>
         </table>
       </div>
-      <p class="note-foot">旁注：按 12 个原料粉批留出做 5 折（测换新粉批泛化），均值 / 线性 / 树模型 RMSE 为 25.90 / 20.50 / 19.61 MPa。</p>
+      <p class="note-foot">旁注：按 12 个原料按原料粉体批次留出做 5 折（检验更换新原料粉体批次时的泛化能力），均值 / 线性 / 树模型 RMSE 为 25.90 / 20.50 / 19.61 MPa。</p>
 
       <div class="meta-box" style="background: var(--background); margin: 8px 0 12px;">
         <strong>指标说明｜RMSE（均方根误差）定义与 91–120 炉误差升至 34 MPa 的原因</strong><br />
@@ -886,7 +900,7 @@
           </div>
           <div class="eq-num">(5-1)</div>
         </div>
-        <p class="eq-desc" style="margin-bottom: 6px;">式中：n 为测试炉数；yᵢ 为第 i 炉实测炉均强度（MPa）；ŷᵢ 为第 i 炉模型预测强度（MPa）。因误差先平方再求平均，少数极端漏报炉会显著放大 RMSE。</p>
+        <p class="eq-desc" style="margin-bottom: 6px;">式中：n 为测试炉数；yᵢ 为第 i 炉实测单炉平均强度（MPa）；ŷᵢ 为第 i 炉模型预测强度（MPa）。因误差先平方再求平均，少数极端漏报炉会显著放大 RMSE。</p>
         • <strong>91–120 炉 RMSE 升至 34.03 MPa 的原因</strong>：MP-112 至 MP-115 四炉实测 325.7–353.2 MPa，树模型预测 430.6–432.2 MPa，单炉偏差 80–106 MPa；平方累加后将整段 30 炉的 RMSE 推高至 34.03 MPa。
       </div>
 
@@ -898,7 +912,7 @@
           </colgroup>
           <thead>
             <tr>
-              <th>炉号</th><th>实测 MPa</th><th>树预测 MPa</th><th>预测预警</th><th class="left-cell">输入是否超出前 90 炉历史范围</th>
+              <th>炉号</th><th>实测 MPa</th><th>树模型预测值 MPa</th><th>预测预警</th><th class="left-cell">输入是否超出前 90 炉历史范围</th>
             </tr>
           </thead>
           <tbody>
@@ -909,21 +923,21 @@
           </tbody>
         </table>
       </div>
-      <p style="margin-bottom: 0;"><strong>上线决策</strong>：① <strong>否决仅靠预测值 &lt; 400 MPa 报警直接上线</strong>——树模型在常规工况内误差低（8.41 MPa），但遇历史未出现过的新故障（MP-112 至 MP-115）时外推失效，4 炉全估 430+ MPa 漏报；② <strong>可行上线方案</strong>：常规范围内采用模型预测，同时增加<strong>输入越界触发人工核查</strong>（MP-108 仅超温 0.4 ℃ 却合格，越界只触发核查加测，不自动判废）。</p>
+      <p style="margin-bottom: 0;"><strong>上线决策</strong>：① <strong>否决仅靠预测值 &lt; 400 MPa 报警直接上线</strong>——树模型在常规工况内误差低（8.41 MPa），但遇历史未出现过的新故障（MP-112 至 MP-115）时外推失效，4 炉全部预测高于 430 MPa 而漏报；② <strong>可行上线方案</strong>：常规范围内采用模型预测，同时增加<strong>输入越界触发人工核查</strong>（MP-108 仅超温 0.4 ℃ 却合格，越界只触发核查加测，不自动判废）。</p>
     </div>
 
     <div class="supp-block">
       <div class="supp-title"><span class="supp-badge">倒推第 2 层</span>数据切分与特征边界：整炉隔离、单向时间切分与 10 列输入</div>
-      <p>• <strong>必须按 120 炉隔离，严禁按 360 行随机切分</strong>：同炉 3 根试条输入参数完全一致。实算同一 2 近邻算法：360 行随机 5 折交叉验证中有 <strong>345/360</strong> 根落入含同炉样本的训练集，使误差虚降至 <strong>6.31 MPa（R² = 0.940）</strong>；改为整炉留出（0/360）后真实误差显现为 <strong>16.80 MPa（R² = 0.575）</strong>（5 折交叉验证是将 5 轮折外预测合并后统一计算 R² 与 RMSE，标准化等预处理仅在训练折内拟合）。<br />
-      • <strong>产线台账须执行前向时间切分（前 90 炉训 → 第 91–120 炉验）</strong>：研发室无时间漂移的独立炉次可做整炉随机交叉验证；但产线存在换粉批与突发新故障——若把 120 炉随机切 5 折，MP-112 至 MP-115 会被拆入训练集与测试集两侧，无法检验新故障首次出现时的预警能力。<br />
-      • <strong>输入与输出边界</strong>：补全全部 10 列已得物理量（温度、保温、升温、MgO、SiO₂、投料口 D50 与 BET、固含、压力、露点）；干坯密度逐条变化不入炉级模型；操作员/产线/班次存在排班混杂（正常 116 炉合并乙 − 甲 = +14.6，按配方拆开 P1 +18.1 [温差 10 ℃]、P2 −2.7、P3 −4.8）仅留作分层追溯；若同时评估密度风险，密度须另建独立模型。<br />
+      <p>• <strong>必须按 120 炉隔离，严禁按 360 行随机切分</strong>：同炉 3 根试条输入参数完全一致。实际计算同一 2 近邻算法：360 行随机 5 折交叉验证中有 <strong>345/360</strong> 根落入含同炉样本的训练集，使误差虚假偏低至 <strong>6.31 MPa（R² = 0.940）</strong>；改为整炉留出（0/360）后真实误差显现为 <strong>16.80 MPa（R² = 0.575）</strong>（5 折交叉验证是将 5 轮折外预测合并后统一计算 R² 与 RMSE，标准化等预处理仅在训练折内拟合）。<br />
+      • <strong>产线台账须执行前向时间切分（前 90 炉用于训练、第 91–120 炉用于验证）</strong>：研发室无时间漂移的独立炉次可做整炉随机交叉验证；但产线存在更换原料粉体批次与突发新故障——若将 120 炉随机切分为 5 折，MP-112 至 MP-115 会被拆入训练集与测试集两侧，无法检验新故障首次出现时的预警能力。<br />
+      • <strong>输入与输出边界</strong>：补全全部 10 列已得物理量（温度、保温、升温、MgO、SiO₂、投料口 D50 与 BET、浆料固含量、压制压力、露点）；干坯密度逐条变化不入炉级模型；操作员/产线/班次存在排班混杂（正常 116 炉合并乙 − 甲 = +14.6，按配方拆开 P1 +18.1 [温差 10 ℃]、P2 −2.7、P3 −4.8）仅留作分层追溯；若同时评估密度风险，密度须另建独立模型。<br />
       • <strong>标准 AI 指令示范</strong>：「锁定出炉后、测强度前，用 10 列物理输入按炉合并为 120 炉，前 90 炉训练均值/线性/树模型（seed=90），输出第 91–120 炉逐炉预测、越界、命中/漏报/误报清单再汇总决定能否上线。」</p>
     </div>
 
-    <h2 id="prob2-task" class="sub-heading">四、问题二排查：MP-112 至 MP-115 炉异常降强的归因拆解</h2>
-    <p>若把时间拉回第 111 炉结束冻结模型，去回放首炉异常 MP-112（实测 353.2）和 MP-114（实测 347.3），岭回归与树模型事前仍分别估 425–435 MPa（全漏报），但输入越界清单准确标出 <strong>3 列越界</strong>（D50、BET、露点）。为把 10 个变量缩成重点排查对象，用全部 120 炉做了<strong>事后树路径贡献分解</strong>（严格限事后复盘，不是事前预警，算法与 SHAP 不同）：</p>
+    <h2 id="prob2-task" class="sub-heading">四、问题二排查：MP-112 至 MP-115 炉抗弯强度异常下降的归因拆解</h2>
+    <p>若将训练截止时点设在第 111 炉结束并冻结模型，回测首炉异常 MP-112（实测 353.2）和 MP-114（实测 347.3），岭回归与树模型事前仍分别预测为 425–435 MPa（全漏报），但输入越界清单准确标出 <strong>3 列越界</strong>（D50、BET、露点）。为把 10 个变量缩成重点排查对象，用全部 120 炉做了<strong>事后决策决策树路径贡献分解</strong>（严格限事后复盘，不是事前预警，算法与 SHAP 不同）：</p>
 
-    <div class="tbl-title">表 4　MP-114 事后模型贡献拆解（实测 347.3 MPa；树基准 421.0 → 拟合 366.4 MPa）</div>
+    <div class="tbl-title">表 4　MP-114 事后模型贡献拆解（实测 347.3 MPa；树模型基准均值 421.0 MPa → 拟合 366.4 MPa）</div>
     <div class="table-wrap">
       <table class="pure-table">
         <colgroup>
@@ -931,11 +945,11 @@
         </colgroup>
         <thead>
           <tr>
-            <th>变量</th><th>MP-114 实测 vs 1–111 历史</th><th>树路径贡献 (MPa)</th><th>线性模型贡献 (MPa)</th>
+            <th>变量</th><th>MP-114 实测 vs 1–111 历史</th><th>决策树路径贡献 (MPa)</th><th>线性模型贡献 (MPa)</th>
           </tr>
         </thead>
         <tbody>
-          <tr class="tint-peach"><td><strong>投料粉 D50</strong></td><td><strong>0.812</strong> vs [0.620, 0.706] μm</td><td><strong>−30.5</strong></td><td><strong>−39.9</strong></td></tr>
+          <tr class="tint-peach"><td><strong>投料粉体 D50</strong></td><td><strong>0.812</strong> vs [0.620, 0.706] μm</td><td><strong>−30.5</strong></td><td><strong>−39.9</strong></td></tr>
           <tr class="tint-peach"><td><strong>气氛露点</strong></td><td><strong>−18.7</strong> vs [−39.9, −29.0] ℃</td><td><strong>−24.3</strong></td><td><strong>−22.0</strong></td></tr>
           <tr><td>粉体 BET</td><td><strong>9.77</strong> vs [10.21, 11.52] m²/g</td><td>−2.8</td><td>−4.0</td></tr>
           <tr><td>其余 7 列参数</td><td>均在历史范围内</td><td>−0.5 ~ +2.6</td><td>−3.8 ~ +17.7</td></tr>
@@ -944,20 +958,20 @@
     </div>
 
     <div class="meta-box" style="border-left-color: var(--border);">
-      <strong>排查与补烧设计的两项关键辨析</strong>：① 工程应急时同时修复粉体与露点是合理的；但在数据分析上，<strong>历史表中粗粉与高露点 100% 绑定从未分开，且设备源头独立不等于烧结物理无交互</strong>，表 4 的 −30.5 vs −24.3 仅是模型内部拆分，不能用来证明优先单改某一项收益更大；② 露点按整炉设定，但<strong>常规粉与粗粉可并排放进同一炉</strong>——单炉只放一种粉会浪费炉内配对并漏掉 2×2 交互格，正确做法见下节裂区 2×2 排炉方案。
+      <strong>排查与补充烧结对照试验设计的两项关键辨析</strong>：① 工程应急时同时修复粉体与露点是合理的；但在数据分析上，<strong>历史表中粗粉与高露点 完全伴随出现且从未分开，且设备源头独立不等于烧结物理无交互</strong>，表 4 的 −30.5 vs −24.3 仅是模型内部拆分，不能用来证明优先单独整改某一项收益更大；② 露点按整炉设定，但<strong>常规粉与粗粉可并排放进同一炉</strong>——单炉只放一种粉会浪费炉内配对并漏掉 2×2 交互组合，正确做法见下节裂区 2×2 排炉方案。
     </div>
 
     <div class="supp-block">
-      <div class="supp-title"><span class="supp-badge">概念补齐</span>树路径贡献分解与 SHAP 值的区别及边界</div>
-      <p style="margin-bottom: 0;">• <strong>共同作用</strong>：将复杂模型的单炉预测拆解为「基准均值 ＋ 各特征加减分」，用于把 15–30 个变量缩小为重点排查对象。<br />
-      • <strong>算法区别</strong>：<strong>树路径分解（表 4 所用）</strong>按决策树从根到叶的分叉顺序累加变化，受分叉先后顺序影响；<strong>SHAP 值</strong>对所有变量排列顺序取平均，不受顺序影响但计算量更大。<br />
+      <div class="supp-title"><span class="supp-badge">概念补齐</span>决策树路径贡献分解与 SHAP 值的区别及边界</div>
+      <p style="margin-bottom: 0;">• <strong>共同作用</strong>：将复杂模型的单炉预测拆解为「基准均值 ＋ 各特征的正负贡献值」，用于把 15–30 个变量缩小为重点排查对象。<br />
+      • <strong>算法区别</strong>：<strong>决策树路径分解（表 4 所用）</strong>按决策树从根到叶的分叉顺序累加变化，受分叉先后顺序影响；<strong>SHAP 值</strong>对所有变量排列顺序取平均，不受顺序影响但计算量更大。<br />
       • <strong>共同边界</strong>：两者仅拆解模型内部的预测差值，不能替代对照试验判断干预效果排序；仅 2–4 个变量时直接画散点图或建回归即可。</p>
     </div>
 
     <h2 id="rc-05b" class="sub-heading">五、问题二验证：裂区 2×2 对照试验实测（表 05b 解锁）</h2>
-    <p><strong>正确排炉方案（裂区设计）</strong>：露点按整炉设定（低露点 −35 ℃、高露点 −18 ℃ 各 1 炉为一轮），<strong>每炉炉内同时并排放常规粉（0.66 μm）与粗粉（0.83 μm）</strong>，炉位交错各 3 根——1 轮 2 炉即凑齐 2×2 全部 4 格，并在炉内直接相减抵消炉间漂移。为验证重复性，实际执行 <strong>2 轮共 4 炉</strong>（24 根试条，配方 C-P2、1560 ℃、2 h）：</p>
+    <p><strong>正确排炉方案（裂区设计）</strong>：露点按整炉设定（低露点 −35 ℃、高露点 −18 ℃ 各 1 炉为一轮），<strong>每炉炉内同时并排放常规粉（0.66 μm）与粗粉（0.83 μm）</strong>，炉位交错各 3 根——1 轮 2 炉即可配齐 2×2 设计的全部 4 个组合，并在炉内直接相减抵消炉间漂移。为验证重复性，实际执行 <strong>2 轮共 4 炉</strong>（24 根试条，配方 C-P2、1560 ℃、2 h）：</p>
 
-    <div class="tbl-title">表 5　2×2 裂区对照实测：先算炉内差（粗粉 − 常规粉），再算露点间「差中差」</div>
+    <div class="tbl-title">表 5　2×2 裂区对照实测：先算同炉配对差值（粗粉 − 常规粉），再算露点间「差中差」</div>
     <div class="table-wrap">
       <table class="pure-table">
         <colgroup>
@@ -994,7 +1008,7 @@
         <div class="eq-num">(5-2)</div>
       </div>
       <p class="eq-desc" style="margin-bottom: 6px;">式中：DiD 为差中差交互效应（MPa）；Δ_高露点、Δ_低露点分别为高、低露点炉内粗粉与常规粉的强度差均值（MPa）。</p>
-      <p style="margin-bottom: 0;"><strong>2. 整改决策与统计边界</strong>：单修露点（404.4 MPa）或单修粉体（408.7 MPa）虽均值略超 400 MPa，但安全余量偏窄且显著低于双恢复水平（432.4 MPa）。注：每档露点仅 2 个独立炉次（不能将 24 根试条充当 24 次独立重复），且两种粉干坯密度中心略有差异（56.8 vs 56.4），结论限定为两种粉体条件下的综合差异。证据支持<strong>优先同时排除双异常</strong>（同步修复筛分与除湿后，MP-117 与 MP-120 恢复至 419.1 与 433.2 MPa）；若需验证单修一项能否长期稳定达标，须另行独立复验。</p>
+      <p style="margin-bottom: 0;"><strong>2. 整改决策与统计边界</strong>：仅修复露点（404.4 MPa）或仅修复粉体（408.7 MPa）虽均值略超 400 MPa，但安全余量偏窄且显著低于两项异常同时修复后的水平（432.4 MPa）。注：每档露点仅 2 个独立炉次（不能将 24 根试条充当 24 次独立重复），且两种粉干坯密度中心略有差异（56.8 vs 56.4），结论限定为两种粉体条件下的综合差异。证据支持<strong>优先同时排除两项异常</strong>（同步修复筛分与除湿后，MP-117 与 MP-120 恢复至 419.1 与 433.2 MPa）；若需验证仅整改一项能否长期稳定达标，须另行独立复验。</p>
     </div>
     <div style="margin-top:28px; padding-top:14px; border-top:1px solid var(--border); display:flex; flex-wrap:wrap; gap:16px; font-size:14px;"><span><a href="../../index.html">← 返回课程首页</a></span><span><a href="../handbook.html">速查手册与 8 项自检</a></span><span><a href="case04_process_window.html">上一实战：实战四｜烧结工艺窗口</a></span><span><a href="case06_bayesian_opt.html">下一实战：实战六｜小样本贝叶斯优化</a></span></div>
   </div>

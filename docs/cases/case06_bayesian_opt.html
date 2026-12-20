@@ -239,12 +239,24 @@
       color: var(--border);
       user-select: none;
     }
+
+    .synthetic-notice {
+      margin: 10px 0 16px;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-left: 3px solid #b54708;
+      border-radius: 3px;
+      font-size: 13.8px;
+      line-height: 1.7;
+      color: var(--foreground);
+      background: color-mix(in srgb, #b54708 7%, var(--background));
+    }
   </style>
 </head>
 <body>
   <div class="course-bar" aria-label="课程文件快速切换">
     <div class="course-bar-inner">
-      <a href="../../index.html" data-doc-key="home">首页</a> <span class="bar-sep">|</span> <a href="../../all_in_one_reader.html" data-doc-key="aio">合集单页版</a> <span class="bar-sep">|</span> <a href="../../docs/handbook.html" data-doc-key="hb">速查手册</a> <span class="bar-sep">|</span> <a href="../../docs/textbook.html" data-doc-key="tb">全书 9 章精讲</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case01_formulation_pairing.html" data-doc-key="s1">实战一·配方</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case02_supplier_qc.html" data-doc-key="s2">实战二·造粒</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case03a_orthogonal_doe.html" data-doc-key="s3a">实战三上·正交</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case03b_splitplot_anova.html" data-doc-key="s3b">实战三下·裂区</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case04_process_window.html" data-doc-key="s4">实战四·窗口</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case05_trial_ml_audit.html" data-doc-key="s5">实战五·试产</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case06_bayesian_opt.html" data-doc-key="s6" class="active-doc">实战六·优化</a>
+      <a href="../../index.html" data-doc-key="home">首页</a> <span class="bar-sep">|</span> <a href="../../all_in_one_reader.html" data-doc-key="aio">合集单页版</a> <span class="bar-sep">|</span> <a href="../../docs/handbook.html" data-doc-key="hb">速查手册</a> <span class="bar-sep">|</span> <a href="../../docs/textbook.html" data-doc-key="tb">全书 9 章精讲</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case01_formulation_pairing.html" data-doc-key="s1">实战一·配方</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case02_supplier_qc.html" data-doc-key="s2">实战二·造粒</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case03a_orthogonal_doe.html" data-doc-key="s3a">实战三（上）·正交</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case03b_splitplot_anova.html" data-doc-key="s3b">实战三（下）·裂区</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case04_process_window.html" data-doc-key="s4">实战四·窗口</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case05_trial_ml_audit.html" data-doc-key="s5">实战五·试产</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case06_bayesian_opt.html" data-doc-key="s6" class="active-doc">实战六·优化</a>
     </div>
   </div>
   <nav class="sticky-nav">
@@ -264,8 +276,10 @@
 
   <div class="container">
     <h1>实战六｜小样本约束优化与降温验证</h1>
-    <p class="kw-subtitle"><strong>核心知识点：</strong>贝叶斯定理（先验→后验） ｜ 高斯过程回归（GPR） ｜ 高斯核相似度与先验/后验标准差 ｜ 带约束期望改进（cEI） ｜ 批量虚拟填充（Kriging Believer）与轮后清零 ｜ 工程机理约束 ｜ 主动学习（50% 模糊边界） ｜ 独立复烧确认边界</p>
-    <p class="subtitle">实战精解：首轮可见数据为 <code>data/student_data/04_bo_round1_visible.csv</code> 与 <code>04_bo_round1_config.json</code>；后续各轮与确认表位于 <code>data/reference_answers/04*.csv</code>。</p>
+    <p class="kw-subtitle"><strong>核心知识点：</strong>贝叶斯定理（先验→后验） ｜ 高斯过程回归（GPR） ｜ 高斯核相似度与先验/后验标准差 ｜ 带约束期望改进（cEI） ｜ 批量虚拟填充（Kriging Believer）与本轮结束后清除 ｜ 工程机理约束 ｜ 主动学习（50% 模糊边界） ｜ 独立重复烧结确认边界</p>
+    <p class="subtitle">案例解析：首轮可见数据为 <code>data/student_data/04_bo_round1_visible.csv</code> 与 <code>04_bo_round1_config.json</code>；后续各轮与确认表位于 <code>data/reference_answers/04*.csv</code>。</p>
+    <div class="synthetic-notice"><strong>数据声明：</strong>本实战中的全部配方配比、供应商数据、工艺参数、烧结曲线与测试数值均为<strong>虚构编造的仿真教学数据</strong>（由脚本按教学模型生成），并非真实实验室或工厂实测结果，仅用于数据分析方法训练，不可用于指导实际材料配方或生产工艺。</div>
+
 
     <h2 id="scenario" class="sub-heading">一、试验条件与目标</h2>
     <div class="meta-box">
@@ -274,7 +288,7 @@
       <strong>排炉限制</strong>：每轮最多 2 炉（每炉 1 个设定温度），每轮共 4 个试验组合（同一配方可放入两炉测不同温度）。<br />
       <strong>第 1 阶段问题</strong>：扣除首轮已测的 4 个点，网格内还剩 171 个未测候选点。下面说明如何用高斯过程回归（GPR）预测未测点，再按带约束期望改进（cEI）与排炉限制选出第 2 轮的 4 个试验点。
     </div>
-    <p class="note-foot">注：本练采用封闭的首轮 4 点数据回放练习序贯选点，不调入前四练历史表；每条记录代表该组合的一次综合实测结果。</p>
+    <p class="note-foot">注：本实战采用封闭的首轮 4 点数据回放练习序贯选点，不调入前四场实战的历史数据表；每条记录代表该组合的一次综合实测结果。</p>
 
     <h2 id="r1-data" class="sub-heading">二、首轮实测数据（2 炉 4 个点）</h2>
     <div class="tbl-title">表 1　第 1 轮实测结果</div>
@@ -311,9 +325,9 @@
     </div>
 
     <div class="bridge-box">
-      <strong>2. 先分清：高斯与贝叶斯各自管什么？贝叶斯定理在哪一步生效？</strong><br />
+      <strong>2. 先分清：高斯分布与贝叶斯定理各自负责什么？贝叶斯定理在哪一步生效？</strong><br />
       • <strong>高斯（Gaussian）管分布形状</strong>：假设未知工艺曲线在每个条件下的强度以及单炉观测噪声均服从高斯分布（正态分布），用均值 μ 和标准差 σ 完整描述预测分布。<br />
-      • <strong>贝叶斯（Bayesian）管更新规则</strong>：每拿到一轮新实测数据集合 D，按贝叶斯定理把开烧前的<strong>先验分布</strong>更新为纳入数据后的<strong>后验分布</strong>：
+      • <strong>贝叶斯（Bayesian）管更新规则</strong>：每拿到一轮新实测数据集合 D，按贝叶斯定理把烧结试验开始前的<strong>先验分布</strong>更新为纳入数据后的<strong>后验分布</strong>：
       <div class="eq-row">
         <div class="eq-main">
           <math display="block">
@@ -329,7 +343,7 @@
         </div>
         <div class="eq-num">(6-1)</div>
       </div>
-      <p class="eq-desc" style="margin-bottom: 0;">式中：y* 为待预测候选点的真实强度；D 为已实测数据集合（首轮为表 1 的 4 个点）；p(y*) 为开烧前的<strong>先验分布</strong>（本例设为高斯分布 N(387.65, 30.00²)）；p(D | y*) 为在观测噪声 σ_n = 4.00 MPa 下的<strong>似然</strong>；p(D) 为归一化分母；p(y* | D) 为纳入实测数据后的<strong>后验分布</strong>。当先验与噪声均为高斯分布时，式 (6-1) 经代数化简后直接消去积分与分母，其解析成品公式正是下面式 (6-4) 的后验均值与式 (6-5) 的后验标准差（将先验 N(387.65, 30.00²) 更新为后验 N(399.14, 18.35²)）。把这套 <strong>GPR 贝叶斯更新</strong>与下游 <strong>cEI 选下一炉</strong>串成序贯循环，即构成<strong>贝叶斯优化</strong>。</p>
+      <p class="eq-desc" style="margin-bottom: 0;">式中：y* 为待预测候选点的真实强度；D 为已实测数据集合（首轮为表 1 的 4 个点）；p(y*) 为烧结试验开始前的<strong>先验分布</strong>（本例设为高斯分布 N(387.65, 30.00²)）；p(D | y*) 为在观测噪声 σ_n = 4.00 MPa 下的<strong>似然</strong>；p(D) 为归一化分母；p(y* | D) 为纳入实测数据后的<strong>后验分布</strong>。当先验与噪声均为高斯分布时，式 (6-1) 经代数化简后直接消去积分与分母，其解析表达式正是下面式 (6-4) 的后验均值与式 (6-5) 的后验标准差（将先验 N(387.65, 30.00²) 更新为后验 N(399.14, 18.35²)）。把这套 <strong>GPR 贝叶斯更新</strong>与下游 <strong>cEI 选下一炉</strong>串联构成序贯循环，即构成<strong>贝叶斯优化</strong>。</p>
     </div>
 
     <div class="supp-block">
@@ -439,7 +453,7 @@
     <div class="bridge-box">
       <strong>上下游衔接：GPR 与 cEI 的分工</strong><br />
       1. <strong>上游 GPR 负责贝叶斯更新与预测</strong>：对 171 个未测点，分别用强度、密度、收缩 3 套 GPR 模型算出每个点的后验均值 μ 和后验标准差 σ。只看 μ 和 σ 两个数字，无法直接确定哪个点排第 1。<br />
-      2. <strong>下游 cEI 负责排序</strong>：把上游 GPR 输出的 3 组（μ, σ）代入下面式 (6-6) 至式 (6-8)，将“预测强度多高、上升空间多大、密度与收缩过线概率多高”合并为 <strong>1 个综合排序分 cEI（单位 MPa）</strong>，按 cEI 从高到低挑选下一轮试验点。
+      2. <strong>下游 cEI 负责排序</strong>：把上游 GPR 输出的 3 组（μ, σ）代入下面式 (6-6) 至式 (6-8)，将“预测强度多高、上升空间多大、密度与收缩达标概率多高”合并为 <strong>1 个综合排序分 cEI（单位 MPa）</strong>，按 cEI 从高到低挑选下一轮试验点。
     </div>
 
     <h2 id="cei-sec" class="sub-heading">四、下游排序：带约束期望改进（cEI）与第 2 轮逐次选点</h2>
@@ -501,16 +515,16 @@
         </div>
         <div class="eq-num">(6-8)</div>
       </div>
-      <p class="eq-desc">式中：cEI 为带约束期望改进（MPa），<strong>越大越优先安排下一轮烧结</strong>；P_近似 为密度 GPR 与收缩 GPR 各自过线概率的乘积（无量纲，因密度与收缩存在质量守恒联系，直接相乘属于简化近似）。<br />
-      <strong>不能只选相似度最低、离旧点最远的配方。</strong>离首轮 4 点最远的点是 (1510 ℃, 4.2%, 4.2%)，其 σ = 28.72 MPa 为全场最大，但预测均值退回低位（385.23 MPa）且密度过线概率仅 0.302，最终 cEI 只有 <strong>1.32 MPa</strong>。真正拿到高 cEI 的点，是<strong>离高值达标区足够近（保证 μ 高且过线概率高），但自身尚未测过（保留一定 σ）</strong>的折中区域。</p>
+      <p class="eq-desc">式中：cEI 为带约束期望改进（MPa），<strong>越大越优先安排下一轮烧结</strong>；P_近似 为密度 GPR 与收缩 GPR 各自达标概率的乘积（无量纲，因密度与收缩存在质量守恒联系，直接相乘属于简化近似）。<br />
+      <strong>不能只选相似度最低、离旧点最远的配方。</strong>离首轮 4 点最远的点是 (1510 ℃, 4.2%, 4.2%)，其 σ = 28.72 MPa 为全部未测候选点中最大，但预测均值退回低位（385.23 MPa）且密度达标概率仅 0.302，最终 cEI 只有 <strong>1.32 MPa</strong>。真正拿到高 cEI 的点，是<strong>离高值达标区足够近（保证 μ 高且达标概率高），但自身尚未测过（保留一定 σ）</strong>的折中区域。</p>
 
       <div class="supp-title" style="margin-top: 14px;">2. 前 3 步落在 1600 ℃ 的原因与“逐次选点—合并排炉”流程</div>
-      <p><strong>前 3 步均落在 1600 ℃ 的原因</strong>：首轮 4 点中，1520 ℃ 两点密度仅 96.55%–97.00%（均不达标），唯一达标且强度最高的是 1585 ℃ 的 BOT-04（404.3 MPa，99.47%）。算法尚未见到高温过烧数据，计算各温度第 1 步最高分的结果如下：1510–1555 ℃ 密度过线概率低（0.302–0.563），最高 cEI 仅 1.32–2.89 MPa；1585 ℃ 过线概率最高（0.909），但首轮已测 2 点，标准差降至 16.85 MPa，最高 cEI 为 4.77 MPa；<strong>1600 ℃ 紧邻高分点 1585 ℃（预测均值 402.0 MPa、过线概率 0.838），且该温度首轮完全未测（标准差 18.46 MPa 高于 1585 ℃），因此综合 cEI 最高（5.26 MPa）</strong>。</p>
+      <p><strong>前 3 步均落在 1600 ℃ 的原因</strong>：首轮 4 点中，1520 ℃ 两点密度仅 96.55%–97.00%（均不达标），唯一达标且强度最高的是 1585 ℃ 的 BOT-04（404.3 MPa，99.47%）。算法尚未见到高温过烧数据，计算各温度第 1 步最高分的结果如下：1510–1555 ℃ 密度达标概率低（0.302–0.563），最高 cEI 仅 1.32–2.89 MPa；1585 ℃ 达标概率最高（0.909），但首轮已测 2 点，标准差降至 16.85 MPa，最高 cEI 为 4.77 MPa；<strong>1600 ℃ 紧邻高分点 1585 ℃（预测均值 402.0 MPa、达标概率 0.838），且该温度首轮完全未测（标准差 18.46 MPa 高于 1585 ℃），因此综合 cEI 最高（5.26 MPa）</strong>。</p>
       <p><strong>逐次选出 4 个分散点的 4 个步骤（与表 3 中第 1–4 步一一对应，采用虚拟填充与最多 2 炉限制）</strong>：</p>
-      <p>1. <strong>第 1 步（4 实测）</strong>：用表 1 首轮已烧完的 4 个实测点计算全部 171 个未测点的 cEI，选出最高分 <strong>1600 / 4.2 / 1.8</strong>（cEI = 5.26 MPa）排入第 2 轮名额。该点尚未烧结，程序固定首轮基准均值与模型参数，将其连同自身预测均值（402.00 MPa）临时作为第 1 个虚拟点加入模型，降低它周围的不确定度。</p>
-      <p>2. <strong>第 2 步（4 实测 + 1 虚拟）</strong>：在剩余 170 个未测点中重算 cEI，选出新的最高分 <strong>1600 / 3.0 / 1.8</strong>（cEI = 5.11 MPa），同样临时加入预测均值（401.20 MPa）作为第 2 个虚拟点，继续降低 1600 ℃ 低 SiO₂ 区域的不确定度。</p>
-      <p>3. <strong>第 3 步（4 实测 + 2 虚拟）</strong>：在剩余 169 个未测点中重算 cEI，选出最高分 <strong>1600 / 4.2 / 3.0</strong>（cEI = 4.72 MPa），临时加入预测均值（400.93 MPa）作为第 3 个虚拟点。此时 1600 ℃ 已选出 3 点，高温区剩余点的不确定度显著下降。</p>
-      <p>4. <strong>第 4 步（4 实测 + 3 虚拟）</strong>：在剩余 168 个未测点中重算 cEI，前文示例点 <strong>1570 / 4.2 / 3.0</strong>（cEI = 3.04 MPa）升至第 1 名入选，同时开启第 2 个炉温档（满足每轮最多 2 炉限制；若还需选更多点，后续候选池只保留已选中的 2 个温度）。</p>
+      <p>1. <strong>第 1 步（4 个实测点）</strong>：用表 1 首轮已烧完的 4 个实测点计算全部 171 个未测点的 cEI，选出最高分 <strong>1600 / 4.2 / 1.8</strong>（cEI = 5.26 MPa）排入第 2 轮名额。该点尚未烧结，程序固定首轮基准均值与模型参数，将其连同自身预测均值（402.00 MPa）临时作为第 1 个虚拟点加纳入模型型，降低它周围的不确定度。</p>
+      <p>2. <strong>第 2 步（4 实测点 + 1 虚拟）</strong>：在剩余 170 个未测点中重算 cEI，选出新的最高分 <strong>1600 / 3.0 / 1.8</strong>（cEI = 5.11 MPa），同样临时加入预测均值（401.20 MPa）作为第 2 个虚拟点，继续降低 1600 ℃ 低 SiO₂ 区域的不确定度。</p>
+      <p>3. <strong>第 3 步（4 实测点 + 2 虚拟）</strong>：在剩余 169 个未测点中重算 cEI，选出最高分 <strong>1600 / 4.2 / 3.0</strong>（cEI = 4.72 MPa），临时加入预测均值（400.93 MPa）作为第 3 个虚拟点。此时 1600 ℃ 已选出 3 点，高温区剩余点的不确定度显著下降。</p>
+      <p>4. <strong>第 4 步（4 实测点 + 3 虚拟）</strong>：在剩余 168 个未测点中重算 cEI，前文示例点 <strong>1570 / 4.2 / 3.0</strong>（cEI = 3.04 MPa）升至第 1 名入选，同时开启第 2 个炉温档（满足每轮最多 2 炉限制；若还需选更多点，后续候选池只保留已选中的 2 个温度）。</p>
       <p>同批 4 步尚未新增实测数据，最高分名额先被选走，因此 4 步最高 cEI 依次为 5.26 → 5.11 → 4.72 → 3.04 MPa。4 个组合选齐后，进炉时按温度由低到高合并为 2 炉并依次编号（表 3）。</p>
 
       <div class="tbl-title">表 3　第 2 轮 4 个试验点的逐次选取过程与合并排炉汇总</div>
@@ -522,14 +536,14 @@
           </colgroup>
           <thead>
             <tr>
-              <th>选点步骤</th><th>本步可用数据</th><th>本步选中组合<br />(温度 / MgO / SiO₂)</th><th>预测均值 /<br />潜在 SD (MPa)</th><th>过线概率 /<br />cEI (MPa)</th><th>本步后模型变化</th><th>合并排炉号<br />与最终编号</th>
+              <th>选点步骤</th><th>本步可用数据</th><th>本步选中组合<br />(温度 / MgO / SiO₂)</th><th>预测均值 /<br />潜在 SD (MPa)</th><th>达标概率 /<br />cEI (MPa)</th><th>本步后模型变化</th><th>合并排炉号<br />与最终编号</th>
             </tr>
           </thead>
           <tbody>
             <tr><td>第 1 步</td><td>4 实测</td><td>1600 / 4.2 / 1.8</td><td>402.00 / 18.46</td><td>0.838 / 5.26</td><td>虚拟填入该点，降低其周围 SD</td><td>BO-F04 / BOT-06</td></tr>
-            <tr><td>第 2 步</td><td>4 实测 + 1 虚拟</td><td>1600 / 3.0 / 1.8</td><td>401.20 / 18.36</td><td>0.869 / 5.11</td><td>继续压缩 1600 ℃ 低 SiO₂ 区 SD</td><td>BO-F04 / BOT-07</td></tr>
-            <tr><td>第 3 步</td><td>4 实测 + 2 虚拟</td><td>1600 / 4.2 / 3.0</td><td>400.93 / 16.77</td><td>0.919 / 4.72</td><td>1600 ℃ 已选 3 点，高温区剩余 SD 显著下降</td><td>BO-F04 / BOT-08</td></tr>
-            <tr class="tint-green"><td><strong>第 4 步</strong></td><td><strong>4 实测 + 3 虚拟</strong></td><td><strong>1570 / 4.2 / 3.0</strong></td><td><strong>399.14 / 14.03</strong></td><td><strong>0.897 / 3.04</strong></td><td><strong>前文示例点升至当步第 1，开启第 2 温度炉</strong></td><td><strong>BO-F03 / BOT-05</strong></td></tr>
+            <tr><td>第 2 步</td><td>4 实测点 + 1 虚拟</td><td>1600 / 3.0 / 1.8</td><td>401.20 / 18.36</td><td>0.869 / 5.11</td><td>继续压缩 1600 ℃ 低 SiO₂ 区 SD</td><td>BO-F04 / BOT-07</td></tr>
+            <tr><td>第 3 步</td><td>4 实测点 + 2 虚拟</td><td>1600 / 4.2 / 3.0</td><td>400.93 / 16.77</td><td>0.919 / 4.72</td><td>1600 ℃ 已选 3 点，高温区剩余 SD 显著下降</td><td>BO-F04 / BOT-08</td></tr>
+            <tr class="tint-green"><td><strong>第 4 步</strong></td><td><strong>4 实测点 + 3 虚拟</strong></td><td><strong>1570 / 4.2 / 3.0</strong></td><td><strong>399.14 / 14.03</strong></td><td><strong>0.897 / 3.04</strong></td><td><strong>前文示例点升至当步第 1，开启第 2 温度炉</strong></td><td><strong>BO-F03 / BOT-05</strong></td></tr>
           </tbody>
         </table>
       </div>
@@ -543,7 +557,7 @@
           </colgroup>
           <thead>
             <tr>
-              <th>可用信息</th><th>强度均值<br />MPa</th><th>潜在响应 SD<br />MPa</th><th>新观测 SD<br />MPa</th><th>EI<br />MPa</th><th>密度收缩过线<br />概率近似</th><th>cEI<br />MPa</th>
+              <th>可用信息</th><th>强度均值<br />MPa</th><th>潜在响应 SD<br />MPa</th><th>新观测 SD<br />MPa</th><th>EI<br />MPa</th><th>密度与收缩达标<br />概率近似</th><th>cEI<br />MPa</th>
             </tr>
           </thead>
           <tbody>
@@ -560,8 +574,8 @@
     <h2 id="r2-r3" class="sub-heading">五、第 2 轮风险审核要点与第 2–3 轮实测结果</h2>
     <div class="bridge-box">
       <strong>第 2 轮排炉前的两道工程审核题</strong>：① 第 2 轮 4 个名额中有 3 个落在未测上限 1600 ℃，存在什么工艺风险？如何提前介入加约束？② 实测回传进入第 3 轮训练前，对虚拟填充的数据与标准差须执行什么操作？<br />
-      <strong>1. 核心工艺风险（过烧）</strong>：无机理约束的纯算法将 3/4 预算集中押在未测上限 1600 ℃，极易发生整炉过烧；第 2 轮实测（表 5）证实 1600 ℃ 的 3 个组合全部跌破 400 MPa。<br />
-      <strong>2. 提前加约束的 3 条可复用规则</strong>：① 未测最高温度档每轮最多分配 1 个试探名额，不把 3/4 预算压在上限；② 单步探索要求至少分出一半名额覆盖 1555–1570 ℃ 区间；③ 两炉间至少安排 1 个相同配方跨温对照，拆开温度效应与配方变化。<br />
+      <strong>1. 核心工艺风险（过烧）</strong>：无机理约束的纯算法将 3/4 预算集中在未实测的温度上限 1600 ℃，极易发生整炉过烧；第 2 轮实测（表 5）证实 1600 ℃ 的 3 个组合全部低于 400 MPa。<br />
+      <strong>2. 提前加约束的 3 条可复用规则</strong>：① 未测最高温度档每轮最多分配 1 个试探名额，不把 3/4 预算集中在上限温度；② 单步探索要求至少分出一半名额覆盖 1555–1570 ℃ 区间；③ 两炉间至少安排 1 个相同配方跨温度对照，拆开温度效应与配方变化。<br />
       <strong>3. 虚拟数据边界复核</strong>：第 2 轮实测回传后，立即<strong>删除全部 3 个虚拟填充点及其临时预测均值与标准差</strong>，只用真实的 8 个实测点重新拟合 GPR，再选第 3 轮。
     </div>
 
@@ -576,7 +590,7 @@
         <thead>
           <tr>
             <th>轮次</th><th>编号</th><th>炉号</th><th>温度<br />℃</th><th>配方<br />(MgO / SiO₂)</th>
-            <th>烧前预测<br />均值 / SD</th><th>烧前<br />cEI</th><th>实测强度<br />MPa</th><th>密度<br />%TD</th><th>收缩<br />%</th><th>判定</th>
+            <th>烧结前预测<br />均值 / SD</th><th>烧结前<br />cEI</th><th>实测强度<br />MPa</th><th>密度<br />%TD</th><th>收缩<br />%</th><th>判定</th>
           </tr>
         </thead>
         <tbody>
@@ -597,20 +611,20 @@
         </tbody>
       </table>
     </div>
-    <p class="note-foot">注：第 2 轮用前 4 个实测点预测；第 3 轮删除第 2 轮全部虚拟点，用前 8 个实测点重训后预测，4 个选点自动集中在 1555 ℃，仅耗 1 炉（BO-F05），且首点 cEI 升至 7.94 MPa。</p>
+    <p class="note-foot">注：第 2 轮用前 4 个实测点预测；第 3 轮删除第 2 轮全部虚拟点，用前 8 个实测点重新训练后预测，4 个选点自动集中在 1555 ℃，仅耗 1 炉（BO-F05），且首点 cEI 升至 7.94 MPa。</p>
 
     <div class="meta-box">
       <strong>第 2 轮到第 3 轮的 3 个关键发现</strong><br />
-      1. <strong>同配方跨温对比证实 1600 ℃ 过烧掉强</strong>：同一配方 C-BO05（MgO 4.2%、SiO₂ 3.0%）在 1570 ℃（BOT-05）与 1600 ℃（BOT-08）下相对密度均为 <strong>99.50%</strong>，但抗弯强度从 <strong>420.3 MPa 降至 372.2 MPa（下降 48.1 MPa）</strong>，仅看密度无法识别过烧掉强。<br />
+      1. <strong>同一配方的跨温度对比证实 1600 ℃ 过烧导致强度下降</strong>：同一配方 C-BO05（MgO 4.2%、SiO₂ 3.0%）在 1570 ℃（BOT-05）与 1600 ℃（BOT-08）下相对密度均为 <strong>99.50%</strong>，但抗弯强度从 <strong>420.3 MPa 降至 372.2 MPa（下降 48.1 MPa）</strong>，仅看密度无法识别过烧导致的强度下降。<br />
       2. <strong>贝叶斯更新自动纠偏</strong>：将 1600 ℃ 3 个过烧低值和 1570 ℃ 的 420.3 MPa 纳入真实训练集（共 8 点）后，模型自动排除 1600 ℃ 高温区，将第 3 轮 4 个选点全部转向 <strong>1555 ℃</strong>，预测均值升至 421.0–427.2 MPa、首点 cEI 升至 7.94 MPa。<br />
-      3. <strong>第 3 轮 4 组合全部达标且省下 1 炉</strong>：BO-F05（1555 ℃）4 个配方全部达标，其中 <strong>C-BO04（BOT-11）</strong>达到 <strong>438.8 MPa</strong>（对比同配方 1585 ℃ 的 BOT-04 404.3 MPa，降温 30 ℃ 反而高出 34.5 MPa）。
+      3. <strong>第 3 轮 4 组合全部达标且节省 1 个炉次</strong>：BO-F05（1555 ℃）4 个配方全部达标，其中 <strong>C-BO04（BOT-11）</strong>达到 <strong>438.8 MPa</strong>（对比同配方 1585 ℃ 的 BOT-04 404.3 MPa，降温 30 ℃ 反而高出 34.5 MPa）。
     </div>
 
     <h2 id="traj-fig" class="sub-heading">六、第 1–3 轮实测强度随温度变化轨迹</h2>
     <div class="svg-box">
       <svg viewBox="0 0 840 315" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="第1至3轮实测强度随烧结温度变化轨迹图">
         <rect x="0" y="0" width="840" height="315" fill="none" />
-        <text x="420" y="22" text-anchor="middle" font-size="14.5" font-weight="700" fill="currentColor">图 1　第 1–3 轮实测抗弯强度随烧结温度的变化（含同配方跨温连线）</text>
+        <text x="420" y="22" text-anchor="middle" font-size="14.5" font-weight="700" fill="currentColor">图 1　第 1–3 轮实测抗弯强度随烧结温度的变化（含同一配方在不同温度下的连线）</text>
 
         <g stroke="#d0d7de" stroke-width="1" opacity="0.7">
           <line x1="75" y1="40" x2="770" y2="40" />
@@ -661,7 +675,7 @@
 
         <polyline points="383.3,98.8 486.0,109.3 691.5,221.5" fill="none" stroke="#d95f02" stroke-width="2.2" />
         <text x="598" y="182" font-size="11.5" font-weight="700" fill="#d95f02">同配方 C-BO05</text>
-        <text x="598" y="196" font-size="11" fill="#d95f02">密度同 99.50%，强降 48.1</text>
+        <text x="598" y="196" font-size="11" fill="#d95f02">密度均为 99.50%，强度下降 48.1 MPa</text>
 
         <circle cx="143.5" cy="216.9" r="5" fill="#1d5b96" />
         <text x="152" y="221" font-size="11" fill="currentColor">BOT-01 (374.2, 密度 96.55%)</text>
@@ -696,36 +710,36 @@
           <rect x="200" y="301" width="9" height="9" fill="#d95f02" />
           <text x="215" y="310">第 2 轮 (4 点)</text>
           <polygon points="315,301 320,306 315,311 310,306" fill="#2e7d32" />
-          <text x="326" y="310">第 3 轮 (4 点，全达标)</text>
+          <text x="326" y="310">第 3 轮 (4 点，全部达标)</text>
         </g>
       </svg>
     </div>
 
-    <h2 id="task2" class="sub-heading">七、阶段切换思考题（从“追最高强度”转入“降温验证与独立确认”）</h2>
+    <h2 id="task2" class="sub-heading">七、阶段切换思考题（从“追求最高抗弯强度”转入“降温验证与独立确认”）</h2>
     <div class="meta-box">
       <strong>新阶段研发目标</strong>：1555 ℃ 已得到 438.8 MPa 的达标配方（C-BO04），现进入第二阶段——评估<strong>烧结温度能否从 1555 ℃ 进一步降低（探索 1520–1540 ℃ 空白区），同时保持强度 ≥ 400 MPa、密度 ≥ 98.0%、收缩 16.0%–18.0% 全部达标</strong>。<br />
-      <strong>剩余预算</strong>：第 4 轮还有 <strong>2 炉（每炉放 2 个配方，共 4 个组合）</strong>用于降温边界探索；另留 <strong>2 炉（4 个组合）</strong>做独立复烧确认炉。
+      <strong>剩余预算</strong>：第 4 轮还有 <strong>2 炉（每炉放 2 个配方，共 4 个组合）</strong>用于降温边界探索；另留 <strong>2 炉（4 个组合）</strong>做独立重复烧结确认炉。
     </div>
     <div class="task-box">
       在查看第 4 轮实测结果前，先按研发与数据分析逻辑思考以下 3 个问题：<br />
-      <strong>1. 配方控制原则</strong>：第 4 轮验证“能否比 1555 ℃ 降温”时，应将已有主力配方（如 C-BO04）和均衡参照配方（如 C-M5：MgO 3.0% / SiO₂ 3.0%）在低温炉中<strong>固定配方不变</strong>，还是趁机换成全新的未测配方一起烧？为什么？<br />
-      <strong>2. 两炉降温策略</strong>：第 4 轮的 2 炉，是一次同时设定两档低温一起烧，还是<strong>分两步（先烧第 1 炉降 15 ℃ 至 1540 ℃，拿到实测数据更新模型后，再用主动学习在更低温候选点中挑“综合达标概率最接近 50%”的温度烧第 2 炉）</strong>？分两步能带来什么收益？<br />
+      <strong>1. 配方控制原则</strong>：第 4 轮验证“能否比 1555 ℃ 降温”时，应将已有主力配方（如 C-BO04）和均衡参照配方（如 C-M5：MgO 3.0% / SiO₂ 3.0%）在低温炉中<strong>固定配方不变</strong>，还是同时更换为全新的未测配方一起烧结？为什么？<br />
+      <strong>2. 两炉降温策略</strong>：第 4 轮的 2 炉，是一次同时设定两档低温一起烧，还是<strong>分两步（先烧第 1 炉降 15 ℃ 至 1540 ℃，拿到实测数据更新模型后，再用主动学习在更低温候选点中选择“综合达标概率最接近 50%”的温度烧第 2 炉）</strong>？分两步能带来什么收益？<br />
       <strong>3. 独立确认的结论边界</strong>：假设最后 2 炉独立确认试验 4 个组合全部达标（注意本数据表每条记录仅是单个综合实测值，且未引入新原料粉批），据此能否直接签发“量产每根试条 100% 达标”的结论？为什么？
     </div>
 
     <hr class="step-divider" />
 
-    <h2 id="r4-final" class="sub-heading">八、降温策略要点、第 4 轮分步降温（4A → 4B）与独立复烧确认</h2>
+    <h2 id="r4-final" class="sub-heading">八、降温策略要点、第 4 轮分步降温（4A → 4B）与独立重复烧结确认</h2>
     <div class="bridge-box">
-      <strong>降温探索与独立复烧确认的 3 条核心判据</strong>：<br />
-      <strong>1. 配方控制原则（新老并烧且跨温固定）</strong>：本例第 4 轮采用“1 个老主力 C-BO04 ＋ 1 个均衡参照 C-M5（3.0% / 3.0%）同炉并烧”，关键纪律是在两档低温炉（1540 ℃ 与 1520 ℃）中始终固定这同一对配方——既用老配方与 1555 ℃ 构成纯温度对照，又避免把配方变化与降温效应混杂。<br />
-      <strong>2. 分步序贯 vs 并行的工程取舍</strong>：先烧 4A（1540 ℃）拿到实测后更新模型，再由主动学习决定 4B 烧哪一档，可避免 1540 ℃ 失效时白烧更低温；单炉成本高或边界跨度大时选分步，交期紧且边界区间明确时改并行。<br />
-      <strong>3. 独立复烧确认的结论边界</strong>：本数据表每条记录仅为单个综合值，无法估计炉内单根试条的离散波动与单件合格率，且未引入新原料粉批检验跨批漂移；因此最后 2 炉用于独立复烧验证当前原料下的可复现性，导入量产前仍须补充多试条明细与跨批验收。
+      <strong>降温探索与独立重复烧结确认的 3 条核心判据</strong>：<br />
+      <strong>1. 配方控制原则（新旧配方同炉并排烧结且跨温度固定）</strong>：本例第 4 轮采用“1 个原主力配方 C-BO04 ＋ 1 个均衡参照 C-M5（3.0% / 3.0%）同炉并排烧结”，关键纪律是在两档低温炉（1540 ℃ 与 1520 ℃）中始终固定这同一对配方——既用原配方与 1555 ℃ 构成纯温度对照，又避免把配方变化与降温效应混杂。<br />
+      <strong>2. 分步序贯 vs 并行的工程取舍</strong>：先烧 4A（1540 ℃）拿到实测后更新模型，再由主动学习决定 4B 烧哪一档，可避免在 1540 ℃ 失效时徒劳安排更低温度的烧结试验；单炉成本高或边界跨度大时选分步，交期紧且边界区间明确时改并行。<br />
+      <strong>3. 独立重复烧结确认的结论边界</strong>：本数据表每条记录仅为单个综合值，无法估计炉内单根试条的离散波动与单件合格率，且未引入新原料粉批检验跨批漂移；因此最后 2 炉用于独立重复烧结验证当前原料下的可复现性，导入量产前仍须补充多试条明细与跨批验收。
     </div>
 
     <div class="supp-block">
       <div class="supp-title">1. 从 4A（1540 ℃）到 4B（1520 ℃）：主动学习如何选出最模糊边界温度</div>
-      <p>第 4 轮先烧 <strong>4A（BO-F06，1540 ℃，基于前 12 条实测）</strong>，结果两个配方全部达标且 C-M5 达到 442.5 MPa（表 6）。将这 2 条实测加入训练集（真实样本 12 → 14）后，目标由“追最高强度（cEI）”切换为“画准达标边界（主动学习）”，对更低候选温度计算三项综合达标概率与 0.5 的距离：</p>
+      <p>第 4 轮先烧 <strong>4A（BO-F06，1540 ℃，基于前 12 条实测）</strong>，结果两个配方全部达标且 C-M5 达到 442.5 MPa（表 6）。将这 2 条实测加入训练集（真实样本 12 → 14）后，目标由“追求最高抗弯强度（cEI）”切换为“准确界定达标边界（主动学习）”，对更低候选温度计算三项综合达标概率与 0.5 的距离：</p>
       <div class="eq-row">
         <div class="eq-main">
           <math display="block">
@@ -733,15 +747,15 @@
               <mi>d</mi><mo>(</mo><mi>T</mi><mo>)</mo>
               <mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac>
               <munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mn>2</mn></munderover>
-              <mo>|</mo><msub><mi>P</mi><mtext>全达标</mtext></msub><mo>(</mo><mi>T</mi><mo>,</mo><msub><mi>r</mi><mi>j</mi></msub><mo>)</mo><mo>−</mo><mn>0.5</mn><mo>|</mo>
+              <mo>|</mo><msub><mi>P</mi><mtext>全部达标</mtext></msub><mo>(</mo><mi>T</mi><mo>,</mo><msub><mi>r</mi><mi>j</mi></msub><mo>)</mo><mo>−</mo><mn>0.5</mn><mo>|</mo>
             </mrow>
           </math>
         </div>
         <div class="eq-num">(6-9)</div>
       </div>
-      <p class="eq-desc">式中：d(T) 为候选温度 T 上两个固定配方综合达标概率距 0.5 的平均绝对距离（无量纲，越小表示越靠近“一半达标、一半不达标”的模糊规格线，信息量最大）；P_全达标(T, r_j) 为第 j 个配方在温度 T 下同时满足强度、密度、收缩三项规格的近似概率。纳入 4A 的 2 条实测后（N = 14），网格中两个更低候选温度对比如下：<strong>1510 ℃</strong> 的两配方综合达标概率为 0.201 / 0.333，d = <strong>0.233</strong>（大概率全败）；<strong>1520 ℃</strong> 为 0.453 / 0.615，d = <strong>0.081</strong>（最贴近 0.5 边界），因此 4B 选定 <strong>1520 ℃</strong>（若不先烧 4A 而直接用 12 点预估，1520 ℃ 综合达标概率仅 0.131 / 0.125，会被误判为几乎必败）。</p>
+      <p class="eq-desc">式中：d(T) 为候选温度 T 上两个固定配方综合达标概率距 0.5 的平均绝对距离（无量纲，越小表示越靠近“一半达标、一半不达标”的模糊规格线，信息量最大）；P_全部达标(T, r_j) 为第 j 个配方在温度 T 下同时满足强度、密度、收缩三项规格的近似概率。纳入 4A 的 2 条实测后（N = 14），网格中两个更低候选温度对比如下：<strong>1510 ℃</strong> 的两配方综合达标概率为 0.201 / 0.333，d = <strong>0.233</strong>（极大概率全部不达标）；<strong>1520 ℃</strong> 为 0.453 / 0.615，d = <strong>0.081</strong>（最贴近 0.5 边界），因此 4B 选定 <strong>1520 ℃</strong>（若不先烧 4A 而直接用 12 点预估，1520 ℃ 综合达标概率仅 0.131 / 0.125，会被误判为几乎不可能达标）。</p>
 
-      <div class="tbl-title">表 6　第 4 轮分步降温实测结果（固定同对配方 C-BO04 与 C-M5；累计 7 炉 16 点）</div>
+      <div class="tbl-title">表 6　第 4 轮分步降温实测结果（固定使用同一对配方 C-BO04 与 C-M5；累计 7 炉 16 点）</div>
       <div class="table-wrap" style="margin-bottom: 10px;">
         <table class="pure-table">
           <colgroup>
@@ -752,7 +766,7 @@
           <thead>
             <tr>
               <th>轮次</th><th>编号</th><th>炉号</th><th>温度<br />℃</th><th>配方<br />(MgO / SiO₂)</th>
-              <th>烧前训练<br />实测点数</th><th>烧前预测强度 /<br />综合达标概率</th><th>实测强度<br />MPa</th><th>密度<br />%TD</th><th>收缩<br />%</th><th>判定</th>
+              <th>烧前训练<br />实测点数</th><th>烧结前预测强度 /<br />综合达标概率</th><th>实测强度<br />MPa</th><th>密度<br />%TD</th><th>收缩<br />%</th><th>判定</th>
             </tr>
           </thead>
           <tbody>
@@ -766,7 +780,7 @@
       <p class="note-foot" style="margin-bottom: 0;">边界结论：1520 ℃ 强度虽高于 413 MPa，但密度降至 97.67%–97.76%（低于 98.0% 规格下限）；1540 ℃ 两配方强度 437.3–442.5 MPa、密度 98.75%–99.00%，全部达标。与第 1 轮 1585 ℃ 相比降低 45 ℃，与第 3 轮 1555 ℃ 相比再降 15 ℃。</p>
     </div>
 
-    <div class="tbl-title">表 7　独立复烧确认炉结果（04c_bo_independent_confirmation.csv，2 炉 4 组合，4/4 达标）</div>
+    <div class="tbl-title">表 7　独立重复烧结确认炉结果（04c_bo_independent_confirmation.csv，2 炉 4 组合，4/4 达标）</div>
     <div class="table-wrap">
       <table class="pure-table">
         <colgroup>
@@ -791,9 +805,9 @@
 
     <div class="meta-box">
       <strong>实战六核心准则总结</strong><br />
-      1. <strong>小样本选点用 GPR ＋ cEI</strong>：上游 GPR 给出预测均值与后验标准差，下游 cEI 将增幅期望与副指标过线概率合并为单一排序分；选下一炉探索看 cEI 越大越优先，定型量产看均值达标且标准差越小越稳。<br />
-      2. <strong>批内虚拟填充必须轮后清零</strong>：虚拟点仅用于同轮多点分散占位，实测回传后立即删除，严禁混入下一轮训练集。<br />
-      3. <strong>模型与材料机理协同</strong>：对未测温度上限设单轮名额上限，跨温炉保留公共配方对照；达标后由 cEI 切入主动学习（贴近 50% 模糊边界）确定降温下界，最后独立复烧 2 炉确认可复现性并守住结论边界。
+      1. <strong>小样本选点用 GPR ＋ cEI</strong>：上游 GPR 给出预测均值与后验标准差，下游 cEI 将增幅期望与副指标达标概率合并为单一排序分；选下一炉探索看 cEI 越大越优先，定型量产看均值达标且标准差越小则稳定性越高。<br />
+      2. <strong>批内虚拟填充必须本轮结束后清除</strong>：虚拟点仅用于同轮多点分散选取候选点，实测回传后立即删除，严禁混入下一轮训练集。<br />
+      3. <strong>模型与材料机理协同</strong>：对未测温度上限设单轮名额上限，不同温度的试验炉保留公共配方对照；达标后由 cEI 切换至主动学习（贴近 50% 模糊边界）确定降温下界，最后独立重复烧结 2 炉确认可复现性并守住结论边界。
     </div>
     <div style="margin-top:28px; padding-top:14px; border-top:1px solid var(--border); display:flex; flex-wrap:wrap; gap:16px; font-size:14px;"><span><a href="../../index.html">← 返回课程首页</a></span><span><a href="../handbook.html">速查手册与 8 项自检</a></span><span><a href="case05_trial_ml_audit.html">上一实战：实战五｜试产 120 炉模型验收</a></span></div>
   </div>

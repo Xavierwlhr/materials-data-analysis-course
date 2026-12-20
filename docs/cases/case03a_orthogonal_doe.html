@@ -229,45 +229,59 @@
       color: var(--border);
       user-select: none;
     }
+
+    .synthetic-notice {
+      margin: 10px 0 16px;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-left: 3px solid #b54708;
+      border-radius: 3px;
+      font-size: 13.8px;
+      line-height: 1.7;
+      color: var(--foreground);
+      background: color-mix(in srgb, #b54708 7%, var(--background));
+    }
   </style>
 </head>
 <body>
   <div class="course-bar" aria-label="课程文件快速切换">
     <div class="course-bar-inner">
-      <a href="../../index.html" data-doc-key="home">首页</a> <span class="bar-sep">|</span> <a href="../../all_in_one_reader.html" data-doc-key="aio">合集单页版</a> <span class="bar-sep">|</span> <a href="../../docs/handbook.html" data-doc-key="hb">速查手册</a> <span class="bar-sep">|</span> <a href="../../docs/textbook.html" data-doc-key="tb">全书 9 章精讲</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case01_formulation_pairing.html" data-doc-key="s1">实战一·配方</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case02_supplier_qc.html" data-doc-key="s2">实战二·造粒</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case03a_orthogonal_doe.html" data-doc-key="s3a" class="active-doc">实战三上·正交</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case03b_splitplot_anova.html" data-doc-key="s3b">实战三下·裂区</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case04_process_window.html" data-doc-key="s4">实战四·窗口</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case05_trial_ml_audit.html" data-doc-key="s5">实战五·试产</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case06_bayesian_opt.html" data-doc-key="s6">实战六·优化</a>
+      <a href="../../index.html" data-doc-key="home">首页</a> <span class="bar-sep">|</span> <a href="../../all_in_one_reader.html" data-doc-key="aio">合集单页版</a> <span class="bar-sep">|</span> <a href="../../docs/handbook.html" data-doc-key="hb">速查手册</a> <span class="bar-sep">|</span> <a href="../../docs/textbook.html" data-doc-key="tb">全书 9 章精讲</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case01_formulation_pairing.html" data-doc-key="s1">实战一·配方</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case02_supplier_qc.html" data-doc-key="s2">实战二·造粒</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case03a_orthogonal_doe.html" data-doc-key="s3a" class="active-doc">实战三（上）·正交</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case03b_splitplot_anova.html" data-doc-key="s3b">实战三（下）·裂区</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case04_process_window.html" data-doc-key="s4">实战四·窗口</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case05_trial_ml_audit.html" data-doc-key="s5">实战五·试产</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case06_bayesian_opt.html" data-doc-key="s6">实战六·优化</a>
     </div>
   </div>
   <nav class="sticky-nav">
-    <div class="nav-title">实战三（上）｜正交初筛与 2×2 拆交互</div>
+    <div class="nav-title">实战三（上）｜正交初筛与 2×2 交互拆分</div>
     <div class="nav-links">
       <a href="../../index.html">← 首页</a>
       <a href="../handbook.html">速查手册</a>
       <a href="../textbook.html">知识精讲</a>
       <a href="#scenario">试验背景</a>
-      <a href="#raw-data">9 锅原表</a>
+      <a href="#raw-data">9 锅原始表</a>
       <a href="#pbl-l9">正交原理</a>
       <a href="#l9-results">极差与复验</a>
-      <a href="#followup-2x2">2×2 拆交互</a>
+      <a href="#followup-2x2">2×2 交互拆分</a>
     </div>
   </nav>
 
   <div class="container">
-    <h1>实战三（上）｜喷雾造粒 4 因素正交初筛与 2×2 拆交互</h1>
-    <p class="kw-subtitle"><strong>核心知识点：</strong>L₉(3⁴) 正交设计 ｜ 正交配平与极差排序 ｜ 饱和设计（误差自由度 = 0） ｜ 混叠（Aliasing） ｜ 理论最优独立复验 ｜ 2×2 全析因补格与交互效应量化</p>
-    <p class="subtitle">实战精解：配套原始数据为 <code>data/student_data/01_granulation_batches.csv</code>（前 9 行 <code>1A_L9_Screen</code>）及解锁补格表 <code>data/reference_answers/01b_granulation_2x2_followup.csv</code>。</p>
+    <h1>实战三（上）｜喷雾造粒 4 因素正交初筛与 2×2 交互拆分</h1>
+    <p class="kw-subtitle"><strong>核心知识点：</strong>L₉(3⁴) 正交设计 ｜ 正交配平与极差排序 ｜ 饱和设计（误差自由度 = 0） ｜ 混叠（Aliasing） ｜ 理论最优独立复验 ｜ 2×2 全析因补充试验与交互效应量化</p>
+    <p class="subtitle">案例解析：配套原始数据为 <code>data/student_data/01_granulation_batches.csv</code>（前 9 行 <code>1A_L9_Screen</code>）及解锁补充试验表 <code>data/reference_answers/01b_granulation_2x2_followup.csv</code>。</p>
+    <div class="synthetic-notice"><strong>数据声明：</strong>本实战中的全部配方配比、供应商数据、工艺参数、烧结曲线与测试数值均为<strong>虚构编造的仿真教学数据</strong>（由脚本按教学模型生成），并非真实实验室或工厂实测结果，仅用于数据分析方法训练，不可用于指导实际材料配方或生产工艺。</div>
+
 
     <h2 id="scenario" class="sub-heading">一、试验背景与待解决的问题</h2>
     <div class="meta-box">
-      <strong>试验条件</strong>：以粉商 A 原料优化喷雾造粒工艺，目标为提高<strong>干坯相对密度（%TD）</strong>。共调整 4 个工艺参数，每参数设 3 档：固含量（50% / 55% / 60%）、PVA 粘结剂（1.0% / 1.5% / 2.0%）、PEG 润滑剂（0.5% / 1.0% / 1.5%）、进风温度（180 / 200 / 220 ℃）。全析因需 3⁴ = 81 锅，初筛按 L₉(3⁴) 正交表执行 9 锅（同批粉商 A，每锅 1 次独立造粒）。<br />
-      <strong>核心分析问题</strong>：① 如何从 9 锅数据排定 4 因素的影响力顺序并识别最优组合；② 为何正交表推算的理论最优组合必须复验、不能直接转入量产；③ 复验异常后如何安排最小补实验拆分交互效应。
+      <strong>试验条件</strong>：以粉体供应商 A 原料优化喷雾造粒工艺，目标为提高<strong>干坯相对密度（%TD）</strong>。共调整 4 个工艺参数，每参数设 3 档：固含量（50% / 55% / 60%）、PVA 粘结剂（1.0% / 1.5% / 2.0%）、PEG 润滑剂（0.5% / 1.0% / 1.5%）、进风温度（180 / 200 / 220 ℃）。全析因需 3⁴ = 81 锅，初筛按 L₉(3⁴) 正交表执行 9 锅（同批粉体供应商 A，每锅 1 次独立造粒）。<br />
+      <strong>核心分析问题</strong>：① 如何从 9 锅数据排定 4 因素的影响力顺序并识别最优组合；② 为何正交表推算的理论最优组合必须复验、不能直接转入量产；③ 复验异常后如何安排最小规模补充试验拆分交互效应。
     </div>
 
     <h2 id="raw-data" class="sub-heading">二、正交初筛原始数据（01_granulation_batches.csv 前 9 行）</h2>
     <div class="tbl-title">表 1　喷雾造粒 L₉(3⁴) 正交初筛 9 锅实测记录（目标：干坯密度越高越好）</div>
     <div class="legend-bar">
-      <span class="swatch swatch-peach"></span>极浅橙：固含 50%
-      <span class="swatch swatch-blue"></span>极浅蓝：固含 55%
-      <span class="swatch swatch-green"></span>极浅绿：固含 60%
+      <span class="swatch swatch-peach"></span>极浅橙：固含量 50%
+      <span class="swatch swatch-blue"></span>极浅蓝：固含量 55%
+      <span class="swatch swatch-green"></span>极浅绿：固含量 60%
     </div>
     <div class="table-wrap">
       <table class="pure-table">
@@ -294,12 +308,12 @@
         </tbody>
       </table>
     </div>
-    <p class="note-foot">注：9 锅均使用同一批粉商 A 原料（PA-R01），每锅仅做 1 次独立造粒测试，无重复锅次。</p>
+    <p class="note-foot">注：9 锅均使用同一批粉体供应商 A 原料（PA-R01），每锅仅做 1 次独立造粒测试，无重复锅次。</p>
 
     <h2 id="pbl-l9" class="sub-heading">三、正交表原理、饱和自由度与混叠边界</h2>
 
     <div class="meta-box" style="border-left-color: var(--border);">
-      <strong>发给 AI 分析正交表时的两项必查补充</strong>（对应<a href="../handbook.html#ai-checklist">速查手册 8 项自检清单</a>第 3 项）：除列出 4 因素影响力排序与各档均值外，必须明确要求 AI 执行两项核查：① 计算剩余误差自由度是否为 0（若为 0 则停止输出 p 值和置信区间）；② 核对拼出的理论最优组合是否在原 9 锅中实测过。
+      <strong>发给 AI 分析正交表时的两项必查补充</strong>（对应<a href="../handbook.html#ai-checklist">速查手册 8 项自检清单</a>第 3 项）：除列出 4 因素影响力排序与各档均值外，必须明确要求 AI 执行两项核查：① 计算剩余误差自由度是否为 0（若为 0 则停止输出 p 值和置信区间）；② 核对推算出的理论最优组合是否在原 9 锅中实测过。
     </div>
 
     <div class="supp-block">
@@ -311,13 +325,13 @@
             <mtable columnalign="left">
               <mtr>
                 <mtd>
-                  <msub><mover><mi>y</mi><mo>¯</mo></mover><mtext>固含50%</mtext></msub>
+                  <msub><mover><mi>y</mi><mo>¯</mo></mover><mtext>固含量50%</mtext></msub>
                   <mo>=</mo><mfrac><mrow><mn>54.98</mn><mo>+</mo><mn>56.53</mn><mo>+</mo><mn>56.08</mn></mrow><mn>3</mn></mfrac><mo>=</mo><mn>55.86</mn><mo>%</mo>
                 </mtd>
               </mtr>
               <mtr>
                 <mtd>
-                  <msub><mi>R</mi><mtext>固含</mtext></msub>
+                  <msub><mi>R</mi><mtext>固含量</mtext></msub>
                   <mo>=</mo><mo>max</mo><mo>(</mo><msub><mover><mi>y</mi><mo>¯</mo></mover><mi>k</mi></msub><mo>)</mo><mo>−</mo><mo>min</mo><mo>(</mo><msub><mover><mi>y</mi><mo>¯</mo></mover><mi>k</mi></msub><mo>)</mo>
                   <mo>=</mo><mn>57.35</mn><mo>%</mo><mo>−</mo><mn>55.86</mn><mo>%</mo><mo>=</mo><mn>1.490</mn><mo>%</mo>
                 </mtd>
@@ -342,12 +356,12 @@
         </div>
         <div class="eq-num">(3-2)</div>
       </div>
-      <p class="eq-desc">式中：N = 9 为总试验锅数；p = 9 为主效应模型待估参数个数；df_误差 = 0 表示残差平方和恒为 0，只能按极差排主次，不能计算显著性 p 值或置信区间（如需估计误差，须减少 1 个因素或增加重复锅次）。</p>
+      <p class="eq-desc">式中：N = 9 为总试验锅数；p = 9 为主效应模型待估参数个数；df_误差 = 0 表示残差平方和恒为 0，只能按极差排列主次顺序，不能计算显著性 p 值或置信区间（如需估计误差，须减少 1 个因素或增加重复锅次）。</p>
 
       <p style="margin-bottom: 0;"><strong>3. 混叠（Aliasing）</strong>：L₉(3⁴) 默认各因素独立相加，无法分离两因素间的交互效应。若高固含量与高 PEG 在特定 PVA 档位同时出现导致浆料异常，9 锅表未测该组合便无法提前发现，因此理论最优组合必须独立复验。</p>
     </div>
 
-    <h2 id="l9-results" class="sub-heading">四、Python 实跑极差排序（表 2）与首轮复验结果（表 3）</h2>
+    <h2 id="l9-results" class="sub-heading">四、Python 实际计算的极差排序（表 2）与首轮复验结果（表 3）</h2>
 
     <div class="tbl-title">表 2　L₉ 正交初筛 4 因素各档位干坯密度均值 (%TD) 与影响力排序（df_误差 = 0）</div>
     <div class="table-wrap">
@@ -370,7 +384,7 @@
         </tbody>
       </table>
     </div>
-    <p class="note-foot">拼出的理论最优组合为 <strong>60% 固含 / 1.5% PVA / 1.5% PEG / 200 ℃</strong>，在表 1 原 9 锅中从未实测；原 9 锅实测最高为第 7 锅 GR-007（60% / 1.0% / 1.5% / 200 ℃，57.70%）。</p>
+    <p class="note-foot">推算出的理论最优组合为 <strong>60% 固含量 / 1.5% PVA / 1.5% PEG / 200 ℃</strong>，在表 1 原 9 锅中从未实测；原 9 锅实测最高为第 7 锅 GR-007（60% / 1.0% / 1.5% / 200 ℃，57.70%）。</p>
 
     <div class="tbl-title">表 3　第一批独立复验结果（各 3 个独立批，GR-010 至 GR-015）</div>
     <div class="table-wrap">
@@ -380,7 +394,7 @@
         </colgroup>
         <thead>
           <tr>
-            <th>复验组别</th><th>参数组合（固含/PVA/PEG/温度）</th><th>3 批实测干坯密度 (%TD)</th><th>3 批均值</th><th>3 批 SD</th>
+            <th>复验组别</th><th>参数组合（固含量/PVA/PEG/温度）</th><th>3 批实测干坯密度 (%TD)</th><th>3 批均值</th><th>3 批 SD</th>
           </tr>
         </thead>
         <tbody>
@@ -390,14 +404,14 @@
       </table>
     </div>
 
-    <h2 id="followup-2x2" class="sub-heading">五、2×2 补格试验：定量拆分「固含量 × PEG」交互效应</h2>
+    <h2 id="followup-2x2" class="sub-heading">五、2×2 补充试验：定量拆分「固含量 × PEG」交互效应</h2>
 
     <div class="meta-box">
       <strong>问题诊断</strong>：表 3 两组复验同时改变了主效应排第 1 的<strong>固含量（55% → 60%）</strong>与排第 2 的<strong>PEG（1.0% → 1.5%）</strong>，缺少 2×2 矩阵的另外两格，因此无法仅凭表 3 归因于某单一因素，也无法计算交互效应幅度。<br />
-      <strong>补格方案（3 套名额）</strong>：固定次要因素 PVA = 1.5%、进风 200 ℃，优先针对影响力排前两名的主控因素补齐 2×2 矩阵：① 补格 1（55% / 1.5% / 1.5% / 200 ℃）；② 补格 2（60% / 1.5% / 1.0% / 200 ℃）；③ 同步复验原 9 锅最高点 GR-007（60% / 1.0% / 1.5% / 200 ℃）。
+      <strong>补充试验方案（3 套名额）</strong>：固定次要因素 PVA = 1.5%、进风温度 200 ℃，优先针对影响力排前两名的主控因素补齐 2×2 矩阵：① 补充组合 1（55% / 1.5% / 1.5% / 200 ℃）；② 补充组合 2（60% / 1.5% / 1.0% / 200 ℃）；③ 同步复验原 9 锅最高点 GR-007（60% / 1.0% / 1.5% / 200 ℃）。
     </div>
 
-    <div class="tbl-title">表 4　固定 PVA = 1.5%、进风 200 ℃ 下的 2×2 全析因干坯密度矩阵（%TD，各 3 批均值）</div>
+    <div class="tbl-title">表 4　固定 PVA = 1.5%、进风温度 200 ℃ 下的 2×2 全析因干坯密度矩阵（%TD，各 3 批均值）</div>
     <div class="table-wrap">
       <table class="pure-table">
         <colgroup>
@@ -409,9 +423,9 @@
           </tr>
         </thead>
         <tbody>
-          <tr><td><strong>固含量 = 55%</strong></td><td>57.12%（原复验）</td><td class="tint-blue">57.68%（补格 1）</td><td><strong>+0.56%</strong>（升高）</td></tr>
-          <tr><td><strong>固含量 = 60%</strong></td><td class="tint-green"><strong>57.95%（补格 2，全场最高）</strong></td><td class="tint-peach">55.70%（原复验，明显下降）</td><td><strong>−2.25%</strong>（下降）</td></tr>
-          <tr><td><strong>固含 55% → 60% 变化</strong></td><td><strong>+0.83%</strong>（升高）</td><td><strong>−1.98%</strong>（下降）</td><td><strong>交互效应 = −2.81%</strong></td></tr>
+          <tr><td><strong>固含量 = 55%</strong></td><td>57.12%（原复验）</td><td class="tint-blue">57.68%（补充组合 1）</td><td><strong>+0.56%</strong>（升高）</td></tr>
+          <tr><td><strong>固含量 = 60%</strong></td><td class="tint-green"><strong>57.95%（补充组合 2，全部组合中最高）</strong></td><td class="tint-peach">55.70%（原复验，明显下降）</td><td><strong>−2.25%</strong>（下降）</td></tr>
+          <tr><td><strong>固含量 55% → 60% 变化</strong></td><td><strong>+0.83%</strong>（升高）</td><td><strong>−1.98%</strong>（下降）</td><td><strong>交互效应 = −2.81%</strong></td></tr>
         </tbody>
       </table>
     </div>
@@ -420,7 +434,7 @@
       <div class="eq-main">
         <math display="block">
           <mrow>
-            <msub><mi>I</mi><mrow><mtext>固含</mtext><mo>×</mo><mtext>PEG</mtext></mrow></msub>
+            <msub><mi>I</mi><mrow><mtext>固含量</mtext><mo>×</mo><mtext>PEG</mtext></mrow></msub>
             <mo>=</mo><msub><mi>Δ</mi><mrow><mn>60</mn><mo>%</mo></mrow></msub><mo>−</mo><msub><mi>Δ</mi><mrow><mn>55</mn><mo>%</mo></mrow></msub>
             <mo>=</mo><mo>(</mo><mo>−</mo><mn>2.25</mn><mo>%</mo><mo>)</mo><mo>−</mo><mo>(</mo><mo>+</mo><mn>0.56</mn><mo>%</mo><mo>)</mo>
             <mo>=</mo><mo>−</mo><mn>2.81</mn><mo>%</mo>
@@ -429,13 +443,13 @@
       </div>
       <div class="eq-num">(3-3)</div>
     </div>
-    <p class="eq-desc">式中：I_固含×PEG 为固含量与 PEG 的二阶交互效应（%TD）；Δ_60% 与 Δ_55% 分别为固含量 60% 和 55% 时 PEG 从 1.0% 增至 1.5% 引起的干坯密度变化。交互效应为 −2.81%，说明高固含量叠加高 PEG 会导致干坯密度方向反转。</p>
+    <p class="eq-desc">式中：I_固含量×PEG 为固含量与 PEG 的二阶交互效应（%TD）；Δ_60% 与 Δ_55% 分别为固含量 60% 和 55% 时 PEG 从 1.0% 增至 1.5% 引起的干坯密度变化。交互效应为 −2.81%，说明高固含量叠加高 PEG 会导致干坯密度方向反转。</p>
 
     <div class="meta-box" style="border-left-color: #2e7d32;">
       <strong>实战三（上）核心准则与结论</strong><br />
-      1. <strong>主次排序与先大后小原则</strong>：极差 R 反映设定档位跨度内的影响力大小，不能脱离调参范围谈排名；预算有限时优先固定次要因素，对主效应排前两名的因素做 2×2 拆交互。<br />
-      2. <strong>避免误判真优胜点</strong>：2×2 补格找到全场最高的 <strong>60% 固含 + 1.5% PVA + 1.0% PEG + 200 ℃（57.95%）</strong>；同时 GR-007（60% / 1.0% / 1.5% / 200 ℃）3 批复验均值 <strong>57.73%</strong>（57.81 / 57.65 / 57.72%），证实劣化并非 60% 固含量本身所致，而是三高组合（60% 固含 + 1.5% PVA + 1.5% PEG）的强负交互。<br />
-      3. <strong>跨粉批核对</strong>：补格试验使用了新粉批（PA-R02），下一步应将优胜组合、GR-007 与稳妥对照放在同一新粉批下完成烧结验证。
+      1. <strong>主次排序与先大后小原则</strong>：极差 R 反映设定档位跨度内的影响力大小，不能脱离参数设定范围谈排名；预算有限时优先固定次要因素，对主效应排前两名的因素做 2×2 交互拆分。<br />
+      2. <strong>避免误判真优胜点</strong>：2×2 补充试验找到全部组合中最高的 <strong>60% 固含量 + 1.5% PVA + 1.0% PEG + 200 ℃（57.95%）</strong>；同时 GR-007（60% / 1.0% / 1.5% / 200 ℃）3 批复验均值 <strong>57.73%</strong>（57.81 / 57.65 / 57.72%），证实劣化并非 60% 固含量量本身所致，而是60% 固含量量、1.5% PVA 与 1.5% PEG 组合的强负交互。<br />
+      3. <strong>跨原料粉体批次核对</strong>：补充试验使用了新原料粉体批次（PA-R02），下一步应将优胜组合、GR-007 与稳妥对照放在同一新原料粉体批次下完成烧结验证。
     </div>
     <div style="margin-top:28px; padding-top:14px; border-top:1px solid var(--border); display:flex; flex-wrap:wrap; gap:16px; font-size:14px;"><span><a href="../../index.html">← 返回课程首页</a></span><span><a href="../handbook.html">速查手册与 8 项自检</a></span><span><a href="case02_supplier_qc.html">上一实战：实战二｜供应商造粒评估</a></span><span><a href="case03b_splitplot_anova.html">下一实战：实战三（下）｜烧结裂区分析</a></span></div>
   </div>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>材料研发中的数据处理与分析｜开源互动课程</title>
+  <title>材料研发中的数据处理与分析｜开源课程</title>
   <style>
     :root {
       --background: #ffffff;
@@ -36,147 +36,100 @@
       letter-spacing: 0.02em;
       font-variant-numeric: tabular-nums;
     }
-    .sticky-nav {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: var(--background);
+    .course-bar {
+      background: color-mix(in srgb, var(--primary) 6%, var(--background));
       border-bottom: 1px solid var(--border);
-      padding: 10px 20px;
+      padding: 6px 16px;
+      font-size: 13px;
+      line-height: 1.6;
     }
-    .sticky-nav-inner {
+    .course-bar-inner {
       max-width: 960px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      gap: 6px 12px;
     }
-    .nav-title {
-      font-weight: 700;
-      color: var(--foreground);
-      font-size: 15px;
-    }
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      font-size: 14px;
-    }
-    .nav-links a {
+    .course-bar a {
       color: var(--primary);
       text-decoration: none;
+      white-space: nowrap;
     }
-    .nav-links a:hover {
-      text-decoration: underline;
+    .course-bar a:hover { text-decoration: underline; }
+    .course-bar a.active-doc {
+      color: var(--foreground);
+      font-weight: 700;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 1px;
     }
+    .course-bar .bar-sep { color: var(--border); user-select: none; }
     .page-wrap {
       max-width: 960px;
       margin: 0 auto;
       padding: 28px 20px 0;
     }
-    h1, h2, h3, strong {
-      color: var(--foreground);
-    }
-    p {
-      margin: 0 0 12px 0;
-    }
+    h1, h2, h3, strong { color: var(--foreground); }
+    p { margin: 0 0 12px 0; }
     .hero-title {
       font-size: 26px;
       font-weight: 700;
       line-height: 1.4;
       margin: 0 0 8px 0;
     }
-    .hero-kw {
-      margin: 6px 0 12px;
-      padding: 8px 14px;
-      border-left: 3px solid var(--primary);
-      background: color-mix(in srgb, var(--primary) 7%, transparent);
-      font-size: 14.5px;
-      color: var(--foreground);
-    }
     .hero-sub {
       font-size: 14.5px;
       color: var(--muted-foreground);
-      margin: 0 0 22px 0;
+      margin: 0 0 14px 0;
+    }
+    .synthetic-notice {
+      margin: 10px 0 18px;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-left: 3px solid #b54708;
+      border-radius: 3px;
+      font-size: 13.8px;
+      line-height: 1.7;
+      color: var(--foreground);
+      background: color-mix(in srgb, #b54708 7%, var(--background));
     }
     .sub-heading {
       font-size: 18px;
       font-weight: 700;
       line-height: 1.5;
-      margin: 30px 0 12px 0;
+      margin: 28px 0 12px 0;
       padding-left: 10px;
       border-left: 3px solid var(--primary);
-      scroll-margin-top: 64px;
-    }
-    .entry-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 14px;
-      margin: 0 0 18px 0;
-    }
-    .entry-card {
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--primary);
-      border-radius: 3px;
-      padding: 14px 16px;
-      background: var(--background);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .entry-card h3 {
-      font-size: 16px;
-      margin: 0 0 6px 0;
-    }
-    .entry-card p {
-      font-size: 14px;
-      margin: 0;
+      scroll-margin-top: 24px;
     }
     .btn-row {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 4px;
+      margin: 10px 0 18px;
     }
     .btn {
       display: inline-block;
-      padding: 6px 12px;
+      padding: 6px 14px;
       border: 1px solid var(--primary);
       border-radius: 3px;
       color: var(--primary);
       text-decoration: none;
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 700;
     }
-    .btn:hover {
-      background: color-mix(in srgb, var(--primary) 10%, transparent);
-    }
-    .btn-primary {
-      background: var(--primary);
-      color: #ffffff;
-    }
-    .btn-primary:hover {
-      background: color-mix(in srgb, var(--primary) 88%, #000000);
-    }
-    .key-claim {
-      font-weight: 700;
-      color: var(--foreground);
-      background: color-mix(in srgb, var(--primary) 11%, transparent);
-      padding: 1px 6px;
-      border-radius: 3px;
-    }
-    .info-box {
+    .btn:hover { background: color-mix(in srgb, var(--primary) 10%, transparent); }
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    .btn-primary:hover { background: color-mix(in srgb, var(--primary) 88%, #000000); }
+    .start-box {
       border: 1px solid var(--border);
       border-left: 3px solid var(--primary);
       border-radius: 3px;
       padding: 12px 16px;
-      margin: 0 0 16px 0;
-      background: var(--background);
+      margin: 0 0 18px;
       font-size: 14.5px;
     }
+    .start-box p:last-child { margin-bottom: 0; }
     .tbl-title {
       font-size: 15px;
       font-weight: 700;
@@ -184,11 +137,7 @@
       margin: 14px 0 6px;
       text-align: center;
     }
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      margin: 0 0 18px;
-    }
+    .table-wrap { width: 100%; overflow-x: auto; margin: 0 0 18px; }
     table.pure-table {
       width: 100%;
       border-collapse: collapse;
@@ -210,18 +159,29 @@
       border-bottom: 1.5px solid var(--foreground);
       text-align: center;
     }
-    table.pure-table td.center-cell {
-      text-align: center;
-      white-space: nowrap;
+    table.pure-table td.center-cell { text-align: center; white-space: nowrap; }
+    table.pure-table a { color: var(--primary); text-decoration: none; font-weight: 700; }
+    table.pure-table a:hover { text-decoration: underline; }
+    .case-card {
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--primary);
+      border-radius: 3px;
+      padding: 12px 16px;
+      margin: 0 0 12px 0;
     }
-    table.pure-table a {
-      color: var(--primary);
-      text-decoration: none;
-      font-weight: 700;
+    .case-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
     }
-    table.pure-table a:hover {
-      text-decoration: underline;
-    }
+    .case-head h3 { font-size: 15.5px; margin: 0; }
+    .case-head a { color: var(--primary); text-decoration: none; font-size: 14px; font-weight: 700; }
+    .case-head a:hover { text-decoration: underline; }
+    .case-card p { font-size: 14px; margin: 0 0 6px 0; }
+    .case-card p:last-child { margin-bottom: 0; }
     code {
       font-family: Consolas, "Courier New", monospace;
       font-size: 13px;
@@ -236,271 +196,169 @@
       padding-top: 14px;
       border-top: 1px solid var(--border);
     }
-
-    .course-bar {
-      background: color-mix(in srgb, var(--primary) 6%, var(--background));
-      border-bottom: 1px solid var(--border);
-      padding: 6px 16px;
-      font-size: 13px;
-      line-height: 1.6;
-    }
-    .course-bar-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px 12px;
-    }
-    .course-bar a {
-      color: var(--primary);
-      text-decoration: none;
-      white-space: nowrap;
-    }
-    .course-bar a:hover {
-      text-decoration: underline;
-    }
-    .course-bar a.active-doc {
-      color: var(--foreground);
-      font-weight: 700;
-      border-bottom: 2px solid var(--primary);
-      padding-bottom: 1px;
-    }
-    .course-bar .bar-sep {
-      color: var(--border);
-      user-select: none;
-    }
   </style>
 </head>
 <body>
   <div class="course-bar" aria-label="课程文件快速切换">
     <div class="course-bar-inner">
-      <a href="index.html" data-doc-key="home" class="active-doc">首页</a> <span class="bar-sep">|</span> <a href="all_in_one_reader.html" data-doc-key="aio">合集单页版</a> <span class="bar-sep">|</span> <a href="docs/handbook.html" data-doc-key="hb">速查手册</a> <span class="bar-sep">|</span> <a href="docs/textbook.html" data-doc-key="tb">全书 9 章精讲</a> <span class="bar-sep">|</span> <a href="docs/cases/case01_formulation_pairing.html" data-doc-key="s1">实战一·配方</a> <span class="bar-sep">|</span> <a href="docs/cases/case02_supplier_qc.html" data-doc-key="s2">实战二·造粒</a> <span class="bar-sep">|</span> <a href="docs/cases/case03a_orthogonal_doe.html" data-doc-key="s3a">实战三上·正交</a> <span class="bar-sep">|</span> <a href="docs/cases/case03b_splitplot_anova.html" data-doc-key="s3b">实战三下·裂区</a> <span class="bar-sep">|</span> <a href="docs/cases/case04_process_window.html" data-doc-key="s4">实战四·窗口</a> <span class="bar-sep">|</span> <a href="docs/cases/case05_trial_ml_audit.html" data-doc-key="s5">实战五·试产</a> <span class="bar-sep">|</span> <a href="docs/cases/case06_bayesian_opt.html" data-doc-key="s6">实战六·优化</a>
+      <a href="index.html" data-doc-key="home" class="active-doc">首页</a> <span class="bar-sep">|</span> <a href="all_in_one_reader.html" data-doc-key="aio">合集单页版</a> <span class="bar-sep">|</span> <a href="docs/handbook.html" data-doc-key="hb">速查手册</a> <span class="bar-sep">|</span> <a href="docs/textbook.html" data-doc-key="tb">全书 9 章精讲</a> <span class="bar-sep">|</span> <a href="docs/cases/case01_formulation_pairing.html" data-doc-key="s1">实战一·配方</a> <span class="bar-sep">|</span> <a href="docs/cases/case02_supplier_qc.html" data-doc-key="s2">实战二·造粒</a> <span class="bar-sep">|</span> <a href="docs/cases/case03a_orthogonal_doe.html" data-doc-key="s3a">实战三（上）·正交</a> <span class="bar-sep">|</span> <a href="docs/cases/case03b_splitplot_anova.html" data-doc-key="s3b">实战三（下）·裂区</a> <span class="bar-sep">|</span> <a href="docs/cases/case04_process_window.html" data-doc-key="s4">实战四·窗口</a> <span class="bar-sep">|</span> <a href="docs/cases/case05_trial_ml_audit.html" data-doc-key="s5">实战五·试产</a> <span class="bar-sep">|</span> <a href="docs/cases/case06_bayesian_opt.html" data-doc-key="s6">实战六·优化</a>
     </div>
   </div>
-  <nav class="sticky-nav" aria-label="课程总导航">
-    <div class="sticky-nav-inner">
-      <div class="nav-title">材料研发中的数据处理与分析｜开源互动课程</div>
-      <div class="nav-links">
-        <a href="#start">学习入口</a>
-        <a href="#ai-guide">配 AI 交互学</a>
-        <a href="#cases">6 大实战案例</a>
-        <a href="#chapters">全书 9 章地图</a>
-        <a href="docs/handbook.html">速查手册</a>
-      </div>
-    </div>
-  </nav>
 
   <main class="page-wrap">
     <h1 class="hero-title">材料研发中的数据处理与分析</h1>
-    <p class="hero-kw"><strong>面向人群：</strong>材料与陶瓷研发工程师、实验工艺人员、材料专业研究生 ｜ <strong>内容构成：</strong>全书 4 阶段 9 章 37 节知识精讲 ＋ 6 套氧化铝陶瓷全流程实战数据与精解 ＋ 通用 AI 交互教练规则</p>
-    <p class="hero-sub">全套网页支持本地浏览器离线直开且任意页面顶部均可一键互跳；如需在单窗口内免切换文件通读全部 9 份网页，可直接打开 <a href="all_in_one_reader.html" style="color:var(--primary);font-weight:700;">合集单页版（all_in_one_reader.html）</a>。</p>
+    <p class="hero-sub">面向材料与工艺研发工程师、材料专业研究生的开源课程：包含 4 阶段 9 章教材、6 个氧化铝陶瓷研发仿真实例、方法选型与 AI 自检手册。</p>
 
-    <h2 id="start" class="sub-heading">一、自由选择学习入口（先学知识点或先做案例均可）</h2>
+    <div class="synthetic-notice"><strong>数据声明：</strong>本课程配套的全部案例数据（含配方比例、供应商检测数据、烧结曲线与 120 炉试产记录）均为<strong>虚构编造的仿真教学数据</strong>，并非真实实验室或工厂实测结果，不可用于指导实际配方或生产工艺。教材正文中除文末明确标注文献出处 [1]–[3] 的少数举例数值外，其余示例数据同样均为教学虚构设定。</div>
 
-    <div class="entry-grid">
-      <div class="entry-card">
-        <div>
-          <h3>路线 A：先学知识点，再做案例</h3>
-          <p>按 4 阶段 9 章顺序系统打通实验数据结构、统计推断、试验设计（DOE）、工艺窗口、模型验收与贝叶斯优化，每节含原理图解与参考练习。</p>
-        </div>
-        <div class="btn-row">
-          <a class="btn btn-primary" href="docs/textbook.html">打开全书 9 章知识精讲</a>
-          <a class="btn" href="docs/handbook.html">速查手册与 AI 8 项自检</a>
-        </div>
-      </div>
-
-      <div class="entry-card">
-        <div>
-          <h3>路线 B：先做实战案例，按需反查知识点</h3>
-          <p>围绕真实氧化铝陶瓷研发数据（造粒、配方、烧结响应面、120 炉试产表与小样本优化），先自主思考分析思路或与 AI 对练，再核对完整推导与公式。</p>
-        </div>
-        <div class="btn-row">
-          <a class="btn btn-primary" href="#cases">查看 6 大实战案例</a>
-          <a class="btn" href="docs/cases/case01_formulation_pairing.html">直接进入实战一</a>
-        </div>
-      </div>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="all_in_one_reader.html">打开合集单页版（左侧目录看全套）</a>
+      <a class="btn" href="docs/textbook.html">阅读全书 9 章精讲</a>
+      <a class="btn" href="docs/handbook.html">查看方法选型与 AI 自检手册</a>
     </div>
 
-    <h2 id="ai-guide" class="sub-heading">二、如何像 1 对 1 私教一样配合 AI 交互学习（不限工具）</h2>
+    <h2 id="start" class="sub-heading">一、怎么开始学</h2>
+    <div class="start-box">
+      <p><strong>直接阅读</strong>：先学习知识点或先阅读实例均可。点击上方「合集单页版」可在单窗口左侧目录自由切换全部 9 章教材、速查手册与 6 个实例。</p>
+      <p><strong>配合 AI 边学边问</strong>：使用支持打开本地文件夹的 AI 工具（Cursor、Claude Code、Codex、Antigravity 等）打开本课程目录后，直接输入「讲第 2.2 节」或「开始实战一」即可；使用网页聊天 AI（ChatGPT、Claude、Gemini、DeepSeek、Kimi 等）时，将根目录 <code>AI_TUTOR_PROMPT.md</code> 全文发给 AI 后提问并按提示上传对应数据即可。</p>
+    </div>
 
-    <p>仓库内置 <span class="key-claim">AI_TUTOR_PROMPT.md</span>（通用提示词）与 <span class="key-claim">AGENTS.md</span>（代码型 AI 自动加载规则），使任意 AI 遵循统一交互规范：不提前剧透答案、按问题倒推（PBL）分步引导、先点评你的思路再运行核验，并强制执行 8 项数据分析自检清单。</p>
-
-    <div class="tbl-title">表 1　两类常见 AI 工具的 3 步上手方式</div>
+    <h2 id="framework" class="sub-heading">二、知识框架（4 阶段 9 章）</h2>
+    <div class="tbl-title">表 1　课程知识框架与对应工程问题</div>
     <div class="table-wrap">
       <table class="pure-table">
         <colgroup>
-          <col style="width: 24%;" /><col style="width: 38%;" /><col style="width: 38%;" />
+          <col style="width: 15%;" /><col style="width: 21%;" /><col style="width: 36%;" /><col style="width: 28%;" />
         </colgroup>
         <thead>
           <tr>
-            <th>使用方式</th>
-            <th>适用工具</th>
-            <th>3 步操作方法</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>方式 1：网页版聊天 AI</strong><br />（最简单，零安装）</td>
-            <td>ChatGPT、Claude、Gemini、DeepSeek、Kimi、豆包等任意支持上传文件的对话 AI</td>
-            <td>1. 复制根目录 <code>AI_TUTOR_PROMPT.md</code> 全文发给 AI，建立教练模式；<br />2. 学知识时直接说「带我学第 X.Y 节」或粘贴网页段落提问；做实战时上传 <code>data/student_data/</code> 对应 CSV 并说「开始实战 X」；<br />3. 做完一步后，打开下方对应实战精解核对公式与图表。</td>
-          </tr>
-          <tr>
-            <td><strong>方式 2：本地代码型 AI 工具</strong><br />（自动读表＋跑 Python）</td>
-            <td>Cursor、Claude Code、Codex、Antigravity、Windsurf、VS Code + AI 插件等</td>
-            <td>1. 下载并解压本仓库，用 AI 工具打开项目文件夹（工具会自动读取根目录 <code>AGENTS.md</code>）；<br />2. 直接发一句「开始实战一」或「讲清楚 6.4 裂区设计的两级误差项」；<br />3. AI 会按步骤只读取当前允许公开的数据、自动运行 Python 复算并分步解锁后续验证表。</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="info-box">
-      <strong>数据目录分工</strong>：<code>data/student_data/</code> 仅存放各实战开局可见的原始数据（交给 AI 练手时只传该目录，避免提前剧透）；<code>data/reference_answers/</code> 存放后续补烧验证表与核验基准，供做完前序思考后分步解锁或自学对照；<code>scripts/generate_and_verify_data.py</code> 支持一键复现全部仿真 CSV 与核对结果。
-    </div>
-
-    <h2 id="cases" class="sub-heading">三、6 大氧化铝陶瓷全流程实战案例</h2>
-
-    <div class="tbl-title">表 2　六大实战案例、原始数据与精解网页直达</div>
-    <div class="table-wrap">
-      <table class="pure-table">
-        <colgroup>
-          <col style="width: 14%;" /><col style="width: 24%;" /><col style="width: 30%;" /><col style="width: 18%;" /><col style="width: 14%;" />
-        </colgroup>
-        <thead>
-          <tr>
-            <th>实战轮次</th>
-            <th>核心工程问题</th>
-            <th>覆盖知识点关键词</th>
-            <th>对应原始数据</th>
-            <th>精解网页</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="center-cell"><strong>实战一</strong><br />配方初筛</td>
-            <td>新配方强度是否高于旧配方，能否进入下一轮</td>
-            <td>两级波动拆解、同炉配对 t 检验与 95% CI、炉位对称剥离、逐炉剔除敏感性、单件四项规格核查</td>
-            <td><code>03a_case01_formulation_pairing.csv</code><br />(4 炉 24 根)</td>
-            <td class="center-cell"><a href="docs/cases/case01_formulation_pairing.html">进入精解</a></td>
-          </tr>
-          <tr>
-            <td class="center-cell"><strong>实战二</strong><br />造粒评估</td>
-            <td>三家氧化铝粉体供应商如何定主供与备选</td>
-            <td>测次—袋—批三级汇总、伪重复防线、缺失/左删失/异常低值敏感性、SD 与 SE 辨析、小样本 t 临界值</td>
-            <td><code>01_granulation_batches.csv</code><br />(1B_Supplier_Lot_QC)</td>
-            <td class="center-cell"><a href="docs/cases/case02_supplier_qc.html">进入精解</a></td>
-          </tr>
-          <tr>
-            <td class="center-cell"><strong>实战三（上）</strong><br />正交初筛</td>
-            <td>4 因素 3 水平喷雾造粒如何用 9 锅排主次并拆交互</td>
-            <td>L₉(3⁴) 正交表极差排序、饱和设计误差自由度为 0、混叠边界、未实测最优复验、2×2 补格量化交互</td>
-            <td><code>01_granulation_batches.csv</code><br />(1A_L9_Screen)</td>
-            <td class="center-cell"><a href="docs/cases/case03a_orthogonal_doe.html">进入精解</a></td>
-          </tr>
-          <tr>
-            <td class="center-cell"><strong>实战三（下）</strong><br />烧结裂区</td>
-            <td>整炉改温度、炉内并排 4 配方如何正确做方差分析</td>
-            <td>裂区方差分析（Split-Plot ANOVA）、整区炉间误差与裂区炉内残差、F 值判据、多指标配方定型</td>
-            <td><code>03_rd_sintering_specimens.csv</code><br />(2B_SplitPlot)</td>
-            <td class="center-cell"><a href="docs/cases/case03b_splitplot_anova.html">进入精解</a></td>
-          </tr>
-          <tr>
-            <td class="center-cell"><strong>实战四</strong><br />工艺窗口</td>
-            <td>锁定主力配方后如何确定多指标稳健烧结窗口并确认</td>
-            <td>面心二次响应面（CCF）、R² 与调整 R²、双纵轴多指标叠加图（含双 95% 预测带）、中介变量混淆规避、跨批边界确认</td>
-            <td><code>03_rd_sintering_specimens.csv</code><br />(2C_RSM_CCF)</td>
-            <td class="center-cell"><a href="docs/cases/case04_process_window.html">进入精解</a></td>
-          </tr>
-          <tr>
-            <td class="center-cell"><strong>实战五</strong><br />试产排障</td>
-            <td>如何验收 120 炉预警模型并查实连续 4 炉降强真因</td>
-            <td>均值/线性/树模型对比、RMSE、整炉隔离与前向时间切分、输入越界核查、树路径与 SHAP 边界、2×2 裂区差中差（DiD）</td>
-            <td><code>05_trial_production_120runs.csv</code></td>
-            <td class="center-cell"><a href="docs/cases/case05_trial_ml_audit.html">进入精解</a></td>
-          </tr>
-          <tr>
-            <td class="center-cell"><strong>实战六</strong><br />贝叶斯优化</td>
-            <td>仅 4 个点起步，如何在排炉受限下优化并探索降温下界</td>
-            <td>贝叶斯定理与高斯过程回归（GPR）、带约束期望改进（cEI）、虚拟填充轮后清零、主动学习分步降温、独立复烧确认</td>
-            <td><code>04_bo_round1_visible.csv</code><br /><code>04_bo_round1_config.json</code></td>
-            <td class="center-cell"><a href="docs/cases/case06_bayesian_opt.html">进入精解</a></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h2 id="chapters" class="sub-heading">四、全书 4 阶段 9 章知识点直达地图</h2>
-
-    <div class="tbl-title">表 3　九章 37 节知识体系与配套实战对应关系</div>
-    <div class="table-wrap">
-      <table class="pure-table">
-        <colgroup>
-          <col style="width: 16%;" /><col style="width: 22%;" /><col style="width: 44%;" /><col style="width: 18%;" />
-        </colgroup>
-        <thead>
-          <tr>
-            <th>学习阶段</th>
-            <th>章节入口</th>
-            <th>包含小节</th>
-            <th>配套实战</th>
+            <th>阶段</th>
+            <th>章节</th>
+            <th>核心知识点</th>
+            <th>解决什么问题</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td rowspan="3" class="center-cell"><strong>第一阶段</strong><br />理解数据</td>
             <td><a href="docs/textbook.html#ch-1">第 1 章 数据分析全景</a></td>
-            <td>1.1 知识地图 · 1.2 确定比较对象 · 1.3 解释与预测 · 1.4 方法选择与审核</td>
-            <td>全局前置</td>
+            <td>比较对象、条件效应与边际效应、解释与预测的区别、四层审核法</td>
+            <td>先定清要比较什么，避免分析方向出错</td>
           </tr>
           <tr>
             <td><a href="docs/textbook.html#ch-2">第 2 章 数据的产生</a></td>
-            <td>2.1 变量与层次 · 2.2 试验单位与独立重复 · 2.3 抽样与测量误差 · 2.4 批次可比性</td>
-            <td>实战一、实战二</td>
+            <td>变量层次、试验单位与独立重复、测量误差、批次可比性与公共参照</td>
+            <td>分清独立炉次与同炉多根试条，避免把重复测量当成独立样本</td>
           </tr>
           <tr>
             <td><a href="docs/textbook.html#ch-3">第 3 章 探索性分析</a></td>
-            <td>3.1 分布与离散 · 3.2 数据整理与矩阵 · 3.3 分组比较 · 3.4 趋势与热力图 · 3.5 缺失与异常</td>
-            <td>实战一、实战二</td>
+            <td>分布形态与离散度、明细表与矩阵整理、分组比较、缺失与异常值敏感性分析</td>
+            <td>建模之前理顺数据结构，规范处理缺失、删失与异常低值</td>
           </tr>
           <tr>
             <td rowspan="2" class="center-cell"><strong>第二阶段</strong><br />分析差异</td>
             <td><a href="docs/textbook.html#ch-4">第 4 章 统计推断</a></td>
-            <td>4.1 抽样与概率 · 4.2 标准误与置信区间 · 4.3 假设检验与效应量 · 4.4 小样本配对比较</td>
-            <td>实战一、实战二</td>
+            <td>抽样分布、标准差与标准误的区别、置信区间、假设检验与效应量、同炉配对比较</td>
+            <td>判断配方或工艺差异是真实效果还是随机波动，抵消炉间漂移</td>
           </tr>
           <tr>
             <td><a href="docs/textbook.html#ch-5">第 5 章 因素效应与回归</a></td>
-            <td>5.1 主效应与交互 · 5.2 方差分析 · 5.3 相关回归与残差 · 5.4 混杂因素与因果</td>
-            <td>实战三、实战四</td>
+            <td>主效应与交互作用、方差分析、线性回归与残差诊断、混杂因素与中介变量</td>
+            <td>拆开多因素影响，避免把烧结后的中间结果放入原因方程</td>
           </tr>
           <tr>
             <td rowspan="2" class="center-cell"><strong>第三阶段</strong><br />试验设计与优化</td>
             <td><a href="docs/textbook.html#ch-6">第 6 章 试验设计</a></td>
-            <td>6.1 对照区组随机化 · 6.2 析因与正交 · 6.3 混料设计与配比 · 6.4 裂区设计</td>
-            <td>实战三（上/下）</td>
+            <td>对照、区组与随机化、全析因与正交设计、混料设计、裂区设计</td>
+            <td>用较少炉次安排对照试验，并按正确误差层级检验整炉与炉内因素</td>
           </tr>
           <tr>
             <td><a href="docs/textbook.html#ch-7">第 7 章 工艺窗口</a></td>
-            <td>7.1 响应面与曲率 · 7.2 多目标可行域 · 7.3 稳健设计 · 7.4 边界估计与确认试验</td>
-            <td>实战四</td>
+            <td>二次响应面法、多目标可行域叠加、稳健设计、保守工艺边界与独立确认试验</td>
+            <td>找到多项性能同时达标、且对炉内温差不敏感的烧结温度与时间窗口</td>
           </tr>
           <tr>
-            <td rowspan="2" class="center-cell"><strong>第四阶段</strong><br />预测与试验优化</td>
+            <td rowspan="2" class="center-cell"><strong>第四阶段</strong><br />预测与序贯优化</td>
             <td><a href="docs/textbook.html#ch-8">第 8 章 预测模型与验证</a></td>
-            <td>8.1 线性与树模型 · 8.2 高斯过程回归 · 8.3 分组交叉验证与防泄漏 · 8.4 模型解释与外推</td>
-            <td>实战五、实战六</td>
+            <td>线性回归、树模型、高斯过程回归、按炉次与时间切分验证、模型解释与外推风险</td>
+            <td>验收 AI 给出的预测模型，识破数据泄漏与历史未见工况下的外推失效</td>
           </tr>
           <tr>
             <td><a href="docs/textbook.html#ch-9">第 9 章 序贯与贝叶斯优化</a></td>
-            <td>9.1 序贯试验设计 · 9.2 贝叶斯更新与优化 · 9.3 约束批量优化 · 9.4 主动学习与可行域</td>
-            <td>实战六</td>
+            <td>序贯试验设计、贝叶斯定理与更新、带约束批量优化、主动学习探测可行域边界</td>
+            <td>仅凭极少初始试验点边烧边选下一炉，并用最少炉次测清降温边界</td>
           </tr>
         </tbody>
       </table>
     </div>
 
+    <h2 id="cases" class="sub-heading">三、6 个氧化铝陶瓷研发实例</h2>
+
+    <div class="case-card">
+      <div class="case-head">
+        <h3>实例一：新旧配方同炉对比与单件规格核查</h3>
+        <a href="docs/cases/case01_formulation_pairing.html">查看完整分析 →</a>
+      </div>
+      <p><strong>场景：</strong>新旧两个配方在 4 炉中同炉烧结，炉间波动高达 50 MPa，需要判断新配方抗弯强度是否确实更高，以及能否进入下一轮。</p>
+      <p><strong>方法与重点：</strong>先在每炉内部相减抵消炉间漂移，再以 4 个独立炉差计算配对 95% 置信区间；同步剥离炉膛前后排温差，并核查单根试条的四项规格，避免整炉均值达标掩盖单根线收缩率超标。</p>
+    </div>
+
+    <div class="case-card">
+      <div class="case-head">
+        <h3>实例二：三家氧化铝粉体供应商来料评估</h3>
+        <a href="docs/cases/case02_supplier_qc.html">查看完整分析 →</a>
+      </div>
+      <p><strong>场景：</strong>三家粉体供应商各抽取 3 批原料、每批 2 袋、每袋测 2 次，表中夹杂空白缺失、低于检出限（&lt;0.10）和单点异常低值，需要选定主要供应商与备选供应商。</p>
+      <p><strong>方法与重点：</strong>严格按「测次 → 袋均值 → 批均值」三级汇总，以每家 3 个独立批次计算置信区间；展示把 12 行测量值直接当独立样本会如何反转供应商结论，并辨析标准差（SD）与标准误（SE）。</p>
+    </div>
+
+    <div class="case-card">
+      <div class="case-head">
+        <h3>实例三（上）：喷雾造粒正交初筛与 2×2 交互拆分</h3>
+        <a href="docs/cases/case03a_orthogonal_doe.html">查看完整分析 →</a>
+      </div>
+      <p><strong>场景：</strong>喷雾造粒有 4 个参数、各 3 档（共 81 种组合），先用 9 锅正交试验筛选主要因素，再对前两名主要因素补做 2×2 试验定量拆分交互作用。</p>
+      <p><strong>方法与重点：</strong>识别饱和正交表误差自由度为 0 时不得计算 p 值与置信区间，核对理论最优组合是否实测，并通过 2×2 试验测出负交互效应。</p>
+    </div>
+
+    <div class="case-card">
+      <div class="case-head">
+        <h3>实例三（下）：烧结「温度 × 配方」裂区方差分析</h3>
+        <a href="docs/cases/case03b_splitplot_anova.html">查看完整分析 →</a>
+      </div>
+      <p><strong>场景：</strong>每炉只能设定 1 个烧结温度，炉内同时摆放 4 个配方（裂区结构），需要分别检验温度、配方与交互效应，锁定主力配方。</p>
+      <p><strong>方法与重点：</strong>区分两级误差分母——整炉温度用同温度炉间误差检验，炉内配方用炉内残差检验，避免误用小误差分母导致整炉因素 F 值偏高。</p>
+    </div>
+
+    <div class="case-card">
+      <div class="case-head">
+        <h3>实例四：锁定主力配方后确定烧结工艺窗口</h3>
+        <a href="docs/cases/case04_process_window.html">查看完整分析 →</a>
+      </div>
+      <p><strong>场景：</strong>对主力配方在 1515–1595 ℃ 和保温 1–3 h 范围内做 11 炉响应面试验（另附 1 炉历史过烧开裂记录），需要确定强度、密度、收缩率同时达标的窗口并设计 4 炉独立确认试验。</p>
+      <p><strong>方法与重点：</strong>将烧结前可控参数与烧结后性能严格分开，避免把烧结后相对密度放进强度方程导致系数符号反转；用二次响应面与双纵轴多指标叠加图（含 95% 预测带）划定保守窗口，并设计覆盖中心重复、换新原料批与上下边界的独立确认炉。</p>
+    </div>
+
+    <div class="case-card">
+      <div class="case-head">
+        <h3>实例五：120 炉试产预警模型验收与连续 4 炉强度下降排查</h3>
+        <a href="docs/cases/case05_trial_ml_audit.html">查看完整分析 →</a>
+      </div>
+      <p><strong>场景：</strong>试产台账共 120 炉（360 根试条），需要建立出炉后、测试强度前的预警模型，同时查明后期连续 4 炉抗弯强度大幅下降的根本原因。</p>
+      <p><strong>方法与重点：</strong>对比按 360 行随机切分造成的同炉数据泄漏、整炉留出与按生产顺序前向时间切分，结合基线对比与输入越界人工核查决定能否上线；明确决策树路径分解与 SHAP 仅用于缩小排查范围，最后通过 2×2 裂区对照试验定量拆解粗粉与高露点的负交互作用。</p>
+    </div>
+
+    <div class="case-card">
+      <div class="case-head">
+        <h3>实例六：仅 4 个点起步的约束贝叶斯优化与降温边界验证</h3>
+        <a href="docs/cases/case06_bayesian_opt.html">查看完整分析 →</a>
+      </div>
+      <p><strong>场景：</strong>同时调节烧结温度、MgO 与 SiO₂ 含量（175 个候选组合），每轮最多烧 2 炉、共 4 个组合，首轮仅 4 个实测点，需要先找到高强度达标配方，再验证能否进一步降低烧结温度。</p>
+      <p><strong>方法与重点：</strong>从贝叶斯定理出发推导高斯过程回归（GPR）的后验均值与标准差，结合带约束期望改进（cEI）和批量虚拟填充选点，加入防过烧约束并在实测后清除虚拟点；达标后切换为主动学习分步探测降温下界，最后进行独立重复烧结确认。</p>
+    </div>
+
     <p class="foot-note">
-      开源说明：本课程基于 MIT License 开源共享，所有实战数据均由 <code>scripts/generate_and_verify_data.py</code> 生成（不含真实工厂保密配方与个人信息），可直接用于自学、教学或本地复现。
+      开源协议：MIT License。全部数据由可控随机种子的教学仿真脚本生成，不含真实实验或工厂数据。
     </p>
   </main>
 </body>

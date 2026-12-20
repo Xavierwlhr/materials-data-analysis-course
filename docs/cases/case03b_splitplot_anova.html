@@ -228,12 +228,24 @@
       color: var(--border);
       user-select: none;
     }
+
+    .synthetic-notice {
+      margin: 10px 0 16px;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-left: 3px solid #b54708;
+      border-radius: 3px;
+      font-size: 13.8px;
+      line-height: 1.7;
+      color: var(--foreground);
+      background: color-mix(in srgb, #b54708 7%, var(--background));
+    }
   </style>
 </head>
 <body>
   <div class="course-bar" aria-label="课程文件快速切换">
     <div class="course-bar-inner">
-      <a href="../../index.html" data-doc-key="home">首页</a> <span class="bar-sep">|</span> <a href="../../all_in_one_reader.html" data-doc-key="aio">合集单页版</a> <span class="bar-sep">|</span> <a href="../../docs/handbook.html" data-doc-key="hb">速查手册</a> <span class="bar-sep">|</span> <a href="../../docs/textbook.html" data-doc-key="tb">全书 9 章精讲</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case01_formulation_pairing.html" data-doc-key="s1">实战一·配方</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case02_supplier_qc.html" data-doc-key="s2">实战二·造粒</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case03a_orthogonal_doe.html" data-doc-key="s3a">实战三上·正交</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case03b_splitplot_anova.html" data-doc-key="s3b" class="active-doc">实战三下·裂区</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case04_process_window.html" data-doc-key="s4">实战四·窗口</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case05_trial_ml_audit.html" data-doc-key="s5">实战五·试产</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case06_bayesian_opt.html" data-doc-key="s6">实战六·优化</a>
+      <a href="../../index.html" data-doc-key="home">首页</a> <span class="bar-sep">|</span> <a href="../../all_in_one_reader.html" data-doc-key="aio">合集单页版</a> <span class="bar-sep">|</span> <a href="../../docs/handbook.html" data-doc-key="hb">速查手册</a> <span class="bar-sep">|</span> <a href="../../docs/textbook.html" data-doc-key="tb">全书 9 章精讲</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case01_formulation_pairing.html" data-doc-key="s1">实战一·配方</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case02_supplier_qc.html" data-doc-key="s2">实战二·造粒</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case03a_orthogonal_doe.html" data-doc-key="s3a">实战三（上）·正交</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case03b_splitplot_anova.html" data-doc-key="s3b" class="active-doc">实战三（下）·裂区</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case04_process_window.html" data-doc-key="s4">实战四·窗口</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case05_trial_ml_audit.html" data-doc-key="s5">实战五·试产</a> <span class="bar-sep">|</span> <a href="../../docs/cases/case06_bayesian_opt.html" data-doc-key="s6">实战六·优化</a>
     </div>
   </div>
   <nav class="sticky-nav">
@@ -245,18 +257,20 @@
       <a href="#scenario">试验背景</a>
       <a href="#raw-data">4 炉实测表</a>
       <a href="#split-result">裂区分析（表 2）</a>
-      <a href="#temp-recipe">分配方对比（表 3）</a>
+      <a href="#temp-recipe">各配方对比（表 3）</a>
     </div>
   </nav>
 
   <div class="container">
     <h1>实战三（下）｜烧结「温度 × 配方」裂区试验与两级误差项</h1>
-    <p class="kw-subtitle"><strong>核心知识点：</strong>裂区设计（Split-Plot） ｜ 整区炉间误差与裂区炉内残差 ｜ 方差分析均方 MS 与 F 值判据 ｜ 强交互下拆分配方分析</p>
-    <p class="subtitle">实战精解：配套原始数据为 <code>data/student_data/03_rd_sintering_specimens.csv</code>（筛选 <code>2B_SplitPlot</code>）及配方主表 <code>02_formulations_master.csv</code>。</p>
+    <p class="kw-subtitle"><strong>核心知识点：</strong>裂区设计（Split-Plot） ｜ 整区炉间误差与裂区炉内残差 ｜ 方差分析均方 MS 与 F 值判据 ｜ 强交互下各配方分别分析</p>
+    <p class="subtitle">案例解析：配套原始数据为 <code>data/student_data/03_rd_sintering_specimens.csv</code>（筛选 <code>2B_SplitPlot</code>）及配方主表 <code>02_formulations_master.csv</code>。</p>
+    <div class="synthetic-notice"><strong>数据声明：</strong>本实战中的全部配方配比、供应商数据、工艺参数、烧结曲线与测试数值均为<strong>虚构编造的仿真教学数据</strong>（由脚本按教学模型生成），并非真实实验室或工厂实测结果，仅用于数据分析方法训练，不可用于指导实际材料配方或生产工艺。</div>
+
 
     <h2 id="scenario" class="sub-heading">一、试验背景与待解决的问题</h2>
     <div class="meta-box">
-      <strong>试验条件</strong>：同时评估 <strong>2 个烧结温度（1525 ℃ 与 1565 ℃）</strong> 和 <strong>4 个配方（旧基准 A0 / 表中 <code>C-S0</code>、低助剂 A1 / 表中 <code>C-F1</code>、中助剂 A2 / 表中 <code>C-F2</code>、高助剂 A3 / 表中 <code>C-F3</code>）</strong> 对烧结性能的影响。受设备限制，每炉只能设 1 个温度，但炉内可并排装入全部 4 个配方（每配方每炉 4 根试条，2 前排 + 2 后排对称布位）。共烧结 4 炉（每温度 2 炉，原表 <code>03_rd_sintering_specimens.csv</code> 阶段 <code>2B_SplitPlot</code> 共 64 根试条）。<br />
+      <strong>试验条件</strong>：同时评估 <strong>2 个烧结温度（1525 ℃ 与 1565 ℃）</strong> 和 <strong>4 个配方（旧基准 A0、低助剂 A1、中助剂 A2、高助剂 A3）</strong> 对烧结性能的影响。受设备限制，每炉只能设 1 个温度，但炉内可并排装入全部 4 个配方（每配方每炉 4 根试条，2 根前排与 2 根后排对称摆放）。共烧结 4 炉（每温度 2 炉，原表 <code>03_rd_sintering_specimens.csv</code> 阶段 <code>2B_SplitPlot</code> 共 64 根试条）。<br />
       <strong>核心分析问题</strong>：如何在存在显著炉间漂移的情况下，正确检验温度、配方及两者交互效应，并确定进入下一阶段的主力配方与温度方向。
     </div>
 
@@ -291,8 +305,8 @@
     <h2 id="split-result" class="sub-heading">三、裂区方差分析（Split-Plot ANOVA）与两级误差项</h2>
 
     <div class="meta-box" style="border-left-color: var(--border);">
-      <strong>分析逻辑与常见误读辨析</strong>：正确的工程拆解顺序是先比较 1、4 炉和 2、3 炉的同温度炉间差异（定出整区误差基准），再分别检验跨温主效应、炉内配方差异与跨温交互。<br />
-      <strong>F 值辨析</strong>：表 2 中 <code>F = 0.66</code> 衡量的是<strong>整区温度效应</strong>（1565 ℃ 与 1525 ℃ 均值差 18.1 MPa 小于同温炉间漂移 31 MPa），而不是炉间配方差异；衡量炉内配方差异的是裂区层的 <code>F = 592.36</code>。
+      <strong>分析逻辑与常见误读辨析</strong>：正确的工程拆解顺序是先比较 1、4 炉和 2、3 炉的同温度炉间差异（定出整区误差基准），再分别检验温度主效应、炉内配方差异与温度与配方的交互效应。<br />
+      <strong>F 值辨析</strong>：表 2 中 <code>F = 0.66</code> 衡量的是<strong>整区温度效应</strong>（1565 ℃ 与 1525 ℃ 均值差 18.1 MPa 小于相同温度下的炉间漂移 31 MPa），而不是炉间配方差异；衡量炉内配方差异的是裂区层的 <code>F = 592.36</code>。
     </div>
 
     <div class="supp-block">
@@ -304,14 +318,14 @@
           <math display="block">
             <mrow>
               <msub><mi>F</mi><mtext>温度（整区）</mtext></msub>
-              <mo>=</mo><mfrac><msub><mi>MS</mi><mtext>温度</mtext></msub><msub><mi>MS</mi><mtext>同温炉间</mtext></msub></mfrac>
+              <mo>=</mo><mfrac><msub><mi>MS</mi><mtext>温度</mtext></msub><msub><mi>MS</mi><mtext>相同温度炉间</mtext></msub></mfrac>
               <mo>=</mo><mfrac><mn>1307.27</mn><mn>1992.82</mn></mfrac><mo>=</mo><mn>0.66</mn>
             </mrow>
           </math>
         </div>
         <div class="eq-num">(3-4)</div>
       </div>
-      <p class="eq-desc">式中：MS_温度 = 1307.27 MPa² 为温度主效应均方（df = 1）；MS_同温炉间 = 1992.82 MPa² 为同温度下独立炉次之间的误差均方（df = 2）。温度按整炉切换，因此只能以炉间误差作分母。</p>
+      <p class="eq-desc">式中：MS_温度 = 1307.27 MPa² 为温度主效应均方（df = 1）；MS_相同温度炉间 = 1992.82 MPa² 为同温度下独立炉次之间的误差均方（df = 2）。温度按整炉切换，因此只能以炉间误差作分母。</p>
 
       <div class="eq-row">
         <div class="eq-main">
@@ -353,8 +367,8 @@
           </tr>
         </thead>
         <tbody>
-          <tr class="tint-peach"><td><strong>整区（炉间）<br />温度 (df = 1)</strong></td><td class="left-cell">1565 ℃ 均值 (414.9) 与 1525 ℃ 均值 (396.8) 之差</td><td><strong>1307.27</strong></td><td>同温炉间<br /><strong>1992.82</strong></td><td><strong>0.66</strong><br />(小于 1)</td><td><strong>606.95</strong><br />(分母错误，虚高)</td></tr>
-          <tr class="tint-peach"><td><strong>整区误差项<br />同温炉间 (df = 2)</strong></td><td class="left-cell">同温度两炉之间的炉间漂移（约 31 MPa）</td><td><strong>1992.82</strong></td><td>专用于检验温度</td><td>—</td><td>—</td></tr>
+          <tr class="tint-peach"><td><strong>整区（炉间）<br />温度 (df = 1)</strong></td><td class="left-cell">1565 ℃ 均值 (414.9) 与 1525 ℃ 均值 (396.8) 之差</td><td><strong>1307.27</strong></td><td>相同温度炉间<br /><strong>1992.82</strong></td><td><strong>0.66</strong><br />(小于 1)</td><td><strong>606.95</strong><br />（分母错误，F 值虚假偏高）</td></tr>
+          <tr class="tint-peach"><td><strong>整区误差项<br />相同温度炉间 (df = 2)</strong></td><td class="left-cell">同温度两炉之间的炉间漂移（约 31 MPa）</td><td><strong>1992.82</strong></td><td>专用于检验温度</td><td>—</td><td>—</td></tr>
           <tr class="tint-blue group-sep"><td><strong>裂区（炉内）<br />配方 (df = 3)</strong></td><td class="left-cell">同一炉内 A0 / A1 / A2 / A3 彼此间的强度差距</td><td><strong>1275.85</strong></td><td>炉内残差<br /><strong>2.15</strong></td><td><strong>592.36</strong><br />(显著)</td><td>592.36</td></tr>
           <tr class="tint-blue"><td><strong>裂区（炉内）<br />温度×配方 (df = 3)</strong></td><td class="left-cell">A0/A1 升温升高而 A3 升温下降的方向反转</td><td><strong>613.82</strong></td><td>炉内残差<br /><strong>2.15</strong></td><td><strong>284.99</strong><br />(显著)</td><td>284.99</td></tr>
           <tr class="tint-blue"><td><strong>裂区误差项<br />炉内残差 (df = 6)</strong></td><td class="left-cell">抵消炉间漂移后，炉内配方差在各炉间的残余波动</td><td><strong>2.15</strong></td><td>专用于配方与交互</td><td>—</td><td>—</td></tr>
@@ -362,7 +376,7 @@
       </table>
     </div>
 
-    <h2 id="temp-recipe" class="sub-heading">四、分配方三指标对比与选型结论</h2>
+    <h2 id="temp-recipe" class="sub-heading">四、各配方三项指标对比与选型结论</h2>
     <div class="tbl-title">表 3　2B 阶段各配方在 1525 ℃ 与 1565 ℃ 下的强度 / 密度 / 收缩对比</div>
     <div class="table-wrap">
       <table class="pure-table">
@@ -377,8 +391,8 @@
         <tbody>
           <tr><td><strong>A0（旧基准）</strong></td><td>372.6 MPa / 96.66% / 16.23%</td><td>413.1 MPa / 99.03% / 16.95%</td><td><strong>+40.5 MPa</strong></td><td>1525 ℃ 欠烧</td></tr>
           <tr><td><strong>A1（低助剂）</strong></td><td>371.9 MPa / 96.67% / 16.26%</td><td>407.9 MPa / 99.12% / 16.97%</td><td><strong>+36.0 MPa</strong></td><td>1525 ℃ 欠烧</td></tr>
-          <tr class="tint-green"><td><strong>A2（中助剂）</strong></td><td><strong>423.8 MPa / 98.09% / 16.64%</strong></td><td><strong>431.9 MPa / 99.33% / 17.01%</strong></td><td>+8.1 MPa</td><td><strong>两温均达标且最高</strong></td></tr>
-          <tr class="tint-peach"><td><strong>A3（高助剂）</strong></td><td>418.9 MPa / 98.94% / 16.90%</td><td>406.7 MPa / 99.44% / 17.08%</td><td><strong>−12.3 MPa</strong></td><td>1565 ℃ 过烧降强</td></tr>
+          <tr class="tint-green"><td><strong>A2（中助剂）</strong></td><td><strong>423.8 MPa / 98.09% / 16.64%</strong></td><td><strong>431.9 MPa / 99.33% / 17.01%</strong></td><td>+8.1 MPa</td><td><strong>两个温度下均达标且强度最高</strong></td></tr>
+          <tr class="tint-peach"><td><strong>A3（高助剂）</strong></td><td>418.9 MPa / 98.94% / 16.90%</td><td>406.7 MPa / 99.44% / 17.08%</td><td><strong>−12.3 MPa</strong></td><td>1565 ℃ 过烧导致强度下降</td></tr>
         </tbody>
       </table>
     </div>
@@ -386,7 +400,7 @@
     <div class="meta-box" style="border-left-color: #2e7d32;">
       <strong>实战三（下）核心准则与结论</strong><br />
       1. <strong>选定主力体系</strong>：锁定<strong>中助剂 A2</strong>，在 1525 ℃（423.8 MPa / 98.09%）与 1565 ℃（431.9 MPa / 99.33%）两档温度下均稳定达标且强度居首位，烧结温度窗口较宽；高助剂 A3 在 1565 ℃ 出现过烧强度下降，窗口偏窄。<br />
-      2. <strong>裂区审核规则（对应笔记 #26 终版 8 项自检清单第 2 项）</strong>：试验同时包含整炉变更因素（温度、气氛）与炉内并排因素（配方）时，必须采用裂区模型分别配对误差分母，严禁用炉内残差检验整炉温度效应。
+      2. <strong>裂区审核规则（对应速查手册 #26 的 8 项自检清单第 2 项）</strong>：试验同时包含整炉变更因素（温度、气氛）与炉内并排因素（配方）时，必须采用裂区模型分别配对误差分母，严禁用炉内残差检验整炉温度效应。
     </div>
     <div style="margin-top:28px; padding-top:14px; border-top:1px solid var(--border); display:flex; flex-wrap:wrap; gap:16px; font-size:14px;"><span><a href="../../index.html">← 返回课程首页</a></span><span><a href="../handbook.html">速查手册与 8 项自检</a></span><span><a href="case03a_orthogonal_doe.html">上一实战：实战三（上）｜正交初筛</a></span><span><a href="case04_process_window.html">下一实战：实战四｜烧结工艺窗口</a></span></div>
   </div>
